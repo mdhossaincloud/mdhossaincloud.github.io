@@ -1,0 +1,40 @@
+{
+  "note": "Stock photographs from Wikimedia Commons, resized to 1920 px. Not photographs of a real Kashful centre.",
+  "images": [
+    {
+      "file": "lab-microscope.jpg",
+      "title": "Doctor looking in the microscope.jpg",
+      "author": "Nenad Stojkovic",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doctor_looking_in_the_microscope.jpg"
+    },
+    {
+      "file": "sample-tube.jpg",
+      "title": "Blood test samples.jpg",
+      "author": "Fumikas Sagisavas",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blood_test_samples.jpg"
+    },
+    {
+      "file": "ultrasound-room.jpg",
+      "title": "Sonography Machine Donation from Raleigh Radiology-02.jpg",
+      "author": "waketechcc",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sonography_Machine_Donation_from_Raleigh_Radiology-02.jpg"
+    },
+    {
+      "file": "nurse-blood-pressure.jpg",
+      "title": "Nurse checks blood pressure.jpg",
+      "author": "Linda Bartlett, National Cancer Institute",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Nurse_checks_blood_pressure.jpg"
+    },
+    {
+      "file": "doctor-blood-pressure.jpg",
+      "title": "Doctor takes blood pressure.jpg",
+      "author": "Bill Branson, National Cancer Institute",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Doctor_takes_blood_pressure.jpg"
+    }
+  ]
+}
