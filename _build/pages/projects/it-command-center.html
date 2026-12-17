@@ -51,7 +51,7 @@
       <li><strong>No framework.</strong> The content is mostly static. Vanilla HTML, CSS and JavaScript keep the site fast and easy to maintain without a build pipeline on the server.</li>
       <li><strong>3D without a 3D library.</strong> Three.js would add well over 100 KB of compressed JavaScript for a scene of a few dozen devices. Instead, a small script rotates and projects 3D coordinates itself and draws with Canvas 2D. It works in every modern browser, so there is no separate WebGL fallback to maintain.</li>
       <li><strong>Data-driven lab.</strong> Each Infrastructure Lab topic is a data object (nodes, links, steps), drawn by one renderer. Adding a topic means adding data, not code.</li>
-      <li><strong>Self-hosted fonts.</strong> Archivo and IBM Plex are served from the site itself: no third-party font requests, and predictable loading.</li>
+      <li><strong>Self-hosted fonts.</strong> Newsreader, Archivo and IBM Plex are served from the site itself: no third-party font requests, and predictable loading.</li>
       <li><strong>Templated pages.</strong> A short Python script adds the shared header, footer and metadata to each page, then the output is committed. GitHub Pages ignores the underscore folder that holds it.</li>
     </ul>
 
@@ -86,8 +86,18 @@
       <li>A fuller footer with live Dhaka time, and project pages that show folder structure while keeping source code private.</li>
     </ul>
 
+    <h2>Version 6</h2>
+    <p>Version 6 repositions the site from a dark "command center" to an executive portfolio with technology showcases, because its first readers are recruiters and hiring managers.</p>
+    <ul>
+      <li><strong>Light by default, dark where it helps.</strong> Pages are warm white with charcoal type. The key achievements, the Web and AI engineering diagram, the interactive lab and the footer are dark bands. A band redefines the design tokens for its own subtree, so the 3D scene and rack keep their dark colours in either theme.</li>
+      <li><strong>A display serif.</strong> Newsreader (SIL Open Font License) is used for headlines and figures, subset to 49 KB and self-hosted. Archivo stays for labels and controls, IBM Plex Sans for reading.</li>
+      <li><strong>New structure.</strong> Hero with a profile card, key achievements, four expertise areas, experience including Fixible IT, featured projects, an automation pipeline walkthrough, the six Fixible IT divisions, and a Career Hub page with a web version of the CV.</li>
+      <li><strong>Translations completed.</strong> Every home-page string now exists in all nine languages, including the Device Explorer and Knowledge Hub cards that had stayed in English since version 4.5.</li>
+      <li><strong>Less decoration.</strong> The background data sphere, the hero particle devices and the video loop were removed from the home page. The 3D network, the lab, the Device Explorer and the rack walkthrough are unchanged.</li>
+    </ul>
+
     <h2>Current status</h2>
-    <p>Version 5, November 2026. Earlier versions remain in the repository history.</p>
+    <p>Version 6, December 2026. Earlier versions remain in the repository history.</p>
 
     <h2 id="source">Source code</h2>
     <p>The source code is not shared on this site. You can explore how the project is organised below: folder and file names only. Files cannot be opened here, and their contents are not published anywhere on this site.</p>
@@ -106,7 +116,7 @@
       <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
       <div><dt>Stack</dt><dd class="meta"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas 2D</span><span class="tag">Python build</span></dd></div>
       <div><dt>Dependencies</dt><dd>None at runtime</dd></div>
-      <div><dt>Status</dt><dd><span class="status info">Version 5</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status info">Version 6</span></dd></div>
     </dl>
   </aside>
 </div>

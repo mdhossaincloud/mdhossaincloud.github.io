@@ -1,0 +1,95 @@
+<!--meta {
+  "path": "projects/fixible-intelligent-agent/",
+  "title": "Fixible Intelligent Agent: Telegram AI assistant on n8n and Claude | Md. Hossain",
+  "description": "Case study: a Telegram AI assistant on self-hosted n8n and an Anthropic Claude model, with conversation memory, Google Calendar and Sheets tools, scheduled publishing and error alerting.",
+  "active": "projects",
+  "trail": [["Home", ""], ["Projects", "#projects"], ["Fixible Intelligent Agent", "projects/fixible-intelligent-agent/"]]
+} -->
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="{{root}}">Home</a></li><li><a href="{{root}}#projects">Projects</a></li><li><span aria-current="page">Fixible Intelligent Agent</span></li>
+    </ol></nav>
+    <h1>Fixible Intelligent Agent</h1>
+    <p class="lead">A Telegram assistant that runs on self-hosted n8n and an Anthropic Claude model. It remembers the conversation, reads and writes Google Calendar and Google Sheets, and sits beside the scheduled workflows that publish Fixible IT's social content.</p>
+    <div class="btns">
+      <a class="btn primary" href="{{root}}#engineering">See the pipeline diagram {{icon:arrow}}</a>
+      <a class="btn" href="{{root}}projects/fixible-it/">Fixible IT {{icon:arrow}}</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap case">
+  <article class="prose">
+    <h2>Overview</h2>
+    <p>The agent is one part of the automation system I run for Fixible IT: 10 production n8n workflows, covered by a dedicated error-alert workflow. I designed, built and operate all of it. It runs alongside my full-time job, so it has to work unattended and tell me when it does not.</p>
+
+    <h2>Problem</h2>
+    <p>Running a small company's content and admin by hand means the same steps every day: check the calendar, look up a status in a spreadsheet, post at the right time, confirm that the post went out. Each step is small. Together they take the hours that should go to client work.</p>
+
+    <h2>Objective</h2>
+    <ul>
+      <li>One chat window for questions, reminders and status checks, on the phone I already carry.</li>
+      <li>Scheduled publishing that needs no one at a desk.</li>
+      <li>A message when something fails, instead of finding out a day later.</li>
+      <li>Full control of the data: self-hosted, with no workflow service holding the credentials.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <div class="arch" role="img" aria-label="Architecture: Telegram messages reach a self-hosted n8n instance through a Cloudflare Tunnel. n8n calls an Anthropic Claude model and tools for Google Calendar and Google Sheets, then replies in Telegram. Failures go to an error-alert workflow.">
+      <svg viewBox="0 0 640 190" aria-hidden="true">
+        <rect x="10" y="20" width="130" height="56" rx="6"/><text x="75" y="46" text-anchor="middle">Telegram</text><text class="sub" x="75" y="64" text-anchor="middle">message in, reply out</text>
+        <path d="M140 48h50"/><path d="M180 42l10 6-10 6"/>
+        <rect class="hl" x="190" y="12" width="200" height="72" rx="6"/><text x="290" y="42" text-anchor="middle">n8n (self-hosted)</text><text class="sub" x="290" y="60" text-anchor="middle">Ubuntu, systemd,</text><text class="sub" x="290" y="74" text-anchor="middle">Cloudflare Tunnel</text>
+        <path d="M390 36h60"/><path d="M440 30l10 6-10 6"/>
+        <rect x="450" y="10" width="180" height="52" rx="6"/><text x="540" y="34" text-anchor="middle">Claude model</text><text class="sub" x="540" y="51" text-anchor="middle">reasoning, with memory</text>
+        <path d="M390 66h30l30 32"/><path d="M441 94l9 4-3-10"/>
+        <rect x="450" y="78" width="180" height="52" rx="6"/><text x="540" y="102" text-anchor="middle">Tools</text><text class="sub" x="540" y="119" text-anchor="middle">Google Calendar, Sheets</text>
+        <path d="M290 84v40" stroke-dasharray="4 5"/>
+        <rect x="190" y="124" width="200" height="52" rx="6"/><text x="290" y="148" text-anchor="middle">Error-alert workflow</text><text class="sub" x="290" y="165" text-anchor="middle">failure message to Telegram</text>
+      </svg>
+    </div>
+    <p>n8n runs as a systemd service on Ubuntu (WSL2) and is published through a Cloudflare Tunnel, so no port is opened on the router. Telegram delivers a message to an n8n webhook. The agent workflow passes it to a Claude model together with the conversation memory and a set of tools. The model decides whether to answer directly or call a tool first.</p>
+
+    <h2>What runs in production</h2>
+    <ul>
+      <li><strong>The assistant.</strong> Telegram chat with conversation memory and Google Calendar and Google Sheets tools.</li>
+      <li><strong>Scheduled publishing.</strong> Text, photo and video posts on a fixed daily schedule to a Facebook Page (Graph API) and YouTube.</li>
+      <li><strong>A post watcher.</strong> Checks every 10 minutes that scheduled posts went out.</li>
+      <li><strong>Briefings.</strong> Status reports in Telegram, twice a day.</li>
+      <li><strong>Error alerting.</strong> A dedicated workflow that reports any failed run.</li>
+    </ul>
+    <p>Branded photo cards for the posts are generated from HTML templates rendered in headless Chrome, using the brand's logo, colour tokens and Bengali fonts.</p>
+
+    <h2>Operating rules</h2>
+    <ul>
+      <li>Exported workflows are version-controlled. Credentials appear in them only as IDs, never as secrets.</li>
+      <li>The n8n database, its encryption key, credential exports and backups are never committed.</li>
+      <li>AI assists; a person stays in control. The assistant acts through a fixed set of tools.</li>
+    </ul>
+
+    <h2>Status</h2>
+    <p>In production. The diagram on this page is a simplified view of my own system. No client or employer systems are shown.</p>
+
+    <h2 id="source">Source code</h2>
+    <p>The operations repository is private. It holds the exported workflows, run-books and helper scripts.</p>
+  </article>
+
+  <aside aria-label="Project facts">
+    <dl>
+      <div><dt>Role</dt><dd>Design, build and operations</dd></div>
+      <div><dt>For</dt><dd><a href="{{root}}projects/fixible-it/">Fixible IT</a></dd></div>
+      <div><dt>Stack</dt><dd class="meta"><span class="tag">n8n</span><span class="tag">Anthropic Claude</span><span class="tag">Telegram Bot API</span><span class="tag">Google Calendar</span><span class="tag">Google Sheets</span><span class="tag">Facebook Graph API</span><span class="tag">YouTube Data API</span><span class="tag">Python</span><span class="tag">Ubuntu</span><span class="tag">Cloudflare Tunnel</span></dd></div>
+      <div><dt>Scale</dt><dd>10 production workflows</dd></div>
+      <div><dt>Status</dt><dd><span class="status">In production</span></dd></div>
+      <div><dt>Source</dt><dd>Private</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<div class="wrap next-proj">
+  <a class="btn" href="{{root}}projects/fixible-it/">{{icon:prev}} Fixible IT</a>
+  <a class="btn" href="{{root}}projects/it-command-center/">Next: Personal IT Command Center {{icon:arrow}}</a>
+</div>
+</main>

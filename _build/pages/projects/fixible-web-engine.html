@@ -1,0 +1,81 @@
+<!--meta {
+  "path": "projects/fixible-web-engine/",
+  "title": "Fixible Web Engine: reusable Next.js engine for client websites | Md. Hossain",
+  "description": "Case study: a reusable Next.js, React and TypeScript engine for client websites, with themes, motion primitives, marketing blocks and automated visual and performance checks.",
+  "active": "projects",
+  "trail": [["Home", ""], ["Projects", "#projects"], ["Fixible Web Engine", "projects/fixible-web-engine/"]]
+} -->
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="{{root}}">Home</a></li><li><a href="{{root}}#projects">Projects</a></li><li><span aria-current="page">Fixible Web Engine</span></li>
+    </ol></nav>
+    <h1>Fixible Web Engine</h1>
+    <p class="lead">A reusable engine for client websites, built on Next.js, React and TypeScript. Themes, motion and page blocks are parts that slot together, and every build passes the same automated checks.</p>
+    <div class="btns">
+      <a class="btn primary" href="{{root}}projects/fixible-it/">Fixible IT {{icon:arrow}}</a>
+      <a class="btn" href="{{root}}#projects">All projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap case">
+  <article class="prose">
+    <h2>Overview</h2>
+    <p>Client websites share most of their structure: a hero, a services section, proof, a contact route. The engine holds those parts once, so a new site starts from tested pieces and the time goes into content and design instead of plumbing.</p>
+
+    <h2>Problem</h2>
+    <p>Building each site from an empty folder repeats the same work and the same mistakes. Quality then depends on how much time is left at the end, which is when performance and visual checks are usually dropped.</p>
+
+    <h2>Objective</h2>
+    <ul>
+      <li>Start a client site from parts that are already built and tested.</li>
+      <li>Change the look through a theme, without touching page code.</li>
+      <li>Make quality a gate the build has to pass, not a task at the end.</li>
+    </ul>
+
+    <h2>What is in the engine</h2>
+    <table class="status-table">
+      <thead><tr><th scope="col">Part</th><th scope="col">Count</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Themes</td><td>4</td><td>Colour, type and spacing tokens that restyle every block.</td></tr>
+        <tr><td>Motion primitives</td><td>14</td><td>Reusable entrance, scroll and hover behaviours.</td></tr>
+        <tr><td>Marketing blocks</td><td>13</td><td>Page sections such as heroes, feature lists and calls to action.</td></tr>
+        <tr><td>Dashboard components</td><td>6</td><td>Building blocks for logged-in and data views.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quality gates</h2>
+    <ul>
+      <li>Automated lint on every change.</li>
+      <li>Visual checks with Playwright, so a layout change is seen before a client sees it.</li>
+      <li>Performance budgets for Largest Contentful Paint and Cumulative Layout Shift.</li>
+    </ul>
+
+    <h2>Stack</h2>
+    <p>Next.js 16, React 19 and TypeScript, styled with Tailwind CSS 4, with GSAP for motion and Playwright for checks.</p>
+
+    <h2>Status</h2>
+    <p>In active development, as the base for Fixible IT client website work.</p>
+
+    <h2 id="source">Source code</h2>
+    <p>The repository is private.</p>
+  </article>
+
+  <aside aria-label="Project facts">
+    <dl>
+      <div><dt>Role</dt><dd>Design and development</dd></div>
+      <div><dt>For</dt><dd><a href="{{root}}projects/fixible-it/">Fixible IT</a></dd></div>
+      <div><dt>Stack</dt><dd class="meta"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS 4</span><span class="tag">GSAP</span><span class="tag">Playwright</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status info">In active development</span></dd></div>
+      <div><dt>Source</dt><dd>Private</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<div class="wrap next-proj">
+  <a class="btn" href="{{root}}projects/onedesk-cheque-writer/">{{icon:prev}} OneDesk Cheque Writer</a>
+  <a class="btn" href="{{root}}projects/fixible-it/">Next: Fixible IT {{icon:arrow}}</a>
+</div>
+</main>
