@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Twelve free browser-based IT tools: subnet calculator, CCTV storage, RAID capacity, uptime/SLA, file transfer time, hash, password generator, JSON, Base64, timestamps and a ports lookup. Nothing is uploaded.">
 <link rel="canonical" href="https://mdhossaincloud.github.io/knowledge/tools/">
 <meta name="author" content="Md. Hossain">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#faf8f4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Md. Hossain">
@@ -24,10 +24,12 @@
 <meta name="twitter:image" content="https://mdhossaincloud.github.io/assets/img/og-card.png">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=5.0.0">
-<script>/* theme before paint: dark by default, remembered choice wins */
+<link rel="stylesheet" href="../../assets/css/site.css?v=6.0.0">
+<link rel="stylesheet" href="../../assets/css/exec.css?v=6.0.0">
+<script>/* theme before paint: light by default (v6), remembered choice wins */
 (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhossaincloud.github.io/"},{"@type":"ListItem","position":2,"name":"Knowledge Hub","item":"https://mdhossaincloud.github.io/knowledge/"},{"@type":"ListItem","position":3,"name":"IT tools","item":"https://mdhossaincloud.github.io/knowledge/tools/"}]}</script>
 </head>
@@ -40,7 +42,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sf-2)" stroke="var(--ln-2)"/><path d="M6 22V10l4.5 6 4.5-6v12" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 10v12M26 10v12M19 16h7" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Md. Hossain<small>IT Support &amp; Systems Engineer</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-links"><li><a href="../../#about" data-spy="about">About</a></li><li><a href="../../#experience" data-spy="experience">Experience</a></li><li><a href="../../#expertise" data-spy="expertise">Expertise</a></li><li><a href="../../#services" data-spy="services">Services</a></li><li><a href="../../#projects" data-spy="projects">Projects</a></li><li><a href="../../#insights" data-spy="insights">Insights</a></li><li><a href="../../#contact" data-spy="contact">Contact</a></li></ul>
+      <ul class="nav-links"><li><a href="../../#about" data-spy="about">About</a></li><li><a href="../../#experience" data-spy="experience">Experience</a></li><li><a href="../../#expertise" data-spy="expertise">Expertise</a></li><li><a href="../../#services" data-spy="services">Services</a></li><li><a href="../../#projects" data-spy="projects">Projects</a></li><li><a href="../../career/" data-spy="career">Career Hub</a></li><li><a href="../../#insights" data-spy="insights">Insights</a></li><li><a href="../../#contact" data-spy="contact">Contact</a></li></ul>
     </nav>
     <details class="lang" id="lang">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><span class="sr-only"> Language: English</span></summary>
@@ -74,7 +76,7 @@
   </div>
 </section>
 </main>
-<footer class="site-footer">
+<footer class="site-footer band-dark">
   <div class="foot-signal" aria-hidden="true"><span>01010010 01000101 01001100 01001001 01000001 01000010 01001100 01000101 00100000 01001001 01010100 00101100 00100000 01010001 01010101 01001001 01000101 01010100 01001100 01011001 00100000 01010010 01010101 01001110 01001110 01001001 01001110 01000111 00100000 01010010 01000101 01001100 01001001 01000001 01000010 01001100 01000101 00100000 01001001 01010100 00101100 00100000 01010001 01010101 01001001 01000101 01010100 01001100 01011001 00100000 01010010 01010101 01001110 01001110 01001001 01001110 01000111 00100000</span></div>
   <div class="wrap foot-cta">
     <div><p class="foot-cta-k"><i aria-hidden="true"></i>Open to roles and projects</p><h2>IT infrastructure, Microsoft 365 and networks for growing businesses, from Dhaka.</h2></div>
@@ -91,7 +93,7 @@
     </div>
     <nav class="foot-col" aria-label="Explore">
       <h2>Explore</h2>
-      <ul><li><a href="../../#about">About</a></li><li><a href="../../#experience">Experience</a></li><li><a href="../../#services">Services</a></li><li><a href="../../#projects">Projects</a></li></ul>
+      <ul><li><a href="../../#about">About</a></li><li><a href="../../#experience">Experience</a></li><li><a href="../../#services">Services</a></li><li><a href="../../#projects">Projects</a></li><li><a href="../../career/">Career Hub</a></li></ul>
     </nav>
     <nav class="foot-col" aria-label="Learn">
       <h2>Learn</h2>
@@ -122,7 +124,7 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../../assets/js/site.js?v=5.0.0" defer></script>
-<script src="../../assets/js/tools.js?v=5.0.0" defer></script>
+<script src="../../assets/js/site.js?v=6.0.0" defer></script>
+<script src="../../assets/js/tools.js?v=6.0.0" defer></script>
 </body>
 </html>

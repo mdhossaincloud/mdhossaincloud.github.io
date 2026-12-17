@@ -4,42 +4,65 @@
   "title_key": "meta.title",
   "desc_key": "meta.description",
   "ogtype": "profile",
-  "scripts": ["bg.js", "scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js"]
+  "scripts": ["scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js", "exec.js"]
 } -->
-<canvas id="bg" aria-hidden="true"></canvas>
-<main id="main">
+<main id="main" class="x-home">
 
-<!-- Hero -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-id"><img class="avatar" src="{{root}}assets/img/hossain-avatar.jpg" alt="" width="52" height="52">{{t:hero.id}}</p>
-      <h1 id="hero-title"><span class="h-name">Md. Hossain</span> <span class="h-role">{{t:hero.role}}</span></h1>
+<!-- 1. Hero: executive introduction -->
+<section class="x-hero" aria-labelledby="hero-title">
+  <div class="wrap x-hero-grid">
+    <div class="x-hero-copy">
+      <p class="x-eyebrow"><b>Md. Hossain</b><span>{{t:hero.role}}</span></p>
+      <h1 id="hero-title">{{t:hero.h1a}} <span>{{t:hero.h1b}}</span></h1>
       <p class="lead">{{t:hero.lead}}</p>
       <div class="btns">
-        <a class="btn primary" href="#experience">{{t:hero.cta1}} {{icon:arrow}}</a>
-        <a class="btn" href="#contact">{{icon:mail}} {{t:hero.cta2}}</a>
+        <a class="btn primary big" href="#experience">{{t:hero.cta1}} {{icon:arrow}}</a>
+        <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:hero.cta.cv}}</a>
       </div>
-      <dl class="spec">
+      <p class="x-hero-links"><a href="#projects">{{t:hero.cta.proj}} {{icon:arrow}}</a><a href="#contact">{{t:hero.cta2}} {{icon:arrow}}</a></p>
+      <p class="x-avail"><i aria-hidden="true"></i>{{t:hero.avail}}</p>
+    </div>
+    <aside class="x-profile" aria-label="Md. Hossain">
+      <figure>
+        <img src="{{root}}assets/img/hossain-portrait.jpg" alt="{{t:about.portraitalt}}" width="360" height="450" fetchpriority="high" decoding="async">
+        <figcaption><b>Md. Hossain</b><span>{{t:ui.place}}</span></figcaption>
+      </figure>
+      <dl>
+        <div><dt>{{t:hero.now.k}}</dt><dd>{{t:role.mkr}}</dd></div>
+        <div><dt>{{t:hero.also.k}}</dt><dd>{{t:role.fx}}, <span lang="en">Fixible IT</span></dd></div>
         <div><dt>{{t:spec.exp.k}}</dt><dd>{{t:spec.exp.v}}</dd></div>
         <div><dt>{{t:spec.focus.k}}</dt><dd>{{t:spec.focus.v}}</dd></div>
-        <div><dt>{{t:spec.scope.k}}</dt><dd>{{t:spec.scope.v}}</dd></div>
-        <div><dt>{{t:spec.avail.k}}</dt><dd>{{t:spec.avail.v}}</dd></div>
       </dl>
-    </div>
-    <div class="hero-visual" aria-hidden="true"></div>
+    </aside>
   </div>
 </section>
 
-<!-- About -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap about-grid">
-    <figure class="about-photo">
-      <img src="{{root}}assets/img/hossain-portrait.jpg" alt="{{t:about.portraitalt}}" width="360" height="450" loading="lazy" decoding="async">
-      <figcaption>Md. Hossain<span>{{t:about.f.base.v}}</span></figcaption>
-    </figure>
-    <div class="about-copy">
+<!-- 2. Key achievements: dark band -->
+<section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
+  <div class="wrap">
+    <header class="x-head x-head-row">
+      <h2 id="ac-title">{{t:ac.title}}</h2>
+      <p class="x-sub">{{t:ac.sub}}</p>
+    </header>
+    <dl class="figures x-figures">
+      <div><dt>{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> {{t:ac.f1.v}}</dd></div>
+      <div><dt>{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> {{t:ac.f2.v}}</dd></div>
+      <div><dt>{{t:ac.f4.k}}</dt><dd><b>{{t:ac.f4.n}}</b> {{t:ac.f4.v}}</dd></div>
+      <div><dt>{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> {{t:ac.f5.v}}</dd></div>
+      <div><dt>{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> {{t:ac.f3.v}}</dd></div>
+      <div><dt>{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> {{t:ac.f6.v}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3. About -->
+<section class="section x-sec" id="about" aria-labelledby="about-title">
+  <div class="wrap x-split">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.about}}</p>
       <h2 id="about-title">{{t:about.title}}</h2>
+    </header>
+    <div class="x-split-body">
       <div class="prose">
         <p class="big">{{t:about.p1}}</p>
         <p>{{t:about.p2}}</p>
@@ -57,19 +80,88 @@
   </div>
 </section>
 
-<!-- Experience -->
-<section class="section" id="experience" aria-labelledby="xp-title">
+<!-- 4. Core technical expertise -->
+<section class="section x-sec x-alt" id="expertise" aria-labelledby="exp-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="xp-title">{{t:xp.title}}</h2>
-      <p>{{t:xp.sub}}</p>
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.expertise}}</p>
+      <h2 id="exp-title">{{t:ex.title}}</h2>
+      <p class="x-sub">{{t:ex.sub}}</p>
+    </header>
+    <div class="x-cap">
+      <section class="x-cap-col" aria-labelledby="cap-a" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true">{{icon:support}}</span><h3 id="cap-a">{{t:ex.a}}</h3></header>
+        <ul>
+          <li>{{t:ex.g3.a}}</li>
+          <li><span lang="en">ServiceNow</span></li>
+          <li><span lang="en">Microsoft 365</span></li>
+          <li><span lang="en">Active Directory</span></li>
+          <li><span lang="en">Group Policy</span></li>
+          <li><span lang="en">Windows Enterprise</span></li>
+          <li><span lang="en">Windows Server</span> <small>{{t:ex.working.s}}</small></li>
+          <li>{{t:ex.g1.f}}</li>
+          <li>{{t:ex.g3.d}}</li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-b" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true">{{icon:network}}</span><h3 id="cap-b">{{t:ex.b}}</h3></header>
+        <ul>
+          <li><span lang="en">MikroTik RouterOS</span></li>
+          <li><span lang="en">TCP/IP</span></li>
+          <li><span lang="en">Subnetting</span></li>
+          <li><span lang="en">LAN / WAN</span></li>
+          <li><span lang="en">VLAN</span></li>
+          <li><span lang="en">GRE</span></li>
+          <li><span lang="en">Site-to-site VPN</span></li>
+          <li><span lang="en">Wi-Fi</span></li>
+          <li><span lang="en">IP CCTV / NVR</span></li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-c" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true">{{icon:cloud}}</span><h3 id="cap-c">{{t:ex.c}}</h3></header>
+        <ul>
+          <li><span lang="en">PowerShell</span></li>
+          <li><span lang="en">Python</span></li>
+          <li><span lang="en">n8n</span></li>
+          <li><span lang="en">REST APIs</span></li>
+          <li><span lang="en">Claude Code</span></li>
+          <li><span lang="en">Claude API</span></li>
+          <li>{{t:ex.i.agents}}</li>
+          <li><span lang="en">Google Workspace APIs</span></li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-d" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true">{{icon:code}}</span><h3 id="cap-d">{{t:ex.d}}</h3></header>
+        <ul>
+          <li><span lang="en">WordPress</span></li>
+          <li><span lang="en">WooCommerce</span></li>
+          <li><span lang="en">Next.js</span></li>
+          <li><span lang="en">React</span></li>
+          <li><span lang="en">TypeScript</span></li>
+          <li><span lang="en">Git / GitHub</span></li>
+          <li><span lang="en">Python</span></li>
+          <li><span lang="en">PySide6</span></li>
+          <li><span lang="en">SQLite</span></li>
+        </ul>
+      </section>
     </div>
+  </div>
+</section>
+
+<!-- 5. Professional experience -->
+<section class="section x-sec" id="experience" aria-labelledby="xp-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.experience}}</p>
+      <h2 id="xp-title">{{t:xp.title}}</h2>
+      <p class="x-sub">{{t:xp.sub}}</p>
+    </header>
     <ol class="timeline">
       <li class="role current">
         <div class="when">{{t:xp.mkr.when}}</div>
         <div class="body">
           <h3>{{t:xp.mkr.title}}</h3>
-          <p class="org">MKR Group, {{t:common.dhaka}}</p>
+          <p class="org"><span lang="en">MKR Group</span>, {{t:common.dhaka}}</p>
           <ul>
             <li>{{t:xp.mkr.b1}}</li>
             <li>{{t:xp.mkr.b2}}</li>
@@ -81,11 +173,24 @@
           </ul>
         </div>
       </li>
+      <li class="role current">
+        <div class="when">{{t:xp.fx.when}}</div>
+        <div class="body">
+          <h3>{{t:role.fx}}</h3>
+          <p class="org"><span lang="en">Fixible IT</span>, {{t:common.dhaka}} <span class="x-note">{{t:xp.fx.note}}</span></p>
+          <ul>
+            <li>{{t:xp.fx.b1}}</li>
+            <li>{{t:xp.fx.b2}}</li>
+            <li>{{t:xp.fx.b3}}</li>
+            <li>{{t:xp.fx.b4}}</li>
+          </ul>
+        </div>
+      </li>
       <li class="role">
         <div class="when">{{t:xp.alif.when}}</div>
         <div class="body">
           <h3>{{t:xp.alif.title}}</h3>
-          <p class="org">Alif Embroidery Village Ltd, {{t:common.dhaka}}</p>
+          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, {{t:common.dhaka}}</p>
           <ul>
             <li>{{t:xp.alif.b1}}</li>
             <li>{{t:xp.alif.b2}}</li>
@@ -98,151 +203,179 @@
   </div>
 </section>
 
-<!-- Expertise -->
-<section class="section" id="expertise" aria-labelledby="exp-title">
+<!-- 6. Featured projects -->
+<section class="section x-sec x-alt" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="exp-title">{{t:ex.title}}</h2>
-      <p>{{t:ex.sub}}</p>
-    </div>
-    <ul class="levels" aria-label="{{t:ex.key}}">
-      <li><span class="lv daily" aria-hidden="true"></span>{{t:ex.daily}}</li>
-      <li><span class="lv working" aria-hidden="true"></span>{{t:ex.working}}</li>
-    </ul>
-    <div class="skill-grid">
-      <section class="skill-group" aria-labelledby="sg1">
-        <header><span class="sg-icon">{{icon:server}}</span><h3 id="sg1">{{t:ex.g1}}</h3></header>
-        <ul>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g1.a}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g1.b}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g1.c}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g1.d}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g1.e}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g1.f}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g1.g}}</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg2">
-        <header><span class="sg-icon">{{icon:network}}</span><h3 id="sg2">{{t:ex.g2}}</h3></header>
-        <ul>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.a}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.b}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.c}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.d}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g2.e}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.f}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g2.g}}</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg3">
-        <header><span class="sg-icon">{{icon:support}}</span><h3 id="sg3">{{t:ex.g3}}</h3></header>
-        <ul>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g3.a}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g3.b}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g3.c}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g3.d}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g3.e}}</li>
-          <li><span class="lv daily" title="{{t:ex.daily.s}}"></span><span class="sr-only">{{t:ex.daily.s}}: </span>{{t:ex.g3.f}}</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg4">
-        <header><span class="sg-icon">{{icon:code}}</span><h3 id="sg4">{{t:ex.g4}}</h3></header>
-        <ul>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g4.a}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g4.b}}</li>
-          <li><span class="lv working" title="{{t:ex.working.s}}"></span><span class="sr-only">{{t:ex.working.s}}: </span>{{t:ex.g4.c}}</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section services" id="services" aria-labelledby="sv-title">
-  <div class="wrap">
-    <div class="dx-float" data-dx-float="server" aria-hidden="true"></div>
-    <div class="section-head">
-      <h2 id="sv-title">{{t:sv.title}}</h2>
-      <p>{{t:sv.sub}}</p>
-    </div>
-    <div class="reel">
-      <video id="reel" muted loop playsinline preload="none" poster="{{root}}assets/media/infrastructure-loop.jpg" aria-hidden="true">
-        <source src="{{root}}assets/media/infrastructure-loop.mp4" type="video/mp4">
-      </video>
-      <div class="reel-copy">
-        <p>{{t:sv.reel}}</p>
-      </div>
-    </div>
-    <ul class="svc-grid">
-      <li class="svc"><span class="svc-icon">{{icon:support}}</span><h3>{{t:sv.s1.t}}</h3><p>{{t:sv.s1.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:network}}</span><h3>{{t:sv.s2.t}}</h3><p>{{t:sv.s2.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:cloud}}</span><h3>{{t:sv.s3.t}}</h3><p>{{t:sv.s3.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:users}}</span><h3>{{t:sv.s4.t}}</h3><p>{{t:sv.s4.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:camera}}</span><h3>{{t:sv.s5.t}}</h3><p>{{t:sv.s5.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:server}}</span><h3>{{t:sv.s6.t}}</h3><p>{{t:sv.s6.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:building}}</span><h3>{{t:sv.s7.t}}</h3><p>{{t:sv.s7.d}}</p></li>
-      <li class="svc"><span class="svc-icon">{{icon:code}}</span><h3>{{t:sv.s8.t}}</h3><p>{{t:sv.s8.d}}</p></li>
-    </ul>
-    <div class="engage">
-      <h3>{{t:sv.how}}</h3>
-      <ol class="engage-list">
-        <li><span class="engage-icon">{{icon:briefcase}}</span><div><h4>{{t:sv.e1.t}}</h4><p>{{t:sv.e1.d}}</p></div></li>
-        <li><span class="engage-icon">{{icon:calendar}}</span><div><h4>{{t:sv.e2.t}}</h4><p>{{t:sv.e2.d}}</p></div></li>
-        <li><span class="engage-icon">{{icon:support}}</span><div><h4>{{t:sv.e3.t}}</h4><p>{{t:sv.e3.d}}</p></div></li>
-      </ol>
-      <a class="btn primary" href="#contact">{{t:sv.cta}} {{icon:arrow}}</a>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section class="section" id="projects" aria-labelledby="proj-title">
-  <div class="wrap">
-    <div class="dx-float" data-dx-float="nvr" aria-hidden="true"></div>
-    <div class="section-head">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.projects}}</p>
       <h2 id="proj-title">{{t:pj.title}}</h2>
-      <p>{{t:pj.sub}}</p>
-    </div>
-
-    <div class="projects">
-      <a class="project venture" href="{{root}}projects/fixible-it/">
-        <div><p class="venture-role">{{t:pj.fx.role}}</p><h3>Fixible IT</h3><p>{{t:pj.fx}}</p></div>
-        <div><div class="meta"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">PHP</span></div><span class="status">{{t:pj.fx.s}}</span></div>
+      <p class="x-sub">{{t:pj.sub}}</p>
+    </header>
+    <div class="x-projects">
+      <a class="x-proj x-proj-lead" href="{{root}}projects/fixible-it/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <p class="x-proj-role">{{t:pj.fx.role}}</p><h3 lang="en">Fixible IT</h3>
+        <p>{{t:pj.fx}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">WordPress</span><span class="tag">WooCommerce</span></div><span class="status">{{t:pj.fx.s}}</span></div>
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
-      <a class="project" href="{{root}}projects/onedesk-business/">
-        <div><h3>OneDesk Business</h3><p>{{t:pj.ob}}</p></div>
-        <div><div class="meta"><span class="tag">Business</span><span class="tag">Accounting</span></div><span class="status">{{t:pj.ob.s}}</span></div>
+      <a class="x-proj" href="{{root}}projects/fixible-intelligent-agent/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Fixible Intelligent Agent</h3>
+        <p>{{t:pj.ia}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">n8n</span><span class="tag">Claude</span><span class="tag">Telegram</span></div><span class="status">{{t:pj.ia.s}}</span></div>
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
-      <a class="project" href="{{root}}projects/hossain-onedesk/">
-        <div><h3>Hossain OneDesk</h3><p>{{t:pj.od}}</p></div>
-        <div><div class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">{{t:pj.od.s}}</span></div>
+      <a class="x-proj" href="{{root}}projects/it-command-center/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Personal IT Command Center</h3>
+        <p>{{t:pj.cc}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">{{t:pj.cc.s}}</span></div>
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
-      <a class="project" href="{{root}}projects/onedesk-cheque-writer/">
-        <div><h3>OneDesk Cheque Writer</h3><p>{{t:pj.cw}}</p></div>
-        <div><div class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">{{t:pj.cw.s}}</span></div>
+      <a class="x-proj" href="{{root}}projects/hossain-onedesk/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Hossain OneDesk</h3>
+        <p>{{t:pj.od}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">{{t:pj.od.s}}</span></div>
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
-      <a class="project" href="{{root}}projects/it-command-center/">
-        <div><h3>Personal IT Command Center</h3><p>{{t:pj.cc}}</p></div>
-        <div><div class="meta"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">{{t:pj.cc.s}}</span></div>
+      <a class="x-proj" href="{{root}}projects/onedesk-cheque-writer/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">OneDesk Cheque Writer</h3>
+        <p>{{t:pj.cw}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">{{t:pj.cw.s}}</span></div>
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
+      </a>
+      <a class="x-proj" href="{{root}}projects/fixible-web-engine/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Fixible Web Engine</h3>
+        <p>{{t:pj.we}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span></div><span class="status info">{{t:pj.we.s}}</span></div>
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
+      </a>
+      <a class="x-proj" href="{{root}}projects/onedesk-business/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">OneDesk Business</h3>
+        <p>{{t:pj.ob}}</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Business</span><span class="tag">Accounting</span></div><span class="status">{{t:pj.ob.s}}</span></div>
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
     </div>
     <p class="src-note">{{icon:code}}<span>{{t:pj.src}}</span></p>
-    <p class="en-note">{{t:pj.ennote}}</p>
   </div>
 </section>
 
-<!-- Insights -->
-<section class="section lab" id="insights" aria-labelledby="in-title">
+<!-- 7. Web & AI engineering showcase: dark band -->
+<section class="section x-sec band-dark x-show" id="engineering" aria-labelledby="we-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="in-title">{{t:in.title}}</h2>
-      <p>{{t:in.sub}}</p>
+    <header class="x-head">
+      <p class="x-kicker">{{t:ex.c}}</p>
+      <h2 id="we-title">{{t:we.title}}</h2>
+      <p class="x-sub">{{t:we.sub}}</p>
+    </header>
+    <figure class="x-pipe" id="x-pipe" aria-labelledby="pipe-cap">
+      <ol class="x-pipe-row" role="img" aria-label="{{t:we.aria}}">
+        <li data-step="0"><small>{{t:we.n.in}}</small><b lang="en">Telegram</b></li>
+        <li data-step="1"><small>{{t:we.n.flow}}</small><b lang="en">n8n</b></li>
+        <li data-step="2"><small>{{t:we.n.ai}}</small><b lang="en">Claude</b></li>
+        <li data-step="3"><small>{{t:we.n.tools}}</small><b lang="en">Google Calendar · Sheets</b></li>
+        <li data-step="4"><small>{{t:we.n.out}}</small><b lang="en">Telegram</b></li>
+      </ol>
+      <p class="x-pipe-err" data-step="5" aria-hidden="true"><i></i><small>{{t:we.n.err}}</small><b lang="en">n8n error workflow → Telegram</b></p>
+      <figcaption id="pipe-cap" class="scene-note">{{t:we.note}}</figcaption>
+    </figure>
+    <ul class="x-show-grid">
+      <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:cloud}}</span><h3>{{t:we.c1.t}}</h3><p>{{t:we.c1.d}}</p><a href="{{root}}projects/fixible-intelligent-agent/" lang="en">Fixible Intelligent Agent {{icon:arrow}}</a></li>
+      <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:code}}</span><h3>{{t:we.c2.t}}</h3><p>{{t:we.c2.d}}</p><a href="{{root}}projects/fixible-web-engine/" lang="en">Fixible Web Engine {{icon:arrow}}</a></li>
+      <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:check}}</span><h3>{{t:we.c3.t}}</h3><p>{{t:we.c3.d}}</p><a href="{{root}}projects/it-command-center/" lang="en">Personal IT Command Center {{icon:arrow}}</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Fixible IT: six service divisions -->
+<section class="section x-sec" id="services" aria-labelledby="sv-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.services}}</p>
+      <h2 id="sv-title">{{t:sv.title}}</h2>
+      <p class="x-sub">{{t:sv.sub}}</p>
+    </header>
+    <ol class="x-divs">
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">01</span>
+        <h3>{{t:fx.d1.t}}</h3>
+        <p>{{t:fx.d1.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/website-design-development/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          <a href="{{root}}projects/fixible-web-engine/">{{t:fx.related}}: <span lang="en">Fixible Web Engine</span> {{icon:arrow}}</a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">02</span>
+        <h3>{{t:fx.d2.t}}</h3>
+        <p>{{t:fx.d2.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/business-software-saas/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          <a href="{{root}}projects/onedesk-cheque-writer/">{{t:fx.related}}: <span lang="en">OneDesk Cheque Writer</span> {{icon:arrow}}</a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">03</span>
+        <h3>{{t:fx.d3.t}}</h3>
+        <p>{{t:fx.d3.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/ai-business-automation/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          <a href="{{root}}projects/fixible-intelligent-agent/">{{t:fx.related}}: <span lang="en">Fixible Intelligent Agent</span> {{icon:arrow}}</a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">04</span>
+        <h3>{{t:fx.d4.t}}</h3>
+        <p>{{t:fx.d4.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/brand-identity-digital-ecosystem/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          <a href="{{root}}projects/fixible-it/">{{t:fx.related}}: <span lang="en">Fixible IT</span> {{icon:arrow}}</a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">05</span>
+        <h3>{{t:fx.d5.t}}</h3>
+        <p>{{t:fx.d5.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/digital-marketing-seo/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">06</span>
+        <h3>{{t:fx.d6.t}}</h3>
+        <p>{{t:fx.d6.d}}</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/managed-it-infrastructure/" rel="noopener">{{t:fx.link}} {{icon:external}}</a>
+          <a href="#experience">{{t:fx.xp}} {{icon:arrow}}</a>
+        </div>
+      </li>
+    </ol>
+    <div class="x-fx-foot">
+      <p><b lang="en">Fixible IT</b> · {{t:role.fx}} · {{t:xp.fx.when}}</p>
+      <div class="btns">
+        <a class="btn primary" href="https://fixibleit.com/" rel="noopener">{{t:fx.cta}} {{icon:external}}</a>
+        <a class="btn" href="https://fixibleit.com/about/" rel="noopener">{{t:fx.profile}} {{icon:external}}</a>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- 9. Interactive technical lab: dark showcase -->
+<!-- Insights -->
+<section class="section lab band-dark x-sec" id="insights" aria-labelledby="in-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.insights}}</p>
+      <h2 id="in-title">{{t:in.title}}</h2>
+      <p class="x-sub">{{t:in.sub}}</p>
+    </header>
     <figure class="scene-wrap in-scene" aria-labelledby="scene-cap">
           <h3 class="scene-title">{{t:in.scene}}</h3>
           <div class="scene-frame" id="scene-frame">
@@ -292,8 +425,9 @@
   </div>
 </section>
 
+
 <!-- Device explorer: exploded views (v4.5) -->
-<section class="section dx" id="explorer" aria-labelledby="dx-title">
+<section class="section dx band-dark" id="explorer" aria-labelledby="dx-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="dx-title">{{t:dx.title}}</h2>
@@ -317,36 +451,9 @@
   </div>
 </section>
 
-<!-- Learn and tools: large calls to action (v4.6) -->
-<section class="section learn" id="learn" aria-label="{{t:lr.hub.k}}, {{t:lr.tools.k}}">
-  <div class="wrap">
-    <div class="learn-grid">
-      <article class="learn-card">
-        <span class="learn-ic" aria-hidden="true">{{icon:file}}</span>
-        <p class="learn-k">{{t:lr.hub.k}}</p>
-        <h3>{{t:lr.hub.t}}</h3>
-        <p class="learn-d">{{t:lr.hub.d}}</p>
-        <a class="btn primary big" href="{{root}}knowledge/">{{t:lr.hub.btn}} {{icon:arrow}}</a>
-      </article>
-      <article class="learn-card">
-        <span class="learn-ic" aria-hidden="true">{{icon:support}}</span>
-        <p class="learn-k">{{t:lr.tools.k}}</p>
-        <h3>{{t:lr.tools.t}}</h3>
-        <p class="learn-d">{{t:lr.tools.d}}</p>
-        <ul class="dx-tool-chips">
-          <li><a href="{{root}}knowledge/tools/#subnet" lang="en">Subnet</a></li>
-          <li><a href="{{root}}knowledge/tools/#cctv" lang="en">CCTV storage</a></li>
-          <li><a href="{{root}}knowledge/tools/#raid" lang="en">RAID</a></li>
-          <li><a href="{{root}}knowledge/tools/#password" lang="en">Passwords</a></li>
-        </ul>
-        <a class="btn primary big" href="{{root}}knowledge/tools/">{{t:lr.tools.btn}} {{icon:arrow}}</a>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- Server rack: scroll-driven 3D walkthrough -->
-<section class="section rack" id="rack" aria-labelledby="rk-title">
+<section class="section rack band-dark" id="rack" aria-labelledby="rk-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="rk-title">{{t:rk.title}}</h2>
@@ -372,21 +479,36 @@
   </div>
 </section>
 
-<!-- Achievements -->
-<section class="section" id="achievements" aria-labelledby="ac-title">
+
+<!-- 10. Career & availability -->
+<section class="section x-sec x-alt" id="availability" aria-labelledby="cr-title">
   <div class="wrap">
-    <div class="dx-float" data-dx-float="ups" aria-hidden="true"></div>
-    <div class="section-head">
-      <h2 id="ac-title">{{t:ac.title}}</h2>
-      <p>{{t:ac.sub}}</p>
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.career}}</p>
+      <h2 id="cr-title">{{t:cr.title}}</h2>
+      <p class="x-sub">{{t:cr.sub}}</p>
+    </header>
+    <div class="x-career">
+      <dl class="x-facts">
+        <div><dt>{{t:cr.roles.k}}</dt><dd>{{t:cr.roles.v}}</dd></div>
+        <div><dt>{{t:cr.reloc.k}}</dt><dd>{{t:cr.reloc.v}}</dd></div>
+        <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}} <span class="mono">GMT+6</span></dd></div>
+        <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
+        <div><dt>{{t:about.f.edu.k}}</dt><dd>{{t:about.f.edu.v}}</dd></div>
+      </dl>
+      <div class="x-career-side">
+        <h3>{{t:sv.how}}</h3>
+        <ol class="engage-list">
+          <li><span class="engage-icon">{{icon:briefcase}}</span><div><h4>{{t:sv.e1.t}}</h4><p>{{t:sv.e1.d}}</p></div></li>
+          <li><span class="engage-icon">{{icon:calendar}}</span><div><h4>{{t:sv.e2.t}}</h4><p>{{t:sv.e2.d}}</p></div></li>
+          <li><span class="engage-icon">{{icon:support}}</span><div><h4>{{t:sv.e3.t}}</h4><p>{{t:sv.e3.d}}</p></div></li>
+        </ol>
+        <div class="btns">
+          <a class="btn primary" href="{{root}}career/">{{t:cr.btn}} {{icon:arrow}}</a>
+          <a class="btn" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:ui.cv}}</a>
+        </div>
+      </div>
     </div>
-    <dl class="figures">
-      <div><dt>{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> {{t:ac.f1.v}}</dd></div>
-      <div><dt>{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> {{t:ac.f2.v}}</dd></div>
-      <div><dt>{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> {{t:ac.f3.v}}</dd></div>
-      <div><dt>{{t:ac.f4.k}}</dt><dd><b>{{t:ac.f4.n}}</b> {{t:ac.f4.v}}</dd></div>
-      <div><dt>{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> {{t:ac.f5.v}}</dd></div>
-    </dl>
     <h3 class="creds-title">{{t:ac.creds}}</h3>
     <div class="creds">
       <div class="cred">
@@ -405,8 +527,43 @@
   </div>
 </section>
 
+<!-- 11. Knowledge Hub and free tools -->
+<!-- Learn and tools: large calls to action (v4.6) -->
+<section class="section learn x-sec" id="learn" aria-labelledby="lr-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:ui.hub}}</p>
+      <h2 id="lr-title">{{t:lr.title}}</h2>
+    </header>
+    <div class="learn-grid">
+      <article class="learn-card">
+        <span class="learn-ic" aria-hidden="true">{{icon:file}}</span>
+        <p class="learn-k">{{t:lr.hub.k}}</p>
+        <h3>{{t:lr.hub.t}}</h3>
+        <p class="learn-d">{{t:lr.hub.d}}</p>
+        <a class="btn primary big" href="{{root}}knowledge/">{{t:lr.hub.btn}} {{icon:arrow}}</a>
+      </article>
+      <article class="learn-card">
+        <span class="learn-ic" aria-hidden="true">{{icon:support}}</span>
+        <p class="learn-k">{{t:lr.tools.k}}</p>
+        <h3>{{t:lr.tools.t}}</h3>
+        <p class="learn-d">{{t:lr.tools.d}}</p>
+        <ul class="dx-tool-chips">
+          <li><a href="{{root}}knowledge/tools/#subnet" lang="en">Subnet</a></li>
+          <li><a href="{{root}}knowledge/tools/#cctv" lang="en">CCTV storage</a></li>
+          <li><a href="{{root}}knowledge/tools/#raid" lang="en">RAID</a></li>
+          <li><a href="{{root}}knowledge/tools/#password" lang="en">Passwords</a></li>
+        </ul>
+        <a class="btn primary big" href="{{root}}knowledge/tools/">{{t:lr.tools.btn}} {{icon:arrow}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- 12. Contact -->
 <!-- Contact -->
-<section class="section contact" id="contact" aria-labelledby="ct-title">
+<section class="section contact x-sec x-alt" id="contact" aria-labelledby="ct-title">
   <div class="wrap contact-card">
     <div>
       <h2 id="ct-title">{{t:ct.title}}</h2>
@@ -441,6 +598,7 @@
     </form>
   </div>
 </section>
+
 
 <a class="fab" id="fab" href="#contact" tabindex="-1">{{icon:mail}}<span>{{t:hero.cta2}}</span></a>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="bn" href="https://mdhossaincloud.github.io/bn/">
 <link rel="alternate" hreflang="x-default" href="https://mdhossaincloud.github.io/">
 <meta name="author" content="Md. Hossain">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#faf8f4">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Md. Hossain">
@@ -34,10 +34,12 @@
 <meta name="twitter:image" content="https://mdhossaincloud.github.io/assets/img/og-card.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=5.0.0">
-<script>/* theme before paint: dark by default, remembered choice wins */
+<link rel="stylesheet" href="../assets/css/site.css?v=6.0.0">
+<link rel="stylesheet" href="../assets/css/exec.css?v=6.0.0">
+<script>/* theme before paint: light by default (v6), remembered choice wins */
 (function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
 <script>window.I18N={"copied":"E-Mail-Adresse kopiert","copyfail":"Kopieren fehlgeschlagen. Die Adresse lautet ","step":"Schritt {n} von {m}","prev":"Vorheriger Schritt","next":"Nächster Schritt","play":"Alle Schritte abspielen","pause":"Pause","mailsubject":"Anfrage über die Website","types":{"cloud":["Cloud-Dienste","Microsoft 365 und andere Onlinedienste: E-Mail, Identität und Dateien, erreichbar über das Internet."],"isp":["Internet / Provider","Das öffentliche Netz, das alle Standorte verbindet. Hier geht es um Leitungsqualität und Eskalationen beim Provider."],"fw":["Firewall & Router am Netzrand","Filtert den Datenverkehr, übernimmt NAT und terminiert die Site-to-Site-VPN-Tunnel."],"rt":["Filial-Router","Edge-Router der MikroTik-Klasse: Internetzugang, Routing und VPN-Tunnel zur Zentrale."],"sw":["Core-/Access-Switch","Verbindet kabelgebundene Geräte und trennt den Verkehr in VLANs."],"srv":["Server","Lokale Dienste wie Dateifreigaben, Verzeichnis- oder Verwaltungswerkzeuge."],"ap":["WLAN-Access-Point","Funkabdeckung. Kanalplanung und Authentifizierung bestimmen, wie zuverlässig das WLAN wirkt."],"pc":["Arbeitsplatz","Hier endet der meiste Support: Einrichtung, Zugriff, Updates und Fehlerbehebung."],"cam":["IP-Kamera","Über PoE mit Strom versorgt, überträgt Video in einem eigenen VLAN an den NVR."],"nvr":["NVR","Netzwerk-Videorekorder: zeichnet die Kameras auf und speichert die Aufnahmen für die Aufbewahrungsdauer."]},"sites":["Zentrale","Niederlassung A","Niederlassung B"],"vpn":"Site-to-Site-VPN"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mdhossaincloud.github.io/#person","name":"Md. Hossain","alternateName":"Md Hossain","url":"https://mdhossaincloud.github.io/","email":"mailto:mdhossain.cloud@gmail.com","jobTitle":"Senior IT Officer","worksFor":{"@type":"Organization","name":"MKR Group"},"affiliation":{"@type":"Organization","name":"Fixible IT","url":"https://fixibleit.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsLanguage":["bn","en"],"knowsAbout":["IT support","Systems administration","Network administration","Microsoft 365 administration","Active Directory","Group Policy","MikroTik","Site-to-site VPN","VLAN","IP CCTV and NVR","IT asset management","PowerShell","WordPress","WooCommerce"],"sameAs":["https://www.linkedin.com/in/mdhossain-cloud","https://github.com/mdhossaincloud"]},{"@type":"WebSite","@id":"https://mdhossaincloud.github.io/#website","url":"https://mdhossaincloud.github.io/","name":"Md. Hossain","inLanguage":["en","de","fr","es","it","pt","nl","zh-Hans","bn"],"publisher":{"@id":"https://mdhossaincloud.github.io/#person"}},{"@type":"ProfilePage","url":"https://mdhossaincloud.github.io/de/","inLanguage":"de","mainEntity":{"@id":"https://mdhossaincloud.github.io/#person"}}]}</script>
@@ -51,7 +53,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sf-2)" stroke="var(--ln-2)"/><path d="M6 22V10l4.5 6 4.5-6v12" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 10v12M26 10v12M19 16h7" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Md. Hossain<small>IT-Support- und Systemingenieur</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
-      <ul class="nav-links"><li><a href="#about" data-spy="about">Über mich</a></li><li><a href="#experience" data-spy="experience">Erfahrung</a></li><li><a href="#expertise" data-spy="expertise">Kompetenzen</a></li><li><a href="#services" data-spy="services">Leistungen</a></li><li><a href="#projects" data-spy="projects">Projekte</a></li><li><a href="#insights" data-spy="insights">Wissen</a></li><li><a href="#contact" data-spy="contact">Kontakt</a></li></ul>
+      <ul class="nav-links"><li><a href="#about" data-spy="about">Über mich</a></li><li><a href="#experience" data-spy="experience">Erfahrung</a></li><li><a href="#expertise" data-spy="expertise">Kompetenzen</a></li><li><a href="#services" data-spy="services">Leistungen</a></li><li><a href="#projects" data-spy="projects">Projekte</a></li><li><a href="../career/" data-spy="career">Career Hub</a></li><li><a href="#insights" data-spy="insights">Wissen</a></li><li><a href="#contact" data-spy="contact">Kontakt</a></li></ul>
     </nav>
     <details class="lang" id="lang">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>DE</span><span class="sr-only"> Sprache: Deutsch</span></summary>
@@ -61,40 +63,63 @@
     <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-label="Menü öffnen"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </header>
-<canvas id="bg" aria-hidden="true"></canvas>
-<main id="main">
+<main id="main" class="x-home">
 
-<!-- Hero -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-id"><img class="avatar" src="../assets/img/hossain-avatar.jpg" alt="" width="52" height="52">Wohnhaft in Dhaka, Bangladesch</p>
-      <h1 id="hero-title"><span class="h-name">Md. Hossain</span> <span class="h-role">IT-Support- und Systemingenieur</span></h1>
+<!-- 1. Hero: executive introduction -->
+<section class="x-hero" aria-labelledby="hero-title">
+  <div class="wrap x-hero-grid">
+    <div class="x-hero-copy">
+      <p class="x-eyebrow"><b>Md. Hossain</b><span>IT-Support- und Systemingenieur</span></p>
+      <h1 id="hero-title">Engineering reliable IT. <span>Building intelligent digital solutions.</span></h1>
       <p class="lead">Ich plane und betreibe die IT, auf die wachsende Unternehmen angewiesen sind: Netzwerke, die jeden Standort verbinden, Microsoft 365 und Active Directory, die einfach funktionieren, und Videoüberwachung, die zuverlässig aufzeichnet. Acht Jahre in Produktions- und Konzernumgebungen in Bangladesch, mit über 150 betreuten Menschen an vier Standorten.</p>
       <div class="btns">
-        <a class="btn primary" href="#experience">Erfahrung ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Kontakt aufnehmen</a>
+        <a class="btn primary big" href="#experience">Erfahrung ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download my CV</a>
       </div>
-      <dl class="spec">
+      <p class="x-hero-links"><a href="#projects">Explore technical projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contact">Kontakt aufnehmen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <p class="x-avail"><i aria-hidden="true"></i>Open to relocation across Europe. Work-permit sponsorship required.</p>
+    </div>
+    <aside class="x-profile" aria-label="Md. Hossain">
+      <figure>
+        <img src="../assets/img/hossain-portrait.jpg" alt="Md. Hossain" width="360" height="450" fetchpriority="high" decoding="async">
+        <figcaption><b>Md. Hossain</b><span>Dhaka, Bangladesch</span></figcaption>
+      </figure>
+      <dl>
+        <div><dt>Current role</dt><dd>Senior IT Officer, MKR Group</dd></div>
+        <div><dt>Also</dt><dd>Co-founder & Technical Lead, <span lang="en">Fixible IT</span></dd></div>
         <div><dt>Erfahrung</dt><dd>8+ Jahre Unternehmens-IT</dd></div>
         <div><dt>Schwerpunkt</dt><dd>Microsoft 365, Netzwerke, Automatisierung</dd></div>
-        <div><dt>Umfang</dt><dd>150+ Benutzer, 4 Standorte</dd></div>
-        <div><dt>Verfügbarkeit</dt><dd>Offen für Stellen und Projekte</dd></div>
       </dl>
-    </div>
-    <div class="hero-visual" aria-hidden="true"></div>
+    </aside>
   </div>
 </section>
 
-<!-- About -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap about-grid">
-    <figure class="about-photo">
-      <img src="../assets/img/hossain-portrait.jpg" alt="Md. Hossain" width="360" height="450" loading="lazy" decoding="async">
-      <figcaption>Md. Hossain<span>Dhaka, Bangladesch</span></figcaption>
-    </figure>
-    <div class="about-copy">
+<!-- 2. Key achievements: dark band -->
+<section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
+  <div class="wrap">
+    <header class="x-head x-head-row">
+      <h2 id="ac-title">Erfolge</h2>
+      <p class="x-sub">Meilensteine aus meiner Arbeit, wie in meinem Lebenslauf angegeben, und Nachweise mit öffentlichen Prüflinks.</p>
+    </header>
+    <dl class="figures x-figures">
+      <div><dt>Erfahrung</dt><dd><b>8+</b> Jahre Unternehmens-IT</dd></div>
+      <div><dt>Betreute Benutzer</dt><dd><b>150+</b> Benutzer an 4 Regionalstandorten</dd></div>
+      <div><dt>Servicequalität</dt><dd><b>98%+</b> durchschnittliche SLA-Erfüllung</dd></div>
+      <div><dt>Zuverlässigkeit</dt><dd><b>99.9%</b> Netzwerkverfügbarkeit über alle Standorte</dd></div>
+      <div><dt>Videoüberwachung</dt><dd><b>256</b> IP-Kameras an 6 Standorten</dd></div>
+      <div><dt>Automation</dt><dd><b>10</b> production n8n workflows with error alerting</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3. About -->
+<section class="section x-sec" id="about" aria-labelledby="about-title">
+  <div class="wrap x-split">
+    <header class="x-head">
+      <p class="x-kicker">Über mich</p>
       <h2 id="about-title">Menschen und Systeme verbunden halten</h2>
+    </header>
+    <div class="x-split-body">
       <div class="prose">
         <p class="big">Meine IT-Laufbahn begann 2018 im Support eines bangladeschischen Produktionsunternehmens, wo ich über 250 Mitarbeitende in Fertigung und Büro arbeitsfähig hielt. Seit 2020 bin ich Senior IT Officer bei der MKR Group und verantwortlich für Benutzer, Netzwerke und Sicherheitssysteme an vier Regionalstandorten.</p>
         <p>Mir liegt die unauffällige Seite der IT am Herzen: Netzwerke, die laufen, Konten, die korrekt angelegt und entfernt werden, Kameras, die zuverlässig aufzeichnen, und eine Dokumentation, mit der morgen jemand anderes übernehmen kann.</p>
@@ -112,19 +137,88 @@
   </div>
 </section>
 
-<!-- Experience -->
-<section class="section" id="experience" aria-labelledby="xp-title">
+<!-- 4. Core technical expertise -->
+<section class="section x-sec x-alt" id="expertise" aria-labelledby="exp-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="xp-title">Acht Jahre praktische IT-Arbeit</h2>
-      <p>Produktions- und Konzernumgebungen in Bangladesch, vom First-Level-Support bis zur Infrastruktur mehrerer Standorte.</p>
+    <header class="x-head">
+      <p class="x-kicker">Kompetenzen</p>
+      <h2 id="exp-title">Kompetenzen, geordnet nach praktischer Nutzung</h2>
+      <p class="x-sub">Keine Prozentbalken. Jede Fähigkeit ist danach markiert, wie oft sie Teil meiner tatsächlichen Arbeit ist.</p>
+    </header>
+    <div class="x-cap">
+      <section class="x-cap-col" aria-labelledby="cap-a" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><h3 id="cap-a">IT support & systems</h3></header>
+        <ul>
+          <li>Unternehmens-IT-Support, L1 bis L3</li>
+          <li><span lang="en">ServiceNow</span></li>
+          <li><span lang="en">Microsoft 365</span></li>
+          <li><span lang="en">Active Directory</span></li>
+          <li><span lang="en">Group Policy</span></li>
+          <li><span lang="en">Windows Enterprise</span></li>
+          <li><span lang="en">Windows Server</span> <small>Fundierte Kenntnisse</small></li>
+          <li>IT-Asset-Management</li>
+          <li>IT-Dokumentation</li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-b" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg></span><h3 id="cap-b">Networking & infrastructure</h3></header>
+        <ul>
+          <li><span lang="en">MikroTik RouterOS</span></li>
+          <li><span lang="en">TCP/IP</span></li>
+          <li><span lang="en">Subnetting</span></li>
+          <li><span lang="en">LAN / WAN</span></li>
+          <li><span lang="en">VLAN</span></li>
+          <li><span lang="en">GRE</span></li>
+          <li><span lang="en">Site-to-site VPN</span></li>
+          <li><span lang="en">Wi-Fi</span></li>
+          <li><span lang="en">IP CCTV / NVR</span></li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-c" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><h3 id="cap-c">Automation & AI</h3></header>
+        <ul>
+          <li><span lang="en">PowerShell</span></li>
+          <li><span lang="en">Python</span></li>
+          <li><span lang="en">n8n</span></li>
+          <li><span lang="en">REST APIs</span></li>
+          <li><span lang="en">Claude Code</span></li>
+          <li><span lang="en">Claude API</span></li>
+          <li>AI agents</li>
+          <li><span lang="en">Google Workspace APIs</span></li>
+        </ul>
+      </section>
+      <section class="x-cap-col" aria-labelledby="cap-d" data-rv>
+        <header><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3 id="cap-d">Web & software</h3></header>
+        <ul>
+          <li><span lang="en">WordPress</span></li>
+          <li><span lang="en">WooCommerce</span></li>
+          <li><span lang="en">Next.js</span></li>
+          <li><span lang="en">React</span></li>
+          <li><span lang="en">TypeScript</span></li>
+          <li><span lang="en">Git / GitHub</span></li>
+          <li><span lang="en">Python</span></li>
+          <li><span lang="en">PySide6</span></li>
+          <li><span lang="en">SQLite</span></li>
+        </ul>
+      </section>
     </div>
+  </div>
+</section>
+
+<!-- 5. Professional experience -->
+<section class="section x-sec" id="experience" aria-labelledby="xp-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Erfahrung</p>
+      <h2 id="xp-title">Acht Jahre praktische IT-Arbeit</h2>
+      <p class="x-sub">Produktions- und Konzernumgebungen in Bangladesch, vom First-Level-Support bis zur Infrastruktur mehrerer Standorte.</p>
+    </header>
     <ol class="timeline">
       <li class="role current">
         <div class="when">Feb. 2020 – heute</div>
         <div class="body">
           <h3>Senior IT Officer</h3>
-          <p class="org">MKR Group, Dhaka</p>
+          <p class="org"><span lang="en">MKR Group</span>, Dhaka</p>
           <ul>
             <li>L2/L3-Support für über 150 Benutzer an vier Regionalstandorten über ServiceNow, mit einer durchschnittlichen SLA-Erfüllung von über 98 %.</li>
             <li>Administration von Microsoft 365 und Active Directory: Bereitstellung, Gruppenberechtigungen und per PowerShell automatisierte Kontoeinrichtung.</li>
@@ -136,11 +230,24 @@
           </ul>
         </div>
       </li>
+      <li class="role current">
+        <div class="when">2022 – Present</div>
+        <div class="body">
+          <h3>Co-founder & Technical Lead</h3>
+          <p class="org"><span lang="en">Fixible IT</span>, Dhaka <span class="x-note">Alongside full-time employment</span></p>
+          <ul>
+            <li>Started Fixible IT in 2022 and established it as a company with a business partner in late 2023. I lead all technical work and service delivery; my partner manages finance, logistics and staff.</li>
+            <li>Built the company website on WordPress and WooCommerce, and a reusable Next.js, React and TypeScript website engine for client sites.</li>
+            <li>Self-host n8n on Ubuntu behind a Cloudflare Tunnel, running 10 production workflows with error alerting.</li>
+            <li>Automated daily text, photo and video posts to a Facebook Page and YouTube, with a post watcher and Telegram status reports.</li>
+          </ul>
+        </div>
+      </li>
       <li class="role">
         <div class="when">Juli 2018 – Jan. 2020</div>
         <div class="body">
           <h3>IT Officer</h3>
-          <p class="org">Alif Embroidery Village Ltd, Dhaka</p>
+          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, Dhaka</p>
           <ul>
             <li>First-Level-Support (L1/L2) für über 250 Mitarbeitende: Windows, Peripheriegeräte und Büroanwendungen.</li>
             <li>Rollout von Arbeitsplätzen: Betriebssysteminstallation, Netzwerkkonfiguration, Virenschutz und Benutzereinrichtung.</li>
@@ -153,151 +260,179 @@
   </div>
 </section>
 
-<!-- Expertise -->
-<section class="section" id="expertise" aria-labelledby="exp-title">
+<!-- 6. Featured projects -->
+<section class="section x-sec x-alt" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="exp-title">Kompetenzen, geordnet nach praktischer Nutzung</h2>
-      <p>Keine Prozentbalken. Jede Fähigkeit ist danach markiert, wie oft sie Teil meiner tatsächlichen Arbeit ist.</p>
-    </div>
-    <ul class="levels" aria-label="Legende der Kompetenzstufen">
-      <li><span class="lv daily" aria-hidden="true"></span>Tägliche Praxis: fester Teil meiner Arbeit</li>
-      <li><span class="lv working" aria-hidden="true"></span>Fundierte Kenntnisse: regelmäßig eingesetzt</li>
-    </ul>
-    <div class="skill-grid">
-      <section class="skill-group" aria-labelledby="sg1">
-        <header><span class="sg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M12 10v4"/></svg></span><h3 id="sg1">Infrastruktur & Systemadministration</h3></header>
-        <ul>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Active Directory und Gruppenrichtlinien</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Microsoft-365-Administration</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>Windows-Server-Administration</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>Automatisierung mit PowerShell</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Benutzer- und Endgeräteverwaltung</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>IT-Asset-Management</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>ServiceNow und IT-Service-Management</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg2">
-        <header><span class="sg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg></span><h3 id="sg2">Netzwerk & Videoüberwachung</h3></header>
-        <ul>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Konfiguration von MikroTik-Routern</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>LAN/WAN-Infrastruktur</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>VLAN-Konfiguration</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Einrichtung und Fehlerbehebung von Site-to-Site-VPN</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>Netzwerküberwachung</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>IP-Kameras und NVR-Infrastruktur</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Netzwerk-Fehlerbehebung</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg3">
-        <header><span class="sg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><h3 id="sg3">IT-Betrieb & Support</h3></header>
-        <ul>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Unternehmens-IT-Support, L1 bis L3</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Incident- und Problem-Management</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Fehlerbehebung bei Hard- und Software</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>IT-Dokumentation</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>Vorbeugende Wartung der Infrastruktur</li>
-          <li><span class="lv daily" title="Tägliche Praxis"></span><span class="sr-only">Tägliche Praxis: </span>Service-Erbringung und SLA-Management</li>
-        </ul>
-      </section>
-      <section class="skill-group" aria-labelledby="sg4">
-        <header><span class="sg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3 id="sg4">Web & Software</h3></header>
-        <ul>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>WordPress und WooCommerce</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>Desktop-Anwendungen mit Python und PySide6</li>
-          <li><span class="lv working" title="Fundierte Kenntnisse"></span><span class="sr-only">Fundierte Kenntnisse: </span>SQLite-Datenbanken</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section services" id="services" aria-labelledby="sv-title">
-  <div class="wrap">
-    <div class="dx-float" data-dx-float="server" aria-hidden="true"></div>
-    <div class="section-head">
-      <h2 id="sv-title">Leistungen für Unternehmen in Bangladesch</h2>
-      <p>Die Arbeit, die ich täglich für eine Unternehmensgruppe mit mehreren Standorten leiste, für Büros, Fabriken, Geschäfte und Haushalte in Bangladesch.</p>
-    </div>
-    <div class="reel">
-      <video id="reel" muted loop playsinline preload="none" poster="../assets/media/infrastructure-loop.jpg" aria-hidden="true">
-        <source src="../assets/media/infrastructure-loop.mp4" type="video/mp4">
-      </video>
-      <div class="reel-copy">
-        <p>Zuverlässige IT ist meist unsichtbar: Datenverkehr zwischen Standorten, laufende Backups, aufzeichnende Kameras. Meine Aufgabe ist es, dass das so bleibt.</p>
-      </div>
-    </div>
-    <ul class="svc-grid">
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><h3>IT-Betreuung</h3><p>Monatlicher oder bedarfsweiser Support für Benutzer, PCs, Drucker und E-Mail, vor Ort in Dhaka oder per Fernwartung.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg></span><h3>Büronetzwerke & WLAN</h3><p>Strukturiertes LAN, Business-WLAN, MikroTik-Routing, VLANs und VPN-Verbindungen zwischen Niederlassungen.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><h3>Microsoft 365 & geschäftliche E-Mail</h3><p>E-Mail mit eigener Domain, Einrichtung und Migration von Microsoft 365, Lizenzen und Benutzerverwaltung.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><h3>Active Directory & IT-Richtlinien</h3><p>Zentrale Benutzerkonten, Gruppenrichtlinien, Arbeitsplatzstandards und Zugriffskontrolle.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12l4 3-4 3H3z"/><path d="M7 13v4M4 17h6M19 10h2"/></svg></span><h3>Videoüberwachung & Zutrittssysteme</h3><p>IP-Kameras und NVRs, im Netzwerk geplant, mit sicherem Fernzugriff.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M12 10v4"/></svg></span><h3>Server, Backups & IT-Bestand</h3><p>Dateiserver, Sicherungsroutinen, Inventarverzeichnisse und vorbeugende Wartung.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><h3>Einrichtung neuer Büros & Filialen</h3><p>IT aus einer Hand für einen neuen Standort: Arbeitsplätze, Netzwerk, Telefonie, Drucker und Dokumentation.</p></li>
-      <li class="svc"><span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3>Websites & individuelle PCs</h3><p>Websites mit WordPress und WooCommerce sowie individuelle PC-Konfigurationen und Hardwarebeschaffung.</p></li>
-    </ul>
-    <div class="engage">
-      <h3>Formen der Zusammenarbeit</h3>
-      <ol class="engage-list">
-        <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h4>Festanstellung</h4><p>Stellen im IT-Support, in der System- oder Netzwerkadministration, in Bangladesch oder im Ausland.</p></div></li>
-        <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span><div><h4>Projektbasis</h4><p>Ein klar umrissener Auftrag: Netzwerk-Upgrade, Migration zu Microsoft 365, Einrichtung einer neuen Filiale.</p></div></li>
-        <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><div><h4>Monatliche Betreuung</h4><p>Laufende IT-Betreuung für kleine Büros, vor Ort in Dhaka oder per Fernwartung.</p></div></li>
-      </ol>
-      <a class="btn primary" href="#contact">Anliegen besprechen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section class="section" id="projects" aria-labelledby="proj-title">
-  <div class="wrap">
-    <div class="dx-float" data-dx-float="nvr" aria-hidden="true"></div>
-    <div class="section-head">
+    <header class="x-head">
+      <p class="x-kicker">Projekte</p>
       <h2 id="proj-title">Projekte</h2>
-      <p>Was ich neben meiner Anstellung aufbaue, klar getrennt von meinem Arbeitgeber.</p>
-    </div>
-
-    <div class="projects">
-      <a class="project venture" href="../projects/fixible-it/">
-        <div><p class="venture-role">Mitgründer, technische Leitung</p><h3>Fixible IT</h3><p>IT-Dienstleistungen und Technikprodukte für Haushalte und kleine Unternehmen in Bangladesch.</p></div>
-        <div><div class="meta"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">PHP</span></div><span class="status">Live auf fixibleit.com</span></div>
+      <p class="x-sub">Was ich neben meiner Anstellung aufbaue, klar getrennt von meinem Arbeitgeber.</p>
+    </header>
+    <div class="x-projects">
+      <a class="x-proj x-proj-lead" href="../projects/fixible-it/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <p class="x-proj-role">Mitgründer, technische Leitung</p><h3 lang="en">Fixible IT</h3>
+        <p>IT-Dienstleistungen und Technikprodukte für Haushalte und kleine Unternehmen in Bangladesch.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">WordPress</span><span class="tag">WooCommerce</span></div><span class="status">Live auf fixibleit.com</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="project" href="../projects/onedesk-business/">
-        <div><h3>OneDesk Business</h3><p>A business and accounting platform: a modern, premium workspace designed for an unlimited product catalogue, with two products integrated.</p></div>
-        <div><div class="meta"><span class="tag">Business</span><span class="tag">Accounting</span></div><span class="status">Live</span></div>
+      <a class="x-proj" href="../projects/fixible-intelligent-agent/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Fixible Intelligent Agent</h3>
+        <p>Telegram AI assistant on self-hosted n8n and Claude, with conversation memory and Google Calendar and Sheets tools.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">n8n</span><span class="tag">Claude</span><span class="tag">Telegram</span></div><span class="status">In production</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="project" href="../projects/hossain-onedesk/">
-        <div><h3>Hossain OneDesk</h3><p>Offline-fähige Windows-Anwendung für Produktivität und IT-Aufgabenverwaltung.</p></div>
-        <div><div class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">Funktionsfähig, im persönlichen Einsatz</span></div>
+      <a class="x-proj" href="../projects/it-command-center/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Personal IT Command Center</h3>
+        <p>Diese Website: ein statisches, schlankes Portfolio mit selbst entwickeltem 3D-Netzwerk und interaktivem Lab.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Version 5, November 2026</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="project" href="../projects/onedesk-cheque-writer/">
-        <div><h3>OneDesk Cheque Writer</h3><p>Windows-Anwendung zum Bedrucken von Schecks bangladeschischer Banken und zur Verwaltung von Scheckabläufen im Büro.</p></div>
-        <div><div class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">Live</span></div>
+      <a class="x-proj" href="../projects/hossain-onedesk/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Hossain OneDesk</h3>
+        <p>Offline-fähige Windows-Anwendung für Produktivität und IT-Aufgabenverwaltung.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">Funktionsfähig, im persönlichen Einsatz</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="project" href="../projects/it-command-center/">
-        <div><h3>Personal IT Command Center</h3><p>Diese Website: ein statisches, schlankes Portfolio mit selbst entwickeltem 3D-Netzwerk und interaktivem Lab.</p></div>
-        <div><div class="meta"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Version 5, November 2026</span></div>
+      <a class="x-proj" href="../projects/onedesk-cheque-writer/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">OneDesk Cheque Writer</h3>
+        <p>Windows-Anwendung zum Bedrucken von Schecks bangladeschischer Banken und zur Verwaltung von Scheckabläufen im Büro.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></div><span class="status">Live</span></div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="x-proj" href="../projects/fixible-web-engine/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">Fixible Web Engine</h3>
+        <p>Reusable Next.js, React and TypeScript engine for client websites, with automated visual and performance checks.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span></div><span class="status info">In active development</span></div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="x-proj" href="../projects/onedesk-business/" data-rv>
+        <span class="x-proj-n" aria-hidden="true"></span>
+        <h3 lang="en">OneDesk Business</h3>
+        <p>A business and accounting platform: a modern, premium workspace designed for an unlimited product catalogue, with two products integrated.</p>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">Business</span><span class="tag">Accounting</span></div><span class="status">Live</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
     <p class="src-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>Der Quellcode ist privat. Die Ordnerstruktur steht auf jeder Projektseite.</span></p>
-    <p class="en-note">Ausführliche Fallstudien sind auf Englisch verfasst.</p>
   </div>
 </section>
 
-<!-- Insights -->
-<section class="section lab" id="insights" aria-labelledby="in-title">
+<!-- 7. Web & AI engineering showcase: dark band -->
+<section class="section x-sec band-dark x-show" id="engineering" aria-labelledby="we-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="in-title">Wissen: So funktioniert Unternehmens-IT</h2>
-      <p>Interaktive Erklärungen der Netzwerk- und Systemkonzepte hinter dem IT-Alltag. Wählen Sie ein Thema und gehen Sie es Schritt für Schritt durch. Die Erklärungen sind auf Englisch.</p>
+    <header class="x-head">
+      <p class="x-kicker">Automation & AI</p>
+      <h2 id="we-title">Web & AI engineering</h2>
+      <p class="x-sub">How the systems I build fit together: a message comes in, a workflow decides, an AI model assists, and a person stays in control.</p>
+    </header>
+    <figure class="x-pipe" id="x-pipe" aria-labelledby="pipe-cap">
+      <ol class="x-pipe-row" role="img" aria-label="Diagram of an automation pipeline: a message from Telegram enters an n8n workflow, which calls a Claude model and tools such as Google Calendar and Google Sheets, sends the reply and reports any failure to an error-alert workflow.">
+        <li data-step="0"><small>Message in</small><b lang="en">Telegram</b></li>
+        <li data-step="1"><small>Workflow</small><b lang="en">n8n</b></li>
+        <li data-step="2"><small>AI model</small><b lang="en">Claude</b></li>
+        <li data-step="3"><small>Tools</small><b lang="en">Google Calendar · Sheets</b></li>
+        <li data-step="4"><small>Reply out</small><b lang="en">Telegram</b></li>
+      </ol>
+      <p class="x-pipe-err" data-step="5" aria-hidden="true"><i></i><small>Error alert</small><b lang="en">n8n error workflow → Telegram</b></p>
+      <figcaption id="pipe-cap" class="scene-note">Illustrative diagram of my own automation stack. No client or employer systems are shown.</figcaption>
+    </figure>
+    <ul class="x-show-grid">
+      <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><h3>AI agents & workflow automation</h3><p>Self-hosted n8n on Ubuntu behind a Cloudflare Tunnel: 10 production workflows, each covered by a dedicated error-alert workflow.</p><a href="../projects/fixible-intelligent-agent/" lang="en">Fixible Intelligent Agent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3>Web engineering</h3><p>WordPress and WooCommerce for sites a team can edit; Next.js, React and TypeScript where speed and custom behaviour matter.</p><a href="../projects/fixible-web-engine/" lang="en">Fixible Web Engine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>AI-assisted engineering</h3><p>Claude Code for planning, multi-file changes, builds and verification, with every change reviewed before release.</p><a href="../projects/it-command-center/" lang="en">Personal IT Command Center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Fixible IT: six service divisions -->
+<section class="section x-sec" id="services" aria-labelledby="sv-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Leistungen</p>
+      <h2 id="sv-title">Leistungen für Unternehmen in Bangladesch</h2>
+      <p class="x-sub">Die Arbeit, die ich täglich für eine Unternehmensgruppe mit mehreren Standorten leiste, für Büros, Fabriken, Geschäfte und Haushalte in Bangladesch.</p>
+    </header>
+    <ol class="x-divs">
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">01</span>
+        <h3>Website Design & Development</h3>
+        <p>WordPress and WooCommerce builds, Next.js and React sites, and the reusable website engine behind client projects.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/website-design-development/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a href="../projects/fixible-web-engine/">Related project: <span lang="en">Fixible Web Engine</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">02</span>
+        <h3>Business Software & SaaS Solutions</h3>
+        <p>Windows desktop applications in Python, PySide6 and SQLite, such as OneDesk Cheque Writer.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/business-software-saas/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a href="../projects/onedesk-cheque-writer/">Related project: <span lang="en">OneDesk Cheque Writer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">03</span>
+        <h3>AI & Business Automation</h3>
+        <p>Self-hosted n8n workflows, API integrations and Claude-based assistants, with error alerting built in.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/ai-business-automation/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a href="../projects/fixible-intelligent-agent/">Related project: <span lang="en">Fixible Intelligent Agent</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">04</span>
+        <h3>Brand Identity & Digital Business Ecosystem</h3>
+        <p>The technical side of a brand launch: domain, business email and website set up as one system.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/brand-identity-digital-ecosystem/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a href="../projects/fixible-it/">Related project: <span lang="en">Fixible IT</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">05</span>
+        <h3>Digital Marketing, SEO & Growth</h3>
+        <p>Technical SEO and structured data on the sites I build, plus an automated publishing pipeline for Facebook and YouTube.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/digital-marketing-seo/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          
+        </div>
+      </li>
+      <li class="x-div" data-rv>
+        <span class="x-div-n" aria-hidden="true">06</span>
+        <h3>Managed IT & Technology Infrastructure</h3>
+        <p>The work I do every day: user support, Microsoft 365, Active Directory, MikroTik networks, VPN and IP CCTV.</p>
+        <div class="x-div-links">
+          <a href="https://fixibleit.com/services/managed-it-infrastructure/" rel="noopener">Service page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a href="#experience">My experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+    </ol>
+    <div class="x-fx-foot">
+      <p><b lang="en">Fixible IT</b> · Co-founder & Technical Lead · 2022 – Present</p>
+      <div class="btns">
+        <a class="btn primary" href="https://fixibleit.com/" rel="noopener">Visit fixibleit.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        <a class="btn" href="https://fixibleit.com/about/" rel="noopener">Company profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- 9. Interactive technical lab: dark showcase -->
+<!-- Insights -->
+<section class="section lab band-dark x-sec" id="insights" aria-labelledby="in-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Wissen</p>
+      <h2 id="in-title">Wissen: So funktioniert Unternehmens-IT</h2>
+      <p class="x-sub">Interaktive Erklärungen der Netzwerk- und Systemkonzepte hinter dem IT-Alltag. Wählen Sie ein Thema und gehen Sie es Schritt für Schritt durch. Die Erklärungen sind auf Englisch.</p>
+    </header>
     <figure class="scene-wrap in-scene" aria-labelledby="scene-cap">
           <h3 class="scene-title">Ein Netzwerk mit mehreren Standorten in 3D</h3>
           <div class="scene-frame" id="scene-frame">
@@ -347,8 +482,9 @@
   </div>
 </section>
 
+
 <!-- Device explorer: exploded views (v4.5) -->
-<section class="section dx" id="explorer" aria-labelledby="dx-title">
+<section class="section dx band-dark" id="explorer" aria-labelledby="dx-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="dx-title">Device Explorer: see inside the hardware</h2>
@@ -372,36 +508,9 @@
   </div>
 </section>
 
-<!-- Learn and tools: large calls to action (v4.6) -->
-<section class="section learn" id="learn" aria-label="Knowledge Hub, Free IT tools">
-  <div class="wrap">
-    <div class="learn-grid">
-      <article class="learn-card">
-        <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-        <p class="learn-k">Knowledge Hub</p>
-        <h3>Learn IT the practical way</h3>
-        <p class="learn-d">Step-by-step guides on Microsoft 365, Active Directory, networking, MikroTik, CCTV and backups, plus learning paths and a plain-English glossary.</p>
-        <a class="btn primary big" href="../knowledge/">Open the Knowledge Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="learn-card">
-        <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span>
-        <p class="learn-k">Free IT tools</p>
-        <h3>Twelve tools for everyday IT work</h3>
-        <p class="learn-d">Subnet calculator, CCTV storage, RAID capacity, uptime, hash, password generator and more. They run in your browser; nothing is uploaded.</p>
-        <ul class="dx-tool-chips">
-          <li><a href="../knowledge/tools/#subnet" lang="en">Subnet</a></li>
-          <li><a href="../knowledge/tools/#cctv" lang="en">CCTV storage</a></li>
-          <li><a href="../knowledge/tools/#raid" lang="en">RAID</a></li>
-          <li><a href="../knowledge/tools/#password" lang="en">Passwords</a></li>
-        </ul>
-        <a class="btn primary big" href="../knowledge/tools/">Open the IT tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- Server rack: scroll-driven 3D walkthrough -->
-<section class="section rack" id="rack" aria-labelledby="rk-title">
+<section class="section rack band-dark" id="rack" aria-labelledby="rk-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="rk-title">Ein Blick in den Serverschrank</h2>
@@ -427,21 +536,36 @@
   </div>
 </section>
 
-<!-- Achievements -->
-<section class="section" id="achievements" aria-labelledby="ac-title">
+
+<!-- 10. Career & availability -->
+<section class="section x-sec x-alt" id="availability" aria-labelledby="cr-title">
   <div class="wrap">
-    <div class="dx-float" data-dx-float="ups" aria-hidden="true"></div>
-    <div class="section-head">
-      <h2 id="ac-title">Erfolge</h2>
-      <p>Meilensteine aus meiner Arbeit, wie in meinem Lebenslauf angegeben, und Nachweise mit öffentlichen Prüflinks.</p>
+    <header class="x-head">
+      <p class="x-kicker">Career Hub</p>
+      <h2 id="cr-title">Career & availability</h2>
+      <p class="x-sub">I am looking for an IT support, systems or network role with an international team. Open to relocation across Europe; work-permit sponsorship required.</p>
+    </header>
+    <div class="x-career">
+      <dl class="x-facts">
+        <div><dt>Target roles</dt><dd>IT Support Engineer (L2/L3), Systems Administrator, Network Administrator, IT Infrastructure Engineer</dd></div>
+        <div><dt>Relocation</dt><dd>Europe, with work-permit sponsorship</dd></div>
+        <div><dt>Standort</dt><dd>Dhaka, Bangladesch <span class="mono">GMT+6</span></dd></div>
+        <div><dt>Sprachen</dt><dd>Bengalisch (Muttersprache), Englisch (beruflich)</dd></div>
+        <div><dt>Ausbildung</dt><dd>Bachelor in Theologie und Islamwissenschaften, 2019</dd></div>
+      </dl>
+      <div class="x-career-side">
+        <h3>Formen der Zusammenarbeit</h3>
+        <ol class="engage-list">
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h4>Festanstellung</h4><p>Stellen im IT-Support, in der System- oder Netzwerkadministration, in Bangladesch oder im Ausland.</p></div></li>
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span><div><h4>Projektbasis</h4><p>Ein klar umrissener Auftrag: Netzwerk-Upgrade, Migration zu Microsoft 365, Einrichtung einer neuen Filiale.</p></div></li>
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><div><h4>Monatliche Betreuung</h4><p>Laufende IT-Betreuung für kleine Büros, vor Ort in Dhaka oder per Fernwartung.</p></div></li>
+        </ol>
+        <div class="btns">
+          <a class="btn primary" href="../career/">Open the Career Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Lebenslauf (PDF)</a>
+        </div>
+      </div>
     </div>
-    <dl class="figures">
-      <div><dt>Erfahrung</dt><dd><b>8+</b> Jahre Unternehmens-IT</dd></div>
-      <div><dt>Betreute Benutzer</dt><dd><b>150+</b> Benutzer an 4 Regionalstandorten</dd></div>
-      <div><dt>Videoüberwachung</dt><dd><b>256</b> IP-Kameras an 6 Standorten</dd></div>
-      <div><dt>Servicequalität</dt><dd><b>98%+</b> durchschnittliche SLA-Erfüllung</dd></div>
-      <div><dt>Zuverlässigkeit</dt><dd><b>99.9%</b> Netzwerkverfügbarkeit über alle Standorte</dd></div>
-    </dl>
     <h3 class="creds-title">Nachweise</h3>
     <div class="creds">
       <div class="cred">
@@ -460,8 +584,43 @@
   </div>
 </section>
 
+<!-- 11. Knowledge Hub and free tools -->
+<!-- Learn and tools: large calls to action (v4.6) -->
+<section class="section learn x-sec" id="learn" aria-labelledby="lr-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Wissensbereich</p>
+      <h2 id="lr-title">Knowledge Hub & free IT tools</h2>
+    </header>
+    <div class="learn-grid">
+      <article class="learn-card">
+        <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <p class="learn-k">Knowledge Hub</p>
+        <h3>Learn IT the practical way</h3>
+        <p class="learn-d">Step-by-step guides on Microsoft 365, Active Directory, networking, MikroTik, CCTV and backups, plus learning paths and a plain-English glossary.</p>
+        <a class="btn primary big" href="../knowledge/">Open the Knowledge Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="learn-card">
+        <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span>
+        <p class="learn-k">Free IT tools</p>
+        <h3>Twelve tools for everyday IT work</h3>
+        <p class="learn-d">Subnet calculator, CCTV storage, RAID capacity, uptime, hash, password generator and more. They run in your browser; nothing is uploaded.</p>
+        <ul class="dx-tool-chips">
+          <li><a href="../knowledge/tools/#subnet" lang="en">Subnet</a></li>
+          <li><a href="../knowledge/tools/#cctv" lang="en">CCTV storage</a></li>
+          <li><a href="../knowledge/tools/#raid" lang="en">RAID</a></li>
+          <li><a href="../knowledge/tools/#password" lang="en">Passwords</a></li>
+        </ul>
+        <a class="btn primary big" href="../knowledge/tools/">Open the IT tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- 12. Contact -->
 <!-- Contact -->
-<section class="section contact" id="contact" aria-labelledby="ct-title">
+<section class="section contact x-sec x-alt" id="contact" aria-labelledby="ct-title">
   <div class="wrap contact-card">
     <div>
       <h2 id="ct-title">Lassen Sie uns zuverlässige IT aufbauen.</h2>
@@ -497,10 +656,11 @@
   </div>
 </section>
 
+
 <a class="fab" id="fab" href="#contact" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Kontakt aufnehmen</span></a>
 
 </main>
-<footer class="site-footer">
+<footer class="site-footer band-dark">
   <div class="foot-signal" aria-hidden="true"><span>01010010 01000101 01001100 01001001 01000001 01000010 01001100 01000101 00100000 01001001 01010100 00101100 00100000 01010001 01010101 01001001 01000101 01010100 01001100 01011001 00100000 01010010 01010101 01001110 01001110 01001001 01001110 01000111 00100000 01010010 01000101 01001100 01001001 01000001 01000010 01001100 01000101 00100000 01001001 01010100 00101100 00100000 01010001 01010101 01001001 01000101 01010100 01001100 01011001 00100000 01010010 01010101 01001110 01001110 01001001 01001110 01000111 00100000</span></div>
   <div class="wrap foot-cta">
     <div><p class="foot-cta-k"><i aria-hidden="true"></i>Offen für Stellen und Projekte</p><h2>IT-Infrastruktur, Microsoft 365 und Netzwerke für wachsende Unternehmen, aus Dhaka.</h2></div>
@@ -517,7 +677,7 @@
     </div>
     <nav class="foot-col" aria-label="Entdecken">
       <h2>Entdecken</h2>
-      <ul><li><a href="#about">Über mich</a></li><li><a href="#experience">Erfahrung</a></li><li><a href="#services">Leistungen</a></li><li><a href="#projects">Projekte</a></li></ul>
+      <ul><li><a href="#about">Über mich</a></li><li><a href="#experience">Erfahrung</a></li><li><a href="#services">Leistungen</a></li><li><a href="#projects">Projekte</a></li><li><a href="../career/">Career Hub</a></li></ul>
     </nav>
     <nav class="foot-col" aria-label="Lernen">
       <h2>Lernen</h2>
@@ -548,13 +708,13 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/site.js?v=5.0.0" defer></script>
-<script src="../assets/js/bg.js?v=5.0.0" defer></script>
-<script src="../assets/js/scene.js?v=5.0.0" defer></script>
-<script src="../assets/js/lab-data.js?v=5.0.0" defer></script>
-<script src="../assets/js/lab.js?v=5.0.0" defer></script>
-<script src="../assets/js/explorer.js?v=5.0.0" defer></script>
-<script src="../assets/js/rack.js?v=5.0.0" defer></script>
-<script src="../assets/js/fx.js?v=5.0.0" defer></script>
+<script src="../assets/js/site.js?v=6.0.0" defer></script>
+<script src="../assets/js/scene.js?v=6.0.0" defer></script>
+<script src="../assets/js/lab-data.js?v=6.0.0" defer></script>
+<script src="../assets/js/lab.js?v=6.0.0" defer></script>
+<script src="../assets/js/explorer.js?v=6.0.0" defer></script>
+<script src="../assets/js/rack.js?v=6.0.0" defer></script>
+<script src="../assets/js/fx.js?v=6.0.0" defer></script>
+<script src="../assets/js/exec.js?v=6.0.0" defer></script>
 </body>
 </html>

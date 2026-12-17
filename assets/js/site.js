@@ -21,7 +21,7 @@
         : (themeBtn.dataset.labelLight || 'Switch to light theme'));
     }
     const meta = d.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = light ? '#f3f6fb' : '#070d1a';
+    if (meta) meta.content = light ? '#faf8f4' : '#0a1020';
   };
   syncThemeBtn();
   themeBtn?.addEventListener('click', () => {

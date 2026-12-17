@@ -33,9 +33,9 @@
   /* ---------- Colours from the design tokens ---------- */
   let C = {};
   const readColors = () => {
-    const s = getComputedStyle(document.documentElement);
+    const s = getComputedStyle(cv); /* own scope: a dark band keeps dark tokens */
     const g = (n) => s.getPropertyValue(n).trim();
-    const light = document.documentElement.dataset.theme === 'light';
+    const light = document.documentElement.dataset.theme === 'light' && !cv.closest('.band-dark');
     C = { bg: g('--bg'), sf: g('--sf'), sf2: g('--sf-2'), ln: g('--ln'), ln2: g('--ln-2'), acc: g('--acc'),
       cy: g('--cy'), ok: g('--ok'), warn: g('--warn'), mu: g('--mu'), ink: g('--ink'), light,
       hole: light ? '#1b2740' : '#050a14', red: '#ff5d6c' };

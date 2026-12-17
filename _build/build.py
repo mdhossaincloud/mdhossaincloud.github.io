@@ -36,7 +36,7 @@ NAME = "Md. Hossain"
 EMAIL = "mdhossain.cloud@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mdhossain-cloud"
 GITHUB = "https://github.com/mdhossaincloud"
-VERSION = "5.0.0"
+VERSION = "6.0.0"
 
 # code, label in its own language, BCP 47 tag, URL prefix ("" = default)
 LANGS = [
@@ -50,7 +50,8 @@ LANGS = [
     ("zh", "中文", "zh-Hans", "zh/"),
     ("bn", "বাংলা", "bn", "bn/"),
 ]
-NAV = ["about", "experience", "expertise", "services", "projects", "insights", "contact"]
+NAV = ["about", "experience", "expertise", "services", "projects", "career", "insights", "contact"]
+PAGE_NAV = {"career": "career/"}  # nav entries that are pages, not sections of the home page
 
 DICTS = {code: json.loads((I18N / f"{code}.json").read_text(encoding="utf-8")) for code, *_ in LANGS}
 
@@ -90,7 +91,7 @@ def head(meta, depth, lang, alternates):
     bn_preload = (f'<link rel="preload" href="{r}assets/fonts/hind-siliguri-bn-400.woff2" as="font" type="font/woff2" crossorigin>\n'
                   if lang == "bn" else "")
     return f"""<!DOCTYPE html>
-<html lang="{tag}">
+<html lang="{tag}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,7 +99,7 @@ def head(meta, depth, lang, alternates):
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{url}">
 {alt}<meta name="author" content="{NAME}">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#faf8f4">
 <meta property="og:type" content="{meta.get('ogtype', 'website')}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:site_name" content="{NAME}">
@@ -115,10 +116,12 @@ def head(meta, depth, lang, alternates):
 <meta name="twitter:image" content="{SITE}/assets/img/og-card.png">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{r}assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 {bn_preload}<link rel="stylesheet" href="{r}assets/css/site.css?v={VERSION}">
-<script>/* theme before paint: dark by default, remembered choice wins */
+<link rel="stylesheet" href="{r}assets/css/exec.css?v={VERSION}">
+<script>/* theme before paint: light by default (v6), remembered choice wins */
 (function(){{var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
 {js_dict}{ld_html}</head>
 <body>
@@ -147,6 +150,8 @@ def header(depth, lang, home_page, active=None):
     items = []
     for key in NAV:
         href = f"#{key}" if home_page else f"{r}#{key}"
+        if key in PAGE_NAV:
+            href = r + PAGE_NAV[key]
         cur = ' aria-current="page"' if active == key else ""
         items.append(f'<li><a href="{href}" data-spy="{key}"{cur}>{html.escape(t(lang, "nav." + key))}</a></li>')
     return f"""<header class="site-header" id="top">
@@ -173,8 +178,9 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     year = datetime.date.today().year
     tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer></script>' for s in ["site.js"] + scripts)
     explore = "".join(f'<li><a href="{home}#{k}">{e("nav." + k)}</a></li>' for k in ["about", "experience", "services", "projects"])
+    explore += f'<li><a href="{sr}career/">{e("nav.career")}</a></li>'
     binary = " ".join(format(ord(c), "08b") for c in "RELIABLE IT, QUIETLY RUNNING ")
-    return f"""<footer class="site-footer">
+    return f"""<footer class="site-footer band-dark">
   <div class="foot-signal" aria-hidden="true"><span>{binary} {binary}</span></div>
   <div class="wrap foot-cta">
     <div><p class="foot-cta-k"><i aria-hidden="true"></i>{e('spec.avail.v')}</p><h2>{e('foot.tag')}</h2></div>

@@ -93,7 +93,7 @@
   /* ---------- Colours from CSS tokens ---------- */
   let C = {};
   const readColors = () => {
-    const cs = getComputedStyle(document.documentElement);
+    const cs = getComputedStyle(document.getElementById('scene') || document.documentElement); /* own scope: a dark band keeps dark tokens */
     const v = (n) => cs.getPropertyValue(n).trim();
     C = {
       ink: v('--ink'), mu: v('--mu'), ln: v('--ln'), ln2: v('--ln-2'), sf: v('--sf'), sf2: v('--sf-2'),
