@@ -1,0 +1,8 @@
+# GitHub Pages builds this site with Jekyll, which skips names that start with an underscore.
+# The concept site under concepts/ is a Next.js static export and keeps its files in _next/,
+# so those names are included here. _build/ is not listed and stays unpublished.
+include:
+  - _next
+  - "_*.js"
+  - "__next.*"
+  - _not-found

@@ -342,6 +342,10 @@
   "cw.all": "Vedi tutti i lavori per clienti",
   "cw.s.ongoing": "Progetto in corso",
   "cw.k9": "Nuova home page per un produttore di ricami e abbigliamento per l’export, realizzata in Next.js con Fixible Web Engine.",
+  "cs.title": "Siti concept",
+  "cs.sub": "Siti dimostrativi per attività inventate, realizzati con Fixible Web Engine per mostrare come si presenta un progetto per un cliente. Non sono lavori per clienti.",
+  "cs.k1": "Sito di un centro diagnostico in inglese e bengalese: servizi, fasi della visita, orari degli ambulatori e modulo di richiesta appuntamento.",
+  "cs.s": "Concept, non un’attività reale",
   "js": {
     "copied": "Indirizzo e-mail copiato",
     "copyfail": "Copia non riuscita. L’indirizzo è ",

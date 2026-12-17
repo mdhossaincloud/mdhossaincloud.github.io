@@ -342,6 +342,10 @@
   "cw.all": "Bekijk al het klantwerk",
   "cw.s.ongoing": "Lopend project",
   "cw.k9": "Nieuwe homepage voor een exportgerichte borduur- en kledingfabrikant, gebouwd in Next.js op de Fixible Web Engine.",
+  "cs.title": "Conceptsites",
+  "cs.sub": "Demonstratiewebsites voor verzonnen bedrijven, gebouwd met de Fixible Web Engine om te laten zien hoe een klantproject eruitziet. Het is geen werk voor klanten.",
+  "cs.k1": "Website van een diagnostisch centrum in het Engels en Bengaals: diensten, stappen van het bezoek, spreekuren en een formulier voor afspraakverzoeken.",
+  "cs.s": "Concept, geen echt bedrijf",
   "js": {
     "copied": "E-mailadres gekopieerd",
     "copyfail": "Kopiëren mislukt. Het adres is ",

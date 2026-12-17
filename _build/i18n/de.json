@@ -342,6 +342,10 @@
   "cw.all": "Alle Kundenprojekte ansehen",
   "cw.s.ongoing": "Laufendes Projekt",
   "cw.k9": "Neue Startseite für einen exportorientierten Stickerei- und Bekleidungshersteller, mit Next.js auf der Fixible Web Engine umgesetzt.",
+  "cs.title": "Konzept-Websites",
+  "cs.sub": "Demonstrations-Websites für erfundene Unternehmen, gebaut mit der Fixible Web Engine, um zu zeigen, wie ein Kundenprojekt aussieht. Es sind keine Kundenarbeiten.",
+  "cs.k1": "Website eines Diagnostikzentrums auf Englisch und Bengalisch: Leistungen, Ablauf des Besuchs, Sprechzeiten und ein Formular für Terminanfragen.",
+  "cs.s": "Konzept, kein echtes Unternehmen",
   "js": {
     "copied": "E-Mail-Adresse kopiert",
     "copyfail": "Kopieren fehlgeschlagen. Die Adresse lautet ",
