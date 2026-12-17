@@ -88,7 +88,7 @@ def head(meta, depth, lang, alternates):
     if meta.get("i18n") and lang != "en":
         js_dict = "<script>window.I18N=" + json.dumps(DICTS[lang].get("js", {}), ensure_ascii=False, separators=(",", ":")) + ";</script>\n"
     og_locale = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "nl": "nl_NL", "zh": "zh_CN", "bn": "bn_BD"}[lang]
-    bn_preload = (f'<link rel="preload" href="{r}assets/fonts/hind-siliguri-bn-400.woff2" as="font" type="font/woff2" crossorigin>\n'
+    bn_preload = ("".join(f'<link rel="preload" href="{r}assets/fonts/hind-siliguri-bn-{w}.woff2" as="font" type="font/woff2" crossorigin>\n' for w in (400, 600))
                   if lang == "bn" else "")
     return f"""<!DOCTYPE html>
 <html lang="{tag}" data-theme="light">

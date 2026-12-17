@@ -621,7 +621,7 @@
             "k": "Câble d’affichage et pilote. Un écran noir avec les ventilateurs en marche indique souvent une carte mal enfichée ou une mauvaise entrée du moniteur."
           },
           "lid": {
-            "n": "Panneau latéral et ventilateurs avant",
+            "n": "Panneau latéral et ventilateurs",
             "w": "Le panneau amovible donne accès à l’intérieur ; les ventilateurs aspirent l’air frais par l’avant et rejettent l’air chaud par l’arrière.",
             "k": "Espace libre autour du boîtier. Un PC collé à un mur ou placé dans un placard surchauffe."
           }

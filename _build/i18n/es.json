@@ -463,7 +463,7 @@
             "k": "Tornillos del rack, rejillas despejadas y alivio de tensión de los cables. Un flujo de aire bloqueado acorta la vida del switch."
           },
           "psu": {
-            "n": "Fuente de alimentación y presupuesto PoE",
+            "n": "Alimentación y presupuesto PoE",
             "w": "Convierte la corriente de red para la electrónica y aporta el presupuesto PoE que comparten todos los puertos alimentados (cámaras, teléfonos, puntos de acceso).",
             "k": "Presupuesto PoE. Añadir una cámara más de las que permite el presupuesto hace que los puertos se caigan o queden apagados."
           },
@@ -621,7 +621,7 @@
             "k": "Cable de vídeo y controlador. Pantalla negra con los ventiladores funcionando suele indicar una tarjeta floja o una entrada de monitor equivocada."
           },
           "lid": {
-            "n": "Panel lateral y ventiladores frontales",
+            "n": "Panel lateral y ventiladores",
             "w": "El panel desmontable da acceso al interior; los ventiladores aspiran aire fresco por el frente y expulsan el caliente por atrás.",
             "k": "Espacio libre alrededor de la caja. Un PC pegado a una pared o dentro de un armario se sobrecalienta."
           }
