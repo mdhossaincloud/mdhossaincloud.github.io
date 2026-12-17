@@ -469,7 +469,7 @@ def build_articles():
     </div>
     <div class="author-card">
       <img src="{r}assets/img/hossain-avatar.jpg" alt="" width="56" height="56" loading="lazy">
-      <div><p><b>Md. Hossain</b>, IT Infrastructure Specialist in Dhaka. Eight years supporting users, networks and Microsoft 365 in Bangladeshi companies.</p>
+      <div><p><b>Md. Hossain</b>, IT Support &amp; Systems Engineer in Dhaka. 8+ years supporting users, networks and Microsoft 365 in Bangladeshi companies.</p>
       <p class="muted">General guidance for learning. Test changes in a lab and follow your organisation's change process before applying them to live systems.</p></div>
     </div>
     <a class="next-guide" href="../{nxt['slug']}/"><span>Next guide</span><b>{html.escape(nxt['title'])}</b>{ICON['arrow']}</a>

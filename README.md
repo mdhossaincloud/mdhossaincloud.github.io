@@ -1,6 +1,6 @@
 # Md. Hossain — IT Command Center
 
-Personal website of **Md. Hossain**, IT Infrastructure Specialist in Dhaka, Bangladesh.
+Personal website of **Md. Hossain**, IT Support & Systems Engineer in Dhaka, Bangladesh.
 
 **Live:** https://mdhossaincloud.github.io/
 
