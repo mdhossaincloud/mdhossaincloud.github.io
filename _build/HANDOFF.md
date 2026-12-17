@@ -1,0 +1,46 @@
+# Handoff: portfolio state on 2026-12-17
+
+For the next working session. Read this first, then `README.md`.
+
+## Where things stand
+- `main` is production (GitHub Pages) and is at v6.3: executive light design, 9 languages,
+  Career Hub, 8 own projects, 7 client projects, true-to-shape 3D devices.
+- Edit sources in `_build/pages/` and `_build/i18n/`, run `python3 _build/build.py`
+  (needs `pip install markdown`), commit sources and generated files together.
+- Every home-page string must exist in all 9 language files. English is the fallback.
+
+## Owner decisions to respect
+- Fixible IT is co-founded (started 2022, company with a business partner late 2023).
+  Never write "founder" alone or "investor".
+- CCNA is a training course certificate, not the Cisco certification.
+- Client work order on the home page: MNS first (wide card, small preview), then Salman
+  Print Media, KRKM (Bengali screenshot), Alif Embroidery (status "Ongoing project"),
+  English Hero, Carnation, Modina.
+- Not to be shown: Vaporizer BD, data-recovery-dhaka, saber-campaign, and minor work
+  (BSM brand book, Dubai Gas & Rice assets).
+- Client permission is no longer a separate step (owner decision 2026-12-17, recorded in
+  `fixibleit-web/content/site.ts`). The owner chooses what is shown.
+- Only the owner's own work is shown as portfolio. Third-party templates or sites are not
+  presented as his projects.
+
+## Status wording
+- "Live" is used only where a public address is known to serve the site (KRKM:
+  krkamilmadrasah.com, per the project's own notes; not opened from the build session).
+- Finished work without a confirmed public address is "Completed". If the owner supplies
+  live addresses for MNS, Salman, English Hero, Carnation or Modina, switch those to
+  "Live" and add the link on `projects/client-work/`.
+
+## Open items
+- Accessibility (WCAG) and Lighthouse audits have not been run with a tool.
+- Device Explorer part names and explanations are English in every language.
+- No screenshots yet for own products (Fixible OS, OneDesk, OneDesk Business, Cheque Writer).
+- Optional next step discussed: real demo/concept sites built on Fixible Web Engine,
+  shown in their own section and labelled as concepts.
+- The owner's PC folder `C:\Users\mdhos\mdhossaincloud.github.io` holds old uncommitted
+  "v10" work based on a November commit. Do not push from it; pull `main` instead.
+
+## Related repositories
+- `job-hunting-hq`: `cv.md` is the master CV facts file; `output/Md_Hossain_CV_Master.pdf`
+  is the one-page CV, the same file as `cv/MD_Hossain_CV.pdf` here.
+- `VideoSeries`, branch `claude/intelligent-ritchie-hdgnrg`, folder `cv-build/`: the CV's
+  HTML source.
