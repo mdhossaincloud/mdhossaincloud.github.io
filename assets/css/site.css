@@ -868,6 +868,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .foot-signal { overflow: hidden; height: 1.6rem; border-bottom: 1px solid var(--ln); font: .7rem/1.6rem var(--f-mono);
   color: var(--ln-2); white-space: nowrap; letter-spacing: .12em;
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.foot-signal span::before { content: attr(data-t); }
 .foot-signal span { display: inline-block; animation: foot-run 90s linear infinite; }
 @keyframes foot-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .foot-signal span { animation: none; } }

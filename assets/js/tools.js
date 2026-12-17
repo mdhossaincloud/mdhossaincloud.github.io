@@ -60,7 +60,7 @@
         if (!(n >= min) || !(s > 0)) return r.o.innerHTML = `<p class="bad">RAID ${l} needs at least ${min} disks</p>`;
         const u = { 0: n * s, 1: s, 5: (n - 1) * s, 6: (n - 2) * s, 10: Math.floor(n / 2) * s }[l];
         const tol = { 0: 'None. One failed disk loses everything', 1: 'All but one disk', 5: '1 disk', 6: '2 disks', 10: '1 disk per mirrored pair' }[l];
-        r.o.innerHTML = row('Usable space', fmt(u, 2) + ' TB') + row('Raw space', fmt(n * s, 2) + ' TB') + row('Efficiency', fmt(u / (n * s) * 100, 0) + '%') + row('Survives', tol) + '<p class="note">RAID is not a backup: it keeps a disk failure from stopping work, it does not protect against deletion or ransomware.</p>';
+        r.o.innerHTML = row('Usable space', fmt(u, 2) + ' TB') + row('Raw space', fmt(n * s, 2) + ' TB') + row('Efficiency', fmt(u / (n * s) * 100, 0) + '%') + row('Survives', tol) + row('Note', 'RAID is not a backup: it keeps a disk failure from stopping work, it does not protect against deletion or ransomware.');
       } },
     { id: 'sla', t: 'Uptime and downtime (SLA)', d: 'What an uptime percentage really allows in downtime per year, month, week and day.', tags: 'availability 99.9 sla',
       html: `<label>Uptime %<input id="u" value="99.9" inputmode="decimal"></label><dl class="out" id="o"></dl>`,
@@ -123,7 +123,7 @@
         r.o.innerHTML = row('UTC', d.toUTCString()) + row('Dhaka (UTC+6)', d.toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'medium' })) + row('Your device', d.toLocaleString()) + row('ISO 8601', d.toISOString());
       } },
     { id: 'ports', t: 'Common ports lookup', d: 'Search well-known TCP/UDP ports by number or service name.', tags: 'port tcp udp firewall',
-      html: `<label>Port or service<input id="q" placeholder="443, rdp, dns…" autocomplete="off"></label><div class="ports" id="o"></div>`,
+      html: `<label>Port or service<input id="q" placeholder="443, rdp, dns…" autocomplete="off"></label><div class="ports" id="o" tabindex="0" role="region" aria-label="Port list"></div>`,
       run(r) {
         const P = [[20, 'FTP data', 'TCP'], [21, 'FTP control', 'TCP'], [22, 'SSH / SFTP', 'TCP'], [23, 'Telnet (insecure)', 'TCP'], [25, 'SMTP mail relay', 'TCP'], [53, 'DNS', 'TCP/UDP'], [67, 'DHCP server', 'UDP'], [68, 'DHCP client', 'UDP'], [80, 'HTTP', 'TCP'], [88, 'Kerberos', 'TCP/UDP'], [110, 'POP3', 'TCP'], [123, 'NTP time', 'UDP'], [135, 'RPC endpoint mapper', 'TCP'], [137, 'NetBIOS name', 'UDP'], [139, 'NetBIOS session', 'TCP'], [143, 'IMAP', 'TCP'], [161, 'SNMP', 'UDP'], [389, 'LDAP', 'TCP/UDP'], [443, 'HTTPS', 'TCP'], [445, 'SMB file sharing', 'TCP'], [465, 'SMTPS', 'TCP'], [514, 'Syslog', 'UDP'], [554, 'RTSP (IP cameras)', 'TCP/UDP'], [587, 'SMTP submission', 'TCP'], [636, 'LDAPS', 'TCP'], [993, 'IMAPS', 'TCP'], [995, 'POP3S', 'TCP'], [1194, 'OpenVPN', 'UDP'], [1701, 'L2TP', 'UDP'], [1723, 'PPTP', 'TCP'], [3306, 'MySQL', 'TCP'], [3389, 'RDP (Remote Desktop)', 'TCP'], [5060, 'SIP (IP telephony)', 'TCP/UDP'], [8291, 'MikroTik Winbox', 'TCP'], [8728, 'MikroTik API', 'TCP'], [51820, 'WireGuard', 'UDP']];
         const q = r.q.value.trim().toLowerCase(), list = P.filter(p => !q || String(p[0]).startsWith(q) || p[1].toLowerCase().includes(q));

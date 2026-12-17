@@ -31,7 +31,7 @@ For the next working session. Read this first, then `README.md`.
   "Live" and add the link on `projects/client-work/`.
 
 ## Open items
-- Accessibility (WCAG) and Lighthouse audits have not been run with a tool.
+- Accessibility/Lighthouse audit done 2026-12-17 (axe-core, 8 pages x light/dark x 390/1440; Lighthouse on `/`, `/career/`, `/projects/client-work/`). Fixed: pipeline list semantics, brand link name, RAID tool `<dl>`, scrollable port list focus, footer binary strip (now CSS content). Remaining axe result: 0 violations. Lighthouse local: Perf 98-100, A11y/BP/SEO 100, CLS ~0, TBT 0. Not testable locally: GitHub Pages cache headers/minification.
 - Device Explorer part names and explanations are English in every language.
 - No screenshots yet for own products (Fixible OS, OneDesk, OneDesk Business, Cheque Writer).
 - Optional next step discussed: real demo/concept sites built on Fixible Web Engine,

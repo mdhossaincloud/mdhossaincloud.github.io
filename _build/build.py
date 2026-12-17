@@ -156,7 +156,7 @@ def header(depth, lang, home_page, active=None):
         items.append(f'<li><a href="{href}" data-spy="{key}"{cur}>{html.escape(t(lang, "nav." + key))}</a></li>')
     return f"""<header class="site-header" id="top">
   <div class="wrap bar">
-    <a class="brand" href="{home}" aria-label="Md. Hossain, {html.escape(t(lang, 'ui.home'))}">
+    <a class="brand" href="{home}">
       {MONOGRAM}<span>Md. Hossain<small>{html.escape(t(lang, 'ui.brandline'))}</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="{html.escape(t(lang, 'ui.mainnav'))}">
@@ -181,7 +181,7 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     explore += f'<li><a href="{sr}career/">{e("nav.career")}</a></li>'
     binary = " ".join(format(ord(c), "08b") for c in "RELIABLE IT, QUIETLY RUNNING ")
     return f"""<footer class="site-footer band-dark">
-  <div class="foot-signal" aria-hidden="true"><span>{binary} {binary}</span></div>
+  <div class="foot-signal" aria-hidden="true"><span data-t="{binary} {binary}"></span></div>
   <div class="wrap foot-cta">
     <div><p class="foot-cta-k"><i aria-hidden="true"></i>{e('spec.avail.v')}</p><h2>{e('foot.tag')}</h2></div>
     <div class="btns">
