@@ -336,10 +336,12 @@
   "cw.k5": "Sitio de marca de varias páginas para un negocio de compraventa de coches.",
   "cw.k6": "Paquete de logotipos, perfil de empresa y sitio de una página para una planta de lavado de prendas.",
   "cw.k7": "Identidad de marca, manual de marca y kit para redes sociales para una empresa de carpintería de aluminio.",
-  "cw.s.built": "Desarrollado",
+  "cw.s.built": "Completado",
   "cw.s.draft": "Borrador",
   "cw.s.brand": "Identidad de marca",
   "cw.all": "Ver todos los trabajos para clientes",
+  "cw.s.ongoing": "Proyecto en curso",
+  "cw.k9": "Nueva página de inicio para un fabricante exportador de bordados y confección, desarrollada en Next.js con Fixible Web Engine.",
   "js": {
     "copied": "Dirección de correo copiada",
     "copyfail": "No se pudo copiar. La dirección es ",

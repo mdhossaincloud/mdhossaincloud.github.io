@@ -336,10 +336,12 @@
   "cw.k5": "Mehrseitige Marken-Website für ein Unternehmen im Autoan- und -verkauf.",
   "cw.k6": "Logopaket, Unternehmensprofil und One-Page-Website für einen Textilwaschbetrieb.",
   "cw.k7": "Markenidentität, Markenhandbuch und Social-Media-Kit für einen Aluminium-Verarbeiter.",
-  "cw.s.built": "Umgesetzt",
+  "cw.s.built": "Abgeschlossen",
   "cw.s.draft": "Entwurf",
   "cw.s.brand": "Markenidentität",
   "cw.all": "Alle Kundenprojekte ansehen",
+  "cw.s.ongoing": "Laufendes Projekt",
+  "cw.k9": "Neue Startseite für einen exportorientierten Stickerei- und Bekleidungshersteller, mit Next.js auf der Fixible Web Engine umgesetzt.",
   "js": {
     "copied": "E-Mail-Adresse kopiert",
     "copyfail": "Kopieren fehlgeschlagen. Die Adresse lautet ",

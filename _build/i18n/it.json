@@ -336,10 +336,12 @@
   "cw.k5": "Sito di marca a più pagine per un’attività di compravendita di auto.",
   "cw.k6": "Pacchetto logo, profilo aziendale e sito a pagina singola per un impianto di lavaggio capi.",
   "cw.k7": "Identità di marca, brand book e kit social per un’azienda di serramenti in alluminio.",
-  "cw.s.built": "Realizzato",
+  "cw.s.built": "Completato",
   "cw.s.draft": "Bozza",
   "cw.s.brand": "Identità di marca",
   "cw.all": "Vedi tutti i lavori per clienti",
+  "cw.s.ongoing": "Progetto in corso",
+  "cw.k9": "Nuova home page per un produttore di ricami e abbigliamento per l’export, realizzata in Next.js con Fixible Web Engine.",
   "js": {
     "copied": "Indirizzo e-mail copiato",
     "copyfail": "Copia non riuscita. L’indirizzo è ",

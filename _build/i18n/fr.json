@@ -336,10 +336,12 @@
   "cw.k5": "Site de marque multipage pour une entreprise d’achat et de vente de voitures.",
   "cw.k6": "Pack de logos, profil d’entreprise et site d’une page pour une usine de lavage de vêtements.",
   "cw.k7": "Identité de marque, charte graphique et kit réseaux sociaux pour une entreprise de menuiserie aluminium.",
-  "cw.s.built": "Réalisé",
+  "cw.s.built": "Terminé",
   "cw.s.draft": "Version de travail",
   "cw.s.brand": "Identité de marque",
   "cw.all": "Voir tous les projets clients",
+  "cw.s.ongoing": "Projet en cours",
+  "cw.k9": "Nouvelle page d’accueil pour un fabricant de broderie et de vêtements tourné vers l’export, réalisée en Next.js avec le Fixible Web Engine.",
   "js": {
     "copied": "Adresse e-mail copiée",
     "copyfail": "Échec de la copie. L’adresse est ",

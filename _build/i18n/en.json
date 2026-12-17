@@ -346,10 +346,12 @@
   "cw.k5": "Multi-page brand website for a car buying and selling business.",
   "cw.k6": "Logo pack, company profile and one-page website for a garment washing plant.",
   "cw.k7": "Brand identity, brand book and social media kit for an aluminium fabrication business.",
-  "cw.s.built": "Built",
+  "cw.s.built": "Completed",
   "cw.s.draft": "Draft",
   "cw.s.brand": "Brand identity",
   "cw.all": "See all client work",
+  "cw.s.ongoing": "Ongoing project",
+  "cw.k9": "New homepage for an export embroidery and apparel manufacturer, built in Next.js on the Fixible Web Engine.",
   "js": {
     "exTabs": "Choose a device",
     "exAssembled": "Assembled",

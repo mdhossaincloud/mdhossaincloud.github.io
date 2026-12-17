@@ -336,10 +336,12 @@
   "cw.k5": "Merkwebsite met meerdere pagina’s voor een bedrijf in de aan- en verkoop van auto’s.",
   "cw.k6": "Logopakket, bedrijfsprofiel en onepager voor een kledingwasserij.",
   "cw.k7": "Merkidentiteit, merkboek en socialmediakit voor een aluminiumverwerkend bedrijf.",
-  "cw.s.built": "Gebouwd",
+  "cw.s.built": "Afgerond",
   "cw.s.draft": "Concept",
   "cw.s.brand": "Merkidentiteit",
   "cw.all": "Bekijk al het klantwerk",
+  "cw.s.ongoing": "Lopend project",
+  "cw.k9": "Nieuwe homepage voor een exportgerichte borduur- en kledingfabrikant, gebouwd in Next.js op de Fixible Web Engine.",
   "js": {
     "copied": "E-mailadres gekopieerd",
     "copyfail": "Kopiëren mislukt. Het adres is ",

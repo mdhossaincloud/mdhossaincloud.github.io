@@ -340,6 +340,8 @@
   "cw.s.draft": "草稿",
   "cw.s.brand": "品牌形象",
   "cw.all": "查看全部客户项目",
+  "cw.s.ongoing": "进行中的项目",
+  "cw.k9": "为一家出口型刺绣与服装制造企业制作的新首页，基于 Next.js 和 Fixible Web Engine 开发。",
   "js": {
     "copied": "邮箱地址已复制",
     "copyfail": "复制失败。邮箱地址为 ",
