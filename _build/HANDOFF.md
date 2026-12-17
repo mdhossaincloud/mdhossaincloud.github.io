@@ -14,7 +14,7 @@ For the next working session. Read this first, then `README.md`.
   Never write "founder" alone or "investor".
 - CCNA is a training course certificate, not the Cisco certification.
 - Client work order on the home page: MNS first (wide card, small preview), then Salman
-  Print Media, KRKM (Bengali screenshot), Alif Embroidery (status "Ongoing project"),
+  Print Media, KRKM (Bengali screenshot), Alif Embroidery (now "Live", owner 2026-12-17),
   English Hero, Carnation, Modina.
 - Not to be shown: Vaporizer BD, data-recovery-dhaka, saber-campaign, and minor work
   (BSM brand book, Dubai Gas & Rice assets).
@@ -24,11 +24,8 @@ For the next working session. Read this first, then `README.md`.
   presented as his projects.
 
 ## Status wording
-- "Live" is used only where a public address is known to serve the site (KRKM:
-  krkamilmadrasah.com, per the project's own notes; not opened from the build session).
-- Finished work without a confirmed public address is "Completed". If the owner supplies
-  live addresses for MNS, Salman, English Hero, Carnation or Modina, switch those to
-  "Live" and add the link on `projects/client-work/`.
+- "Live" is used where the owner has confirmed a public address: KRKM (krkamilmadrasah.com), and since 2026-12-17 MNS Int. Clothing (mnsint.net), Salman Print Media (salmanprintbd.com) and Alif Embroidery Village (almbd.com). The three new addresses were given by the owner; they could not be opened from the build session (network policy), so nothing about their content was checked.
+- Finished work without a confirmed public address is "Completed" (English Hero, Carnation, Modina). If the owner supplies their addresses, switch them to "Live" and add the link on `projects/client-work/`.
 
 ## Open items
 - Accessibility and Lighthouse audit done 2026-12-17 and re-verified. axe-core on 8 pages x light/dark x 390/1440: 0 violations at rest (it reports the header name only while it fades after a scroll; that is a transition, not a colour problem). Text contrast was also computed by script for every text node (axe cannot judge text over gradients): all pass; the portrait caption sits on the dark part of the photo. Keyboard: language menu, mobile menu, Career Hub tabs, Device Explorer and contact form all work. Fixed: pipeline list semantics, brand link name, RAID tool `<dl>`, scrollable port list focus, footer binary strip (CSS content), and a layout shift on `/bn/` mobile (CLS 0.115 to 0) by preloading the 600 weight of Hind Siliguri. Lighthouse local, before to after: accessibility 94-97 to 100; performance 98-100 unchanged (`/bn/` mobile 86 to 96); best practices and SEO 100. Not measurable locally: GitHub Pages caching and compression.
