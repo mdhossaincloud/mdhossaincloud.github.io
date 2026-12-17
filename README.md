@@ -13,7 +13,6 @@ Personal website of **Md. Hossain**, IT Support & Systems Engineer in Dhaka, Ban
 | `projects/client-work/` | Client and brand work: seven entries with real screenshots (`assets/img/work/`) and the true status of each |
 | `career/index.html` | Career Hub for recruiters: role-fit evidence, web CV, relocation and sponsorship facts |
 | `career/search/index.html` | Job search launcher for the owner's own use: not linked from any page, `noindex`, left out of the sitemap |
-| `career/pipeline.json` | Optional snapshot written by the job search engine (see below); hidden while `"published": false` |
 | `knowledge/index.html` | Knowledge Hub: learning paths, searchable library, IT glossary |
 | `knowledge/<slug>/` | Written guides, generated from `_build/articles/*.md` |
 | `404.html` | Not-found page (root-absolute paths) |
@@ -54,17 +53,6 @@ Lab topics are data in `assets/js/lab-data.js`. Guides are Markdown files in `_b
 - **Bands.** A section with `class="band-dark"` redefines the colour tokens for its own subtree, so the key achievements, the Web and AI engineering diagram, the interactive lab and the footer stay dark in either theme. Canvases read their colours from their own element.
 - **Type.** Newsreader for headlines and figures, Archivo for labels and controls, IBM Plex Sans for reading, IBM Plex Mono for technical data.
 - **Motion.** Reveal on scroll, count-up figures and the pipeline walkthrough only; all off under `prefers-reduced-motion`.
-
-## Career Hub and the job search engine
-
-The job search itself runs in a separate private repository (career-ops, an open-source job-search agent, configured for this search). Nothing from it is published automatically. To show a snapshot on the Career Hub, have the engine write `career/pipeline.json`:
-
-```json
-{ "published": true, "updated": "2026-12-31", "note": "optional line",
-  "figures": [ { "label": "Evaluated", "value": "42", "text": "roles scored" } ] }
-```
-
-With `"published": false` (the default) the section stays hidden. Never put company names, application statuses or personal data in this file: the site is public.
 
 ## Fixible IT content
 

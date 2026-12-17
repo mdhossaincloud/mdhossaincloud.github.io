@@ -70,23 +70,4 @@
     form.addEventListener('submit', (ev) => ev.preventDefault());
     render();
   }
-
-  /* ---------- Pipeline snapshot: shown only when career/pipeline.json is published ----------
-     Contract (written by the job search engine, never by hand on this site):
-     { "published": true, "updated": "2026-12-31", "note": "…",
-       "figures": [ { "label": "Evaluated", "value": "42", "text": "roles scored" } ] } */
-  const box = d.getElementById('x-pipeline');
-  if (box && window.fetch) {
-    fetch('pipeline.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((p) => {
-      if (!p || p.published !== true || !Array.isArray(p.figures) || !p.figures.length) return;
-      const figs = d.getElementById('x-pipeline-figs');
-      p.figures.slice(0, 6).forEach((f) => {
-        const div = d.createElement('div'), dt = d.createElement('dt'), dd = d.createElement('dd'), b = d.createElement('b');
-        dt.textContent = f.label || ''; b.textContent = f.value || '';
-        dd.append(b, ' ' + (f.text || '')); div.append(dt, dd); figs.append(div);
-      });
-      d.getElementById('x-pipeline-note').textContent = [p.note, p.updated ? 'Updated ' + p.updated : ''].filter(Boolean).join(' · ');
-      box.hidden = false;
-    }).catch(() => { /* no snapshot: the section stays hidden */ });
-  }
 })();

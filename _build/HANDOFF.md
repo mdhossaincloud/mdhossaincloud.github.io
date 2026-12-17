@@ -25,6 +25,7 @@ For the next working session. Read this first, then `README.md`.
 
 ## Career Hub
 - The job search launcher (search by role and country) was moved off the Career Hub on 2026-12-17 (owner decision: employers should not see it). It now lives at `career/search/` (`_build/pages/career-search.html`): no page links to it, it is `noindex` and not in the sitemap. It is unlisted, not secret: the repository is public.
+- The "How my job search is run" section (career-ops pipeline steps) and its optional `career/pipeline.json` snapshot were removed from the Career Hub on 2026-12-17 (owner decision: employers should not read that applications are produced by an automated agent). Do not re-add it.
 
 ## Status wording
 - "Live" is used where the owner has confirmed a public address: KRKM (krkamilmadrasah.com), and since 2026-12-17 MNS Int. Clothing (mnsint.net), Salman Print Media (salmanprintbd.com) and Alif Embroidery Village (almbd.com). The three new addresses were given by the owner; they could not be opened from the build session (network policy), so nothing about their content was checked.
