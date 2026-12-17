@@ -249,7 +249,7 @@ def home_ld(lang):
                 "email": "mailto:" + EMAIL,
                 "jobTitle": "Senior IT Officer",
                 "worksFor": {"@type": "Organization", "name": "MKR Group"},
-                "founder": {"@type": "Organization", "name": "Fixible IT", "url": "https://fixibleit.com/"},
+                "affiliation": {"@type": "Organization", "name": "Fixible IT", "url": "https://fixibleit.com/"},
                 "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"},
                 "knowsLanguage": ["bn", "en"],
                 "knowsAbout": ["IT support", "Systems administration", "Network administration",
