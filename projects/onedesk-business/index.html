@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneDesk Business: business and accounting platform | Md. Hossain</title>
-<meta name="description" content="OneDesk Business is a modern business and accounting platform designed for an unlimited product catalogue, with two products integrated.">
+<title>OneDesk Business: offline-first Android inventory and accounting app | Md. Hossain</title>
+<meta name="description" content="Case study: OneDesk Business, an offline-first Android app in Kotlin and Jetpack Compose for shop inventory, customer and supplier ledgers and double-entry accounting, in Bengali and English.">
 <link rel="canonical" href="https://mdhossaincloud.github.io/projects/onedesk-business/">
 <meta name="author" content="Md. Hossain">
 <meta name="theme-color" content="#faf8f4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Md. Hossain">
-<meta property="og:title" content="OneDesk Business: business and accounting platform | Md. Hossain">
-<meta property="og:description" content="OneDesk Business is a modern business and accounting platform designed for an unlimited product catalogue, with two products integrated.">
+<meta property="og:title" content="OneDesk Business: offline-first Android inventory and accounting app | Md. Hossain">
+<meta property="og:description" content="Case study: OneDesk Business, an offline-first Android app in Kotlin and Jetpack Compose for shop inventory, customer and supplier ledgers and double-entry accounting, in Bengali and English.">
 <meta property="og:url" content="https://mdhossaincloud.github.io/projects/onedesk-business/">
 <meta property="og:image" content="https://mdhossaincloud.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Md. Hossain, IT professional and technology entrepreneur, Dhaka">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OneDesk Business: business and accounting platform | Md. Hossain">
-<meta name="twitter:description" content="OneDesk Business is a modern business and accounting platform designed for an unlimited product catalogue, with two products integrated.">
+<meta name="twitter:title" content="OneDesk Business: offline-first Android inventory and accounting app | Md. Hossain">
+<meta name="twitter:description" content="Case study: OneDesk Business, an offline-first Android app in Kotlin and Jetpack Compose for shop inventory, customer and supplier ledgers and double-entry accounting, in Bengali and English.">
 <meta name="twitter:image" content="https://mdhossaincloud.github.io/assets/img/og-card.png">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
@@ -59,40 +59,74 @@
       <li><a href="../../">Home</a></li><li><a href="../../#projects">Projects</a></li><li><span aria-current="page">OneDesk Business</span></li>
     </ol></nav>
     <h1>OneDesk Business</h1>
-    <p class="lead">A business and accounting platform: a modern, premium workspace for running a business day to day, built so the product catalogue can grow without a limit.</p>
-    <div class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="tag">Business</span><span class="tag">Accounting</span><span class="tag">Live</span></div>
+    <p class="lead">An Android app that lets a shop keep its stock, its customer and supplier ledgers and its accounts on a phone, with or without a connection, in Bengali or English.</p>
+    <div class="btns">
+      <a class="btn primary" href="../../#projects">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="../../projects/onedesk-cheque-writer/">OneDesk Cheque Writer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 
 <div class="wrap case">
   <article class="prose">
     <h2>Overview</h2>
-    <p>OneDesk Business extends the OneDesk family from personal task tracking to the way a business keeps its books and manages what it sells. It follows the familiar logic of an accounting application, with a more modern and polished interface suited to today’s business platforms.</p>
+    <p>OneDesk Business takes the OneDesk idea from one person's desk to a shop counter. It was first built through Fixible IT for a retail business and then generalised so that different kinds of shop can use the same app.</p>
 
-    <h2>Direction</h2>
+    <h2>Problem</h2>
+    <p>Small shops in Bangladesh keep stock and dues in paper ledgers. Mobile data is unreliable, staff share phones, and the owner needs to see the day's position without being in the shop.</p>
+
+    <h2>Objective</h2>
     <ul>
-      <li>Accounting-style workflows presented in a clean, premium interface.</li>
-      <li>A product model with no fixed ceiling: the catalogue is designed to hold an unlimited number of products.</li>
-      <li>Delivered in stages: two products are integrated, which proves the structure before more are added.</li>
+      <li>Every screen works with no connection; the phone's own database is the source of truth.</li>
+      <li>Changes sync when the network returns, with retries and conflict detection.</li>
+      <li>The owner and the staff see different things and can do different things.</li>
+      <li>Bengali and English throughout.</li>
     </ul>
 
-    <h2>Current status</h2>
-    <p>Live. Screenshots and a fuller write-up will be added when it is presented alongside Fixible IT.</p>
+    <h2>Architecture</h2>
+    <div class="arch" role="img" aria-label="Architecture: Jetpack Compose screens read and write a Room database on the phone. A sync queue run by WorkManager sends changes to Firebase Firestore and pulls remote changes back.">
+      <svg viewBox="0 0 640 150" aria-hidden="true">
+        <rect class="hl" x="10" y="40" width="170" height="70" rx="6"/><text x="95" y="72" text-anchor="middle">Compose screens</text><text class="sub" x="95" y="92" text-anchor="middle">Material 3</text>
+        <path d="M180 75h40"/><path d="M210 69l10 6-10 6"/>
+        <rect x="220" y="40" width="150" height="70" rx="6"/><text x="295" y="72" text-anchor="middle">Room database</text><text class="sub" x="295" y="92" text-anchor="middle">source of truth</text>
+        <path d="M370 75h40"/><path d="M400 69l10 6-10 6"/>
+        <rect x="410" y="40" width="110" height="70" rx="6"/><text x="465" y="72" text-anchor="middle">Sync queue</text><text class="sub" x="465" y="92" text-anchor="middle">WorkManager</text>
+        <path d="M520 75h30" stroke-dasharray="4 5"/>
+        <rect x="550" y="40" width="80" height="70" rx="6"/><text x="590" y="72" text-anchor="middle">Firestore</text><text class="sub" x="590" y="92" text-anchor="middle">cloud copy</text>
+      </svg>
+    </div>
+
+    <h2>What is in it</h2>
+    <ul>
+      <li>Dashboard with key figures for the day.</li>
+      <li>Inventory, customer and supplier ledgers, and shop expenses.</li>
+      <li>Double-entry accounting and date-range reports.</li>
+      <li>Owner and staff roles, with an audit trail for every owner-level correction.</li>
+      <li>Local database backup and restore.</li>
+    </ul>
+
+    <h2>Status</h2>
+    <p>Release candidate 3.0.0. Version 3 turns the app from a single-shop build into a general one, with business types to choose from at set-up.</p>
+
+    <h2 id="source">Source code</h2>
+    <p>The repository is private.</p>
   </article>
 
   <aside aria-label="Project facts">
     <dl>
-      <div><dt>Type</dt><dd>Independent project</dd></div>
-      <div><dt>Focus</dt><dd>Business and accounting workflows</dd></div>
-      <div><dt>Products integrated</dt><dd>2, designed for unlimited</dd></div>
-      <div><dt>Status</dt><dd><span class="status">Live</span></dd></div>
+      <div><dt>Role</dt><dd>Design and development</dd></div>
+      <div><dt>Platform</dt><dd>Android</dd></div>
+      <div><dt>Stack</dt><dd class="meta"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">Hilt</span><span class="tag">WorkManager</span><span class="tag">Firebase</span></dd></div>
+      <div><dt>Languages</dt><dd>Bengali and English</dd></div>
+      <div><dt>Status</dt><dd><span class="status info">Release candidate 3.0.0</span></dd></div>
+      <div><dt>Source</dt><dd>Private</dd></div>
     </dl>
   </aside>
 </div>
 
 <div class="wrap next-proj">
-  <a class="btn" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> All projects</a>
-  <a class="btn" href="../../projects/hossain-onedesk/">Next: Hossain OneDesk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn" href="../../projects/hossain-onedesk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> OneDesk</a>
+  <a class="btn" href="../../projects/onedesk-cheque-writer/">Next: OneDesk Cheque Writer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </main>
 <footer class="site-footer band-dark">

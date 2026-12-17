@@ -413,3 +413,46 @@ h3, h4 { font-family: var(--f-ui); font-stretch: 108%; font-weight: 650; letter-
 .dx-part polygon.dx-glass { fill: color-mix(in srgb, var(--cy) 30%, var(--dx-top)); fill-opacity: .2; }
 .dx-part polygon { stroke-width: 1; }
 .dx-part polygon.dx-deco { stroke-width: .7; }
+
+/* ---------- Featured projects v6.1: wide cards and client work with screenshots ---------- */
+.x-proj-wide { grid-column: span 2; }
+.x-proj-wide h3 { font-size: 1.9rem; }
+.x-subhead { margin: var(--s8) 0 var(--s5); padding-top: var(--s5); border-top: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: end; scroll-margin-top: 6rem; }
+.x-subhead h3 { margin: 0; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--f-display); font-stretch: normal; letter-spacing: -0.02em; }
+:lang(bn) .x-subhead h3, :lang(zh) .x-subhead h3 { font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+.x-subhead p { margin: 0; color: var(--mu); justify-self: end; max-width: 34rem; }
+.x-works { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.x-work { display: flex; flex-direction: column; min-width: 0; background: var(--sf); border: 1px solid var(--ln); border-radius: var(--r-lg); overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .25s, transform .35s var(--ease), box-shadow .35s; }
+.x-work:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); text-decoration: none; }
+.x-work img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid var(--ln); background: var(--bg-2); transition: transform .6s var(--ease); }
+.x-work:hover img { transform: scale(1.03); }
+.x-work-body { display: flex; flex-direction: column; gap: .45rem; padding: var(--s4) var(--s4) var(--s4); flex: 1; }
+.x-work h4 { margin: 0; font: 500 1.25rem/1.15 var(--f-display); font-stretch: normal; letter-spacing: -0.01em; }
+.x-work p { margin: 0; color: var(--mu); font-size: .93rem; }
+.x-work .x-proj-foot { padding-top: var(--s3); }
+.x-work .meta { display: flex; flex-wrap: wrap; gap: .3rem; }
+.x-work-lead { grid-column: span 2; }
+.x-work-lead h4 { font-size: 1.6rem; }
+.x-works-more { margin: var(--s5) 0 0; }
+@media (max-width: 1100px) { .x-works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1020px) { .x-proj-wide { grid-column: auto; } .x-proj-wide h3 { font-size: 1.55rem; } }
+@media (max-width: 720px) { .x-subhead { grid-template-columns: 1fr; } .x-subhead p { justify-self: start; } }
+@media (max-width: 560px) { .x-works { grid-template-columns: 1fr; } .x-work-lead { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .x-work, .x-work img { transition: none; } }
+
+/* client work page */
+.x-case-list { display: grid; gap: var(--s8); }
+.x-case-item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; scroll-margin-top: 6rem; padding-top: var(--s6); border-top: 1px solid var(--ln); }
+.x-case-item:first-child { border-top: 2px solid var(--ink); }
+.x-case-item figure { margin: 0; border: 1px solid var(--ln); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--sf); }
+.x-case-item img { width: 100%; height: auto; }
+.x-case-item figcaption { padding: .6rem .9rem; font-size: .82rem; color: var(--mu); border-top: 1px solid var(--ln); }
+.x-case-item h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin: .4rem 0 var(--s3); }
+.x-case-item .x-kicker { margin: 0; }
+.x-case-item p { color: var(--mu); }
+.x-case-item dl { margin: var(--s4) 0 0; border-top: 1px solid var(--ln); }
+.x-case-item dl div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s3); padding: .6rem 0; border-bottom: 1px solid var(--ln); align-items: baseline; }
+.x-case-item dt { font: 600 .7rem/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mu); }
+.x-case-item dd { margin: 0; font-size: .97rem; }
+.x-case-item .meta { display: flex; flex-wrap: wrap; gap: .3rem; }
+@media (max-width: 900px) { .x-case-item { grid-template-columns: 1fr; } }

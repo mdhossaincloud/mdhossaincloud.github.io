@@ -1,0 +1,96 @@
+<!--meta {
+  "path": "projects/fixible-os/",
+  "title": "Fixible OS: business operating system on NestJS, Next.js and PostgreSQL | Md. Hossain",
+  "description": "Case study: Fixible OS, an integrated business platform for Fixible IT with CRM, quotations, invoicing, projects, a client portal and an AI command centre. 79 data models, 660+ automated tests.",
+  "active": "projects",
+  "trail": [["Home", ""], ["Projects", "#projects"], ["Fixible OS", "projects/fixible-os/"]]
+} -->
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="{{root}}">Home</a></li><li><a href="{{root}}#projects">Projects</a></li><li><span aria-current="page">Fixible OS</span></li>
+    </ol></nav>
+    <h1>Fixible OS</h1>
+    <p class="lead">The business operating system I am building for Fixible IT: one product for sales, quotations, invoicing, projects, a client portal, HR and an AI command centre, with PostgreSQL as the single source of truth.</p>
+    <div class="btns">
+      <a class="btn primary" href="{{root}}projects/fixible-it/">Fixible IT {{icon:arrow}}</a>
+      <a class="btn" href="{{root}}#projects">All projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap case">
+  <article class="prose">
+    <h2>Overview</h2>
+    <p>A company that delivers websites, software, automation and IT support ends up running its own work across a CRM, a spreadsheet of quotations, an invoicing tool and a chat thread. Fixible OS puts that work in one system. It is the largest thing I have built.</p>
+
+    <h2>Problem</h2>
+    <p>Each separate tool holds part of the truth. A quotation is approved in one place, the invoice is typed again in another, and nobody can say which projects are waiting for payment without asking. Automation on top of that is fragile, because the automation tool becomes a second source of truth.</p>
+
+    <h2>Objective</h2>
+    <ul>
+      <li>One database that every screen, agent and workflow reads from and writes to.</li>
+      <li>Keep working when an external service is down, and say so plainly instead of pretending.</li>
+      <li>Let AI agents propose and act only through a permission gate, with a person approving what matters.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <div class="arch" role="img" aria-label="Architecture: a Next.js web app for staff and clients talks to a NestJS API. The API holds the domain services, approvals, the AI runtime and automation, and stores everything in PostgreSQL through Prisma. Redis, email, n8n and an AI model are optional services.">
+      <svg viewBox="0 0 640 190" aria-hidden="true">
+        <rect x="10" y="14" width="190" height="56" rx="6"/><text x="105" y="40" text-anchor="middle">Next.js web app</text><text class="sub" x="105" y="58" text-anchor="middle">staff UI + client portal</text>
+        <path d="M200 42h50"/><path d="M240 36l10 6-10 6"/>
+        <rect class="hl" x="250" y="8" width="200" height="72" rx="6"/><text x="350" y="36" text-anchor="middle">NestJS API</text><text class="sub" x="350" y="54" text-anchor="middle">auth, RBAC, audit, approvals,</text><text class="sub" x="350" y="68" text-anchor="middle">AI runtime, automation</text>
+        <path d="M350 80v36"/><path d="M344 106l6 10 6-10"/>
+        <rect x="250" y="116" width="200" height="56" rx="6"/><text x="350" y="142" text-anchor="middle">PostgreSQL + Prisma</text><text class="sub" x="350" y="160" text-anchor="middle">79 models, single source of truth</text>
+        <path d="M450 44h50" stroke-dasharray="4 5"/>
+        <rect x="500" y="14" width="130" height="60" rx="6"/><text x="565" y="40" text-anchor="middle">Optional</text><text class="sub" x="565" y="58" text-anchor="middle">Redis, SMTP, n8n, AI</text>
+      </svg>
+    </div>
+    <p>A pnpm monorepo. The API is a NestJS modular monolith with 20 feature modules and 41 declarative REST resources. Every request passes authentication (session cookie or API key), a CSRF check, role-based access control, idempotency and an audit trail. Changes are written with a transactional outbox, so a background worker can deliver emails, webhooks and jobs without losing any.</p>
+
+    <h2>What is in it</h2>
+    <ul>
+      <li><strong>Sales and money.</strong> CRM, quotations, invoicing and accounting.</li>
+      <li><strong>Delivery.</strong> Projects and a client portal on the same origin as the staff app.</li>
+      <li><strong>People and knowledge.</strong> HR, communication, marketing and company knowledge.</li>
+      <li><strong>AI Command Center.</strong> 12 runtime agents behind a tool gate, with approvals for actions that matter, and an MCP server.</li>
+      <li><strong>Automation Center.</strong> A workflow registry with an internal engine and clients for n8n, plus diagnostics and a set-up wizard.</li>
+    </ul>
+
+    <h2>Testing</h2>
+    <table class="status-table">
+      <thead><tr><th scope="col">Suite</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>Integration and security tests against the API</td><td>383 of 383 passed</td></tr>
+        <tr><td>API unit tests</td><td>232 of 232 passed</td></tr>
+        <tr><td>Infrastructure manager tests</td><td>52 of 52 passed</td></tr>
+        <tr><td>Type checks for API and web app</td><td>Clean</td></tr>
+      </tbody>
+    </table>
+    <p>Results are from the runs of 13 December 2026, as recorded in the project's implementation status document.</p>
+
+    <h2>Status</h2>
+    <p>Version 0.1.0. The application is implemented and its API is covered by passing automated tests. It runs on a development machine. The Docker deployment stack is written but has not been run yet, so nothing is described here as deployed.</p>
+
+    <h2 id="source">Source code</h2>
+    <p>The repository is private.</p>
+  </article>
+
+  <aside aria-label="Project facts">
+    <dl>
+      <div><dt>Role</dt><dd>Architecture and development</dd></div>
+      <div><dt>For</dt><dd><a href="{{root}}projects/fixible-it/">Fixible IT</a></dd></div>
+      <div><dt>Stack</dt><dd class="meta"><span class="tag">NestJS 11</span><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Prisma</span><span class="tag">BullMQ</span><span class="tag">Playwright</span></dd></div>
+      <div><dt>Scale</dt><dd>79 data models, 20 modules, 667 automated tests</dd></div>
+      <div><dt>Status</dt><dd><span class="status info">Implemented and tested, not yet deployed</span></dd></div>
+      <div><dt>Source</dt><dd>Private</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<div class="wrap next-proj">
+  <a class="btn" href="{{root}}projects/fixible-it/">{{icon:prev}} Fixible IT</a>
+  <a class="btn" href="{{root}}projects/hossain-onedesk/">Next: OneDesk {{icon:arrow}}</a>
+</div>
+</main>

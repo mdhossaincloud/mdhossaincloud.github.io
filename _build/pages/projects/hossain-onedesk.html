@@ -1,75 +1,95 @@
 <!--meta {
   "path": "projects/hossain-onedesk/",
-  "title": "Hossain OneDesk: offline-first Windows productivity app | Md. Hossain",
-  "description": "Case study: Hossain OneDesk, an offline-first Windows desktop application for personal and IT task management, built with Python, PySide6 and SQLite.",
+  "title": "OneDesk: desktop app for IT assets, helpdesk and network inventory | Md. Hossain",
+  "description": "Case study: OneDesk, an offline-first Windows app in Python and PySide6 for IT asset registers, helpdesk tickets, network inventory and personal tasks, with optional cloud sync.",
   "active": "projects",
-  "trail": [["Home", ""], ["Projects", "#projects"], ["Hossain OneDesk", "projects/hossain-onedesk/"]]
+  "trail": [["Home", ""], ["Projects", "#projects"], ["OneDesk", "projects/hossain-onedesk/"]]
 } -->
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol>
-      <li><a href="{{root}}">Home</a></li><li><a href="{{root}}#projects">Projects</a></li><li><span aria-current="page">Hossain OneDesk</span></li>
+      <li><a href="{{root}}">Home</a></li><li><a href="{{root}}#projects">Projects</a></li><li><span aria-current="page">OneDesk</span></li>
     </ol></nav>
-    <h1>Hossain OneDesk</h1>
-    <p class="lead">An offline-first Windows desktop application for personal productivity and IT task management, built so daily tracking never depends on an internet connection or a subscription.</p>
-    <div class="meta" style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">Windows</span></div>
+    <h1>OneDesk</h1>
+    <p class="lead">A Windows desktop app for the work I do every day: an IT asset register, a helpdesk, a network inventory and my own tasks in one place. It works offline and syncs when a connection is there.</p>
+    <div class="btns">
+      <a class="btn primary" href="{{root}}#projects">All projects {{icon:arrow}}</a>
+      <a class="btn" href="{{root}}projects/onedesk-business/">OneDesk Business {{icon:arrow}}</a>
+    </div>
   </div>
 </section>
 
 <div class="wrap case">
   <article class="prose">
     <h2>Overview</h2>
-    <p>OneDesk is a personal desktop project that I build and use alongside my infrastructure work. It brings task tracking for personal and IT work into one compact Windows application that stores everything locally.</p>
+    <p>OneDesk started as a personal task tracker and grew into a small IT operations suite. I build it and use it alongside my infrastructure work, so every module exists because I needed it.</p>
 
     <h2>Problem</h2>
-    <p>I needed a lightweight way to track personal and IT tasks without relying on cloud services or paid subscriptions. Most tools either require an account and a connection, or are far heavier than a single person's daily task list needs.</p>
+    <p>IT support in a multi-site company produces lists: assets, tickets, sites, devices, IP addresses, incidents. They usually live in separate spreadsheets that drift apart. Most tools that replace them need an account, a subscription and a constant connection.</p>
 
     <h2>Objective</h2>
     <ul>
-      <li>Work fully offline, with data kept on the local machine.</li>
-      <li>Keep the task workflow compact enough for everyday use.</li>
-      <li>Offer selectable themes for comfortable long sessions.</li>
-      <li>Use the project to deepen practical software-development skills.</li>
+      <li>Work fully offline, with data on the local machine first.</li>
+      <li>Keep assets, tickets and network records in one app, so they can refer to each other.</li>
+      <li>Stay light enough to open all day on an ordinary office PC.</li>
     </ul>
 
+    <h2>Modules</h2>
+    <table class="status-table">
+      <thead><tr><th scope="col">Module</th><th scope="col">What it holds</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard</td><td>The day at a glance.</td></tr>
+        <tr><td>IT Assets</td><td>The hardware register and its lifecycle.</td></tr>
+        <tr><td>Helpdesk</td><td>Tickets from report to resolution.</td></tr>
+        <tr><td>Network</td><td>Sites, devices, the IP pool and incidents.</td></tr>
+        <tr><td>Personal</td><td>Tasks, time, money, notes and habits.</td></tr>
+        <tr><td>Settings</td><td>Users and roles, backup and sync.</td></tr>
+      </tbody>
+    </table>
+
     <h2>Architecture</h2>
-    <div class="arch" role="img" aria-label="Architecture: the PySide6 user interface reads and writes a local SQLite database file; there is no server or cloud dependency.">
+    <div class="arch" role="img" aria-label="Architecture: the PySide6 interface sits on Python services that read and write a local SQLite database. A sync layer can copy the same 13 tables to a PostgreSQL backend.">
       <svg viewBox="0 0 640 150" aria-hidden="true">
-        <rect class="hl" x="10" y="40" width="190" height="70" rx="10"/><text x="105" y="72" text-anchor="middle">PySide6 interface</text><text class="sub" x="105" y="92" text-anchor="middle">Qt widgets, themes</text>
-        <path d="M200 75h90"/><path d="M280 69l10 6-10 6"/>
-        <rect x="290" y="40" width="150" height="70" rx="10"/><text x="365" y="72" text-anchor="middle">App logic</text><text class="sub" x="365" y="92" text-anchor="middle">Python</text>
-        <path d="M440 75h50"/><path d="M480 69l10 6-10 6"/>
-        <rect x="490" y="40" width="140" height="70" rx="10"/><text x="560" y="72" text-anchor="middle">SQLite file</text><text class="sub" x="560" y="92" text-anchor="middle">local disk</text>
+        <rect class="hl" x="10" y="40" width="170" height="70" rx="6"/><text x="95" y="72" text-anchor="middle">PySide6 interface</text><text class="sub" x="95" y="92" text-anchor="middle">Qt widgets</text>
+        <path d="M180 75h40"/><path d="M210 69l10 6-10 6"/>
+        <rect x="220" y="40" width="150" height="70" rx="6"/><text x="295" y="72" text-anchor="middle">Services</text><text class="sub" x="295" y="92" text-anchor="middle">Python</text>
+        <path d="M370 75h40"/><path d="M400 69l10 6-10 6"/>
+        <rect x="410" y="40" width="110" height="70" rx="6"/><text x="465" y="72" text-anchor="middle">SQLite</text><text class="sub" x="465" y="92" text-anchor="middle">local disk</text>
+        <path d="M520 75h30" stroke-dasharray="4 5"/>
+        <rect x="550" y="40" width="80" height="70" rx="6"/><text x="590" y="72" text-anchor="middle">Sync</text><text class="sub" x="590" y="92" text-anchor="middle">PostgreSQL</text>
       </svg>
     </div>
-    <p>A single Python process: a PySide6 (Qt for Python) interface on top of application logic that reads and writes a local SQLite database. There is no server component and no network dependency.</p>
+    <p>One Python process: a PySide6 (Qt for Python) interface over a service layer that reads and writes a local SQLite file. An optional sync layer copies the same 13 tables to a Supabase (PostgreSQL) backend, and a single schema file is the contract both sides follow.</p>
 
     <h2>Implementation</h2>
     <ul>
-      <li>Desktop interface built with PySide6.</li>
-      <li>Local persistence in SQLite, so the app starts and works without a connection.</li>
-      <li>Selectable visual themes.</li>
-      <li>A compact task-management workflow designed around daily use.</li>
+      <li>Desktop interface in PySide6, packaged with PyInstaller and shipped with an Inno Setup installer.</li>
+      <li>Users and role-based access inside the app.</li>
+      <li>Recurring tasks, reporting and CSV export.</li>
+      <li>Automated tests for the service layer.</li>
     </ul>
 
-    <h2>Current status</h2>
-    <p>A working desktop application that I use for my own task management. The source code is not public, and screenshots will be added once a public build is ready.</p>
+    <h2>Status</h2>
+    <p>Version 1.0.2, a working app in personal use. A phone companion is planned as a separate project.</p>
+
+    <h2 id="source">Source code</h2>
+    <p>The repository is private.</p>
   </article>
 
   <aside aria-label="Project facts">
     <dl>
-      <div><dt>Type</dt><dd>Independent personal project</dd></div>
+      <div><dt>Role</dt><dd>Design and development</dd></div>
       <div><dt>Platform</dt><dd>Windows desktop</dd></div>
-      <div><dt>Stack</dt><dd class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span></dd></div>
-      <div><dt>Status</dt><dd><span class="status">Working app, in personal use</span></dd></div>
-      <div><dt>Source</dt><dd>Private repository</dd></div>
+      <div><dt>Stack</dt><dd class="meta"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">PyInstaller</span><span class="tag">Inno Setup</span><span class="tag">Supabase</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status">Version 1.0.2, in personal use</span></dd></div>
+      <div><dt>Source</dt><dd>Private</dd></div>
     </dl>
   </aside>
 </div>
 
 <div class="wrap next-proj">
-  <a class="btn" href="{{root}}#projects">{{icon:prev}} All projects</a>
-  <a class="btn" href="{{root}}projects/onedesk-cheque-writer/">Next: OneDesk Cheque Writer {{icon:arrow}}</a>
+  <a class="btn" href="{{root}}projects/fixible-os/">{{icon:prev}} Fixible OS</a>
+  <a class="btn" href="{{root}}projects/onedesk-business/">Next: OneDesk Business {{icon:arrow}}</a>
 </div>
 </main>
