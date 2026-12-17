@@ -462,3 +462,10 @@ h3, h4 { font-family: var(--f-ui); font-stretch: 108%; font-weight: 650; letter-
 .x-case-item dd { margin: 0; font-size: .97rem; }
 .x-case-item .meta { display: flex; flex-wrap: wrap; gap: .3rem; }
 @media (max-width: 900px) { .x-case-item { grid-template-columns: 1fr; } }
+
+/* Screenshots of own products: project pages and home cards */
+.shots { display: grid; gap: var(--s4); margin: var(--s4) 0 var(--s5); }
+.shots .shot { margin: 0; border: 1px solid var(--ln); border-radius: var(--r-lg); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.shots .shot img { width: 100%; height: auto; display: block; }
+.shots figcaption { padding: .6rem .9rem; font-size: .85rem; color: var(--mu); border-top: 1px solid var(--ln); }
+.x-proj-shot { display: block; width: calc(100% + 2 * var(--s5)); max-width: none; margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s3); height: auto; flex: none; aspect-ratio: 16 / 8; object-fit: cover; object-position: top left; border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 1px solid var(--ln); }
