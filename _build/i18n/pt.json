@@ -342,10 +342,7 @@
   "cw.all": "Ver todos os trabalhos para clientes",
   "cw.s.ongoing": "Projeto em curso",
   "cw.k9": "Nova página inicial para um fabricante exportador de bordados e vestuário, desenvolvida em Next.js com o Fixible Web Engine.",
-  "cs.title": "Sites conceito",
-  "cs.sub": "Sites de demonstração para negócios inventados, criados com o Fixible Web Engine para mostrar como é um projeto de cliente. Não são trabalhos para clientes.",
   "cs.k1": "Site de um centro de diagnóstico em inglês e bengali: serviços, etapas da visita, horário das consultas e formulário de pedido de marcação.",
-  "cs.s": "Conceito, não é um negócio real",
   "js": {
     "copied": "Endereço de email copiado",
     "copyfail": "Não foi possível copiar. O endereço é ",

@@ -342,10 +342,7 @@
   "cw.all": "Voir tous les projets clients",
   "cw.s.ongoing": "Projet en cours",
   "cw.k9": "Nouvelle page d’accueil pour un fabricant de broderie et de vêtements tourné vers l’export, réalisée en Next.js avec le Fixible Web Engine.",
-  "cs.title": "Sites concept",
-  "cs.sub": "Sites de démonstration pour des entreprises inventées, réalisés avec Fixible Web Engine pour montrer à quoi ressemble un projet client. Ce ne sont pas des travaux pour des clients.",
   "cs.k1": "Site d’un centre de diagnostic en anglais et en bengali : services, étapes de la visite, horaires de consultation et formulaire de demande de rendez-vous.",
-  "cs.s": "Concept, pas une entreprise réelle",
   "js": {
     "copied": "Adresse e-mail copiée",
     "copyfail": "Échec de la copie. L’adresse est ",

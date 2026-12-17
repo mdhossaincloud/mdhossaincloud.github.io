@@ -352,10 +352,7 @@
   "cw.all": "See all client work",
   "cw.s.ongoing": "Ongoing project",
   "cw.k9": "New homepage for an export embroidery and apparel manufacturer, built in Next.js on the Fixible Web Engine.",
-  "cs.title": "Concept sites",
-  "cs.sub": "Demonstration websites for invented businesses, built on the Fixible Web Engine to show what a client build looks like. They are not client work.",
   "cs.k1": "Diagnostic centre website in English and Bengali: services, visit steps, chamber schedule and an appointment request form.",
-  "cs.s": "Concept, not a real business",
   "js": {
     "exTabs": "Choose a device",
     "exAssembled": "Assembled",
