@@ -64,13 +64,15 @@
     const P = (lu, ly, lv) => [cx + ux * lu + vx * lv, ly, cz + uz * lu + vz * lv];
     platforms.push({ s, corners: [P(-.8, 0, -.8), P(.8, 0, -.8), P(.8, 0, .8), P(-.8, 0, .8)], label: P(0, 0, 1.18) });
 
-    const edge = add(s.hq ? 'fw' : 'rt', ...P(0, .22, -.5), s.name);
-    const sw = add('sw', ...P(0, .12, .05), s.name);
-    const ap = add('ap', ...P(-.52, .3, -.1), s.name);
-    const pc1 = add('pc', ...P(-.38, .08, .55), s.name);
-    const pc2 = add('pc', ...P(.12, .08, .6), s.name);
-    const nvr = add('nvr', ...P(.55, .08, -.18), s.name);
-    const cam1 = add('cam', ...P(.62, .42, .35), s.name);
+    /* every device stands on the floor plan, turned to the site's own axes (f = tangent and radial) */
+    const put = (type, lu, ly, lv) => { const n = add(type, ...P(lu, ly, lv), s.name); n.f = [ux, uz, vx, vz]; return n; };
+    const edge = put(s.hq ? 'fw' : 'rt', 0, s.hq ? .045 : .032, -.5);
+    const sw = put('sw', 0, .03, .05);
+    const ap = put('ap', -.52, .36, -.1);
+    const pc1 = put('pc', -.38, .09, .55);
+    const pc2 = put('pc', .12, .09, .6);
+    const nvr = put('nvr', .55, .037, -.18);
+    const cam1 = put('cam', .62, .42, .35);
     link(isp, edge, 'wan');
     link(edge, sw, 'lan');
     link(sw, ap, 'lan');
@@ -79,8 +81,8 @@
     link(sw, nvr, 'cctv');
     link(sw, cam1, 'cctv');
     if (s.hq) {
-      const srv = add('srv', ...P(.5, .2, .55), s.name);
-      const cam2 = add('cam', ...P(-.65, .42, .45), s.name);
+      const srv = put('srv', .5, .2, .5);
+      const cam2 = put('cam', -.65, .42, .45);
       link(sw, srv, 'lan');
       link(sw, cam2, 'cctv');
     }
@@ -154,48 +156,119 @@
     return [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t];
   }
 
-  /* ---------- Glyphs ---------- */
+  /* ---------- Device models (v6) ----------
+     Each device is a few small solids in the site's own axes: u along the floor, y up, v across.
+     ['b', u, y, v, half-u, half-y, half-v] is a box; ['c', u, y, v, radius, half-height] a round body.
+     Faces are painted far to near, so the solids turn correctly as the scene rotates. */
+  const MODELS = {
+    rt: [['b', 0, 0, 0, .13, .032, .09], ['b', -.1, .11, -.07, .007, .08, .007], ['b', .1, .11, -.07, .007, .08, .007]],
+    fw: [['b', 0, 0, 0, .17, .045, .1], ['b', -.2, 0, .096, .03, .045, .004], ['b', .2, 0, .096, .03, .045, .004]],
+    sw: [['b', 0, 0, 0, .2, .03, .085], ['b', -.23, 0, .081, .03, .03, .004], ['b', .23, 0, .081, .03, .03, .004]],
+    nvr: [['b', 0, 0, 0, .13, .037, .1]],
+    srv: [['b', 0, 0, 0, .09, .2, .1]],
+    ap: [['c', 0, 0, 0, .085, .017]],
+    pc: [['b', -.124, -.05, 0, .006, .04, .075], ['b', .124, -.05, 0, .006, .04, .075], ['b', 0, -.006, 0, .13, .006, .08],
+      ['b', 0, .003, .03, .055, .003, .02], ['b', -.01, .004, -.035, .03, .004, .018], ['b', -.01, .028, -.04, .007, .022, .007], ['b', -.01, .09, -.04, .085, .052, .005]],
+    cam: [['b', 0, .012, -.02, .012, .012, .02], ['b', 0, 0, -.085, .03, .026, .062], ['b', 0, .031, -.095, .034, .004, .075]],
+  };
+  const QUADS = [[0, 1, 5, 4], [0, 1, 3, 2], [4, 5, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5], [2, 3, 7, 6]]; /* bottom, -v, +v, -u, +u, top */
+  const world = (n, u, y, v) => { const f = n.f; return [n.x + f[0] * u + f[2] * v, n.y + y, n.z + f[1] * u + f[3] * v]; };
+  const pw = (n, u, y, v) => project(...world(n, u, y, v));
+
+  function solidFaces(n, pr) {
+    const [k, cu, cy, cv] = pr, out = [];
+    if (k === 'b') {
+      const [, , , , hu, hy, hv] = pr, c = [];
+      for (let i = 0; i < 8; i++) c.push(pw(n, cu + (i & 1 ? hu : -hu), cy + (i & 2 ? hy : -hy), cv + (i & 4 ? hv : -hv)));
+      QUADS.forEach((q, i) => { const pts = q.map((j) => c[j]); out.push({ pts, z: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4, top: i === 5, side: i }); });
+    } else {
+      const [, , , , r, hy] = pr, N = 14, top = [], bot = [];
+      for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; top.push(pw(n, cu + Math.cos(a) * r, cy + hy, cv + Math.sin(a) * r)); bot.push(pw(n, cu + Math.cos(a) * r, cy - hy, cv + Math.sin(a) * r)); }
+      for (let i = 0; i < N; i++) { const j = (i + 1) % N, pts = [top[i], top[j], bot[j], bot[i]]; out.push({ pts, z: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4, side: 1 }); }
+      out.push({ pts: top, z: top.reduce((s, q) => s + q.z, 0) / N - .001, top: true, side: 5 });
+    }
+    return out;
+  }
+  const path = (pts) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath(); };
+
   function glyph(n, p, alpha, hot) {
     const t = TYPES[n.type];
     const col = C.cat[t.cat];
     const k = Math.max(0.55, Math.min(1.4, p.s / 58));
     ctx.globalAlpha = alpha;
-    ctx.lineWidth = hot ? 2.2 : 1.4;
+    ctx.lineWidth = hot ? 1.8 : 1.1;
+    ctx.lineJoin = 'round';
     ctx.strokeStyle = col;
-    ctx.fillStyle = hot ? col : C.sf2;
     const x = p.x, y = p.y;
-    ctx.beginPath();
-    switch (n.type) {
-      case 'cloud': {
+
+    /* the cloud and the internet are ideas, not boxes: they stay symbols */
+    if (n.type === 'cloud' || n.type === 'isp') {
+      ctx.fillStyle = hot ? col : C.sf2;
+      ctx.beginPath();
+      if (n.type === 'cloud') {
         const r = 15 * k;
         ctx.moveTo(x - r * 1.6, y + r * .55);
         ctx.arc(x - r * .9, y + r * .05, r * .6, Math.PI * .6, Math.PI * 1.55);
         ctx.arc(x, y - r * .25, r * .85, Math.PI * 1.1, Math.PI * 1.95);
         ctx.arc(x + r * .95, y + r * .1, r * .62, Math.PI * 1.45, Math.PI * .45);
         ctx.closePath();
-        break;
+        ctx.fill(); ctx.stroke();
+      } else {
+        const r = 10 * k;                                   /* a globe: outline, equator and meridian */
+        ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = hot ? C.bg : col; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(x, y, r, r * .38, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(x, y, r * .42, r, 0, 0, Math.PI * 2); ctx.stroke();
       }
-      case 'isp': ctx.arc(x, y, 9 * k, 0, Math.PI * 2); break;
-      case 'fw': ctx.roundRect ? ctx.roundRect(x - 13 * k, y - 8 * k, 26 * k, 16 * k, 3 * k) : ctx.rect(x - 13 * k, y - 8 * k, 26 * k, 16 * k); break;
-      case 'rt': ctx.arc(x, y, 10 * k, 0, Math.PI * 2); break;
-      case 'sw': ctx.rect(x - 15 * k, y - 5 * k, 30 * k, 10 * k); break;
-      case 'srv': ctx.rect(x - 7 * k, y - 13 * k, 14 * k, 26 * k); break;
-      case 'ap': ctx.arc(x, y, 6 * k, 0, Math.PI * 2); break;
-      case 'pc': ctx.rect(x - 9 * k, y - 6 * k, 18 * k, 12 * k); break;
-      case 'cam': ctx.moveTo(x - 9 * k, y - 5 * k); ctx.lineTo(x + 9 * k, y); ctx.lineTo(x - 9 * k, y + 5 * k); ctx.closePath(); break;
-      case 'nvr': ctx.rect(x - 12 * k, y - 4.5 * k, 24 * k, 9 * k); break;
+      ctx.globalAlpha = 1;
+      return;
     }
-    ctx.fill(); ctx.stroke();
-    // inner details
-    ctx.strokeStyle = hot ? C.bg : col;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    if (n.type === 'rt' || n.type === 'isp') { ctx.moveTo(x - 5 * k, y); ctx.lineTo(x + 5 * k, y); ctx.moveTo(x, y - 5 * k); ctx.lineTo(x, y + 5 * k); }
-    if (n.type === 'fw') { ctx.moveTo(x - 13 * k, y); ctx.lineTo(x + 13 * k, y); ctx.moveTo(x - 4 * k, y - 8 * k); ctx.lineTo(x - 4 * k, y); ctx.moveTo(x + 5 * k, y); ctx.lineTo(x + 5 * k, y + 8 * k); }
-    if (n.type === 'sw') { for (let i = -2; i <= 2; i++) { ctx.moveTo(x + i * 5 * k, y - 1.5 * k); ctx.lineTo(x + i * 5 * k, y + 1.5 * k); } }
-    if (n.type === 'srv') { ctx.moveTo(x - 4 * k, y - 6 * k); ctx.lineTo(x + 4 * k, y - 6 * k); ctx.moveTo(x - 4 * k, y); ctx.lineTo(x + 4 * k, y); }
-    if (n.type === 'ap') { ctx.arc(x, y, 11 * k, Math.PI * 1.2, Math.PI * 1.8); ctx.moveTo(x + 15 * k * Math.cos(Math.PI * 1.2), y + 15 * k * Math.sin(Math.PI * 1.2)); ctx.arc(x, y, 15 * k, Math.PI * 1.2, Math.PI * 1.8); }
-    ctx.stroke();
+
+    /* poles: an access point hangs from the ceiling, a camera sits on a mast */
+    if (n.type === 'ap' || n.type === 'cam') {
+      const a = pw(n, 0, -n.y, 0), b = pw(n, 0, n.type === 'ap' ? -.017 : 0, 0);
+      ctx.strokeStyle = C.ln2; ctx.lineWidth = n.type === 'cam' ? 2 : 1.2;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = hot ? 1.8 : 1.1;
+    }
+
+    const fs = [];
+    MODELS[n.type].forEach((pr, i) => solidFaces(n, pr).forEach((f) => { f.i = i; fs.push(f); }));
+    fs.sort((f1, f2) => f2.z - f1.z);
+    fs.forEach((f) => {
+      path(f.pts);
+      ctx.fillStyle = hot ? col : f.top ? C.sf2 : (f.side === 3 || f.side === 4) ? C.bg : C.sf;
+      if (hot && !f.top) { ctx.fillStyle = C.sf2; }
+      ctx.fill(); ctx.stroke();
+    });
+
+    /* details on whichever long side faces the viewer: ports, drive bays, a screen, a lens */
+    const near = (va, vb) => (pw(n, 0, 0, va).z < pw(n, 0, 0, vb).z ? va : vb);
+    ctx.fillStyle = hot ? C.bg : col;
+    const dots = (hu, hv, cnt, yy) => { const v = near(-hv, hv); for (let i = 0; i < cnt; i++) { const q = pw(n, -hu + (2 * hu) * (i + .5) / cnt, yy, v * 1.01); const d = Math.max(1.1, q.s / 85); ctx.fillRect(q.x - d / 2, q.y - d / 2, d, d); } };
+    if (n.type === 'rt') dots(.1, .09, 5, 0);
+    if (n.type === 'fw') dots(.13, .1, 8, 0);
+    if (n.type === 'sw') { dots(.17, .085, 12, .008); dots(.17, .085, 12, -.01); }
+    if (n.type === 'nvr') dots(.09, .1, 3, .01);
+    if (n.type === 'srv') {
+      const v = near(-.1, .1) * 1.01; ctx.strokeStyle = hot ? C.bg : col; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const yy = -.16 + i * .064, a = pw(n, -.07, yy, v), b = pw(n, .07, yy, v); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+      ctx.stroke();
+    }
+    if (n.type === 'pc') {                                 /* screen glass on the side of the monitor that faces the keyboard */
+      const s4 = [[-.085, .048], [.065, .048], [.065, .132], [-.085, .132]].map(([u, yy]) => pw(n, u, yy, -.034));
+      if (pw(n, 0, .09, -.034).z < pw(n, 0, .09, -.046).z) { path(s4); ctx.globalAlpha = alpha * .55; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = alpha; }
+    }
+    if (n.type === 'cam') {                                /* lens at the front of the housing */
+      const q = pw(n, 0, 0, -.148);
+      if (q.z < pw(n, 0, 0, -.085).z) { ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.6, q.s / 44), 0, Math.PI * 2); ctx.fillStyle = C.bg; ctx.fill(); ctx.stroke(); }
+    }
+    if (n.type === 'ap') {                                 /* radio waves above the disc */
+      ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath();
+      ctx.arc(x, y, 11 * k, Math.PI * 1.2, Math.PI * 1.8);
+      ctx.moveTo(x + 15 * k * Math.cos(Math.PI * 1.2), y + 15 * k * Math.sin(Math.PI * 1.2)); ctx.arc(x, y, 15 * k, Math.PI * 1.2, Math.PI * 1.8);
+      ctx.stroke();
+    }
     ctx.globalAlpha = 1;
   }
 

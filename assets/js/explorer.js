@@ -1,6 +1,6 @@
-/* Device Explorer (v4.5): isometric exploded views of real network devices.
+/* Device Explorer (v6): isometric exploded views of real devices, drawn with their true forms
+   (cylinders, domes, rounded cases, upright towers), not stacked boxes.
    Drag the bar to pull a device apart, hover or tap a part to learn what it does.
-   Also powers the three small hero objects that explode and vanish on scroll.
    Dependency-free SVG. Generic educational models; no real configuration is shown. */
 (() => {
   'use strict';
@@ -228,107 +228,281 @@
     ] }
   };
 
-  /* ---------- surface details (ports, vents, LEDs, lenses) ---------- */
-  const DECOS = {
-    router: { eth: [{ f: 'L', n: 5, a: [.06, .94], b: [.18, .72], c: '#0a101e' }], cover: [{ f: 'T', n: 7, a: [.18, .82], b: [.2, .8], c: '#0a101e' }, { f: 'L', n: 4, a: [.06, .32], b: [.3, .6], c: '#4fd39d' }] },
-    switch: { ports: [{ f: 'L', n: 12, a: [.04, .96], b: [.2, .75], c: '#0a101e' }], sfp: [{ f: 'L', n: 2, a: [.08, .92], b: [.25, .7], c: '#0a101e' }], cover: [{ f: 'T', n: 9, a: [.12, .88], b: [.18, .82], c: '#0a101e' }, { f: 'L', n: 6, a: [.04, .3], b: [.3, .6], c: '#4fd39d' }] },
-    ap: { dome: [{ f: 'T', n: 1, a: [.42, .58], b: [.42, .58], c: '#4fd39d' }], ant: [{ f: 'T', n: 3, a: [.1, .9], b: [.2, .8], c: '#0a101e' }] },
-    camera: { lens: [{ f: 'T', n: 1, a: [.18, .82], b: [.18, .82], c: '#06090f' }], ir: [{ f: 'T', n: 5, a: [.2, .8], b: [.1, .9], c: '#f2b0b8' }], sd: [{ f: 'T', n: 1, a: [.2, .8], b: [.15, .85], c: '#0a101e' }], dome: [{ f: 'T', n: 1, a: [.3, .7], b: [.3, .7], c: '#10192e' }] },
-    pc: { cpu: [{ f: 'T', n: 4, a: [.12, .88], b: [.12, .88], c: '#0a101e' }], gpu: [{ f: 'L', n: 3, a: [.1, .9], b: [.2, .8], c: '#0a101e' }], lid: [{ f: 'T', n: 6, a: [.12, .88], b: [.2, .8], c: '#0a101e' }, { f: 'L', n: 2, a: [.05, .2], b: [.3, .6], c: '#4fd39d' }], ram: [{ f: 'R', n: 1, a: [.1, .9], b: [.3, .8], c: '#0a101e' }] },
-    laptop: { deck: [{ f: 'T', n: 12, a: [.06, .94], b: [.08, .5], c: '#0a101e' }, { f: 'T', n: 1, a: [.36, .64], b: [.62, .92], c: '#1a2540' }], lid: [{ f: 'L', n: 1, a: [.05, .95], b: [.06, .94], c: '#0a1224' }], cpu: [{ f: 'T', n: 1, a: [.2, .8], b: [.2, .8], c: '#0a101e' }] },
-    server: { drives: [{ f: 'L', n: 6, a: [.05, .95], b: [.2, .8], c: '#0a101e' }], cpu: [{ f: 'T', n: 5, a: [.12, .88], b: [.1, .9], c: '#0a101e' }], ram: [{ f: 'T', n: 4, a: [.08, .92], b: [.15, .85], c: '#0a101e' }], cover: [{ f: 'T', n: 9, a: [.1, .9], b: [.15, .85], c: '#0a101e' }, { f: 'L', n: 3, a: [.04, .2], b: [.3, .6], c: '#4fd39d' }] },
-    nvr: { disks: [{ f: 'T', n: 2, a: [.06, .94], b: [.12, .88], c: '#0a101e' }], soc: [{ f: 'T', n: 3, a: [.15, .85], b: [.15, .85], c: '#0a101e' }], cover: [{ f: 'T', n: 7, a: [.12, .88], b: [.2, .8], c: '#0a101e' }, { f: 'L', n: 4, a: [.05, .3], b: [.3, .6], c: '#4fd39d' }] },
-    ups: { trans: [{ f: 'T', n: 4, a: [.12, .88], b: [.12, .88], c: '#0a101e' }], panel: [{ f: 'L', n: 3, a: [.08, .5], b: [.3, .7], c: '#4fd39d' }, { f: 'L', n: 1, a: [.56, .94], b: [.25, .75], c: '#0a101e' }], cover: [{ f: 'T', n: 6, a: [.15, .85], b: [.2, .8], c: '#0a101e' }] },
-    printer: { tray: [{ f: 'L', n: 1, a: [.1, .9], b: [.35, .6], c: '#0a101e' }], feed: [{ f: 'L', n: 4, a: [.04, .96], b: [.25, .75], c: '#0a101e' }], scan: [{ f: 'T', n: 1, a: [.08, .92], b: [.1, .9], c: '#0a101e' }, { f: 'L', n: 1, a: [.75, .92], b: [.3, .7], c: '#4fd39d' }] },
-    onu: { optic: [{ f: 'L', n: 1, a: [.2, .8], b: [.25, .75], c: '#0a101e' }], cover: [{ f: 'T', n: 4, a: [.15, .85], b: [.3, .7], c: '#4fd39d' }, { f: 'L', n: 3, a: [.1, .4], b: [.3, .7], c: '#4d8dff' }] },
-    phone: { glass: [{ f: 'T', n: 1, a: [.07, .93], b: [.04, .96], c: '#0a1224' }], cam: [{ f: 'T', n: 2, a: [.15, .85], b: [.15, .85], c: '#06090f' }], disp: [{ f: 'T', n: 1, a: [.04, .96], b: [.03, .97], c: '#16213a' }] }
+  /* ---------- shapes (v6): every device is built from real forms, not stacked slabs ----------
+     Coordinates are local to a part: x runs to the lower right, y to the lower left, z up.
+     Visible faces are the top (+z), the "L" face (largest y) and the "R" face (largest x). */
+  const B = (x, y, z, w, d, h, o) => ['box', x, y, z, w, d, h, o || {}];                 /* box */
+  const RB = (x, y, z, w, d, h, r, o) => ['rbox', x, y, z, w, d, h, r, o || {}];         /* box with rounded corners */
+  const CY = (ax, cx, cy, cz, r, len, o) => ['cyl', ax, cx, cy, cz, r, len, o || {}];    /* cylinder along x, y or z */
+  const DM = (cx, cy, cz, r, k, o) => ['dome', cx, cy, cz, r, k, o || {}];               /* dome: k squashes the height */
+  const R = (pl, x, y, z, w, h, n, o) => ['rect', pl, x, y, z, w, h, n, o || {}];        /* grid of cut-outs or LEDs on a face */
+  const RR = (x, y, z, w, d, r, o) => ['rr', x, y, z, w, d, r, o || {}];                 /* rounded rectangle on a top face */
+  const D = (pl, cx, cy, cz, r, o) => ['disc', pl, cx, cy, cz, r, o || {}];              /* circle on a face */
+  const PG = (p, o) => ['poly', p, o || {}];                                             /* free flat panel (sloped trays) */
+  const HS = (x, y, z, w, d, n) => [B(x, y, z, w, d, .22)].concat(                       /* heat sink: slab and fins */
+    Array.from({ length: n }, (_, i) => B(x + .06 + i * (w - .12) / n, y, z + .22, (w - .12) / n * .5, d, .45)));
+  const LED = '#4fd39d';
+
+  const GEO = {
+    /* Desktop router: flat case, five RJ45 ports on the front, two antennas at the back */
+    router: {
+      base: { p: [0, 0, 0], b: [8, 5, 1.6], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 8, 5, .2), B(0, 0, .2, 8, .15, 1.4), B(0, 0, .2, .15, 5, 1.4)] },
+      pcb: { p: [.4, .4, .25], b: [7.2, 4.2, .14], e: [0, 0, 2.3] },
+      psu: { p: [.7, .6, .39], b: [1.7, 1.3, .7], e: [-.5, 0, 4.0], o: 2.5, s: [B(0, 0, 0, 1.7, 1.3, .3), CY('z', .45, .65, .3, .28, .4), CY('z', 1.22, .65, .3, .28, .4)] },
+      cpu: { p: [3.2, .9, .39], b: [1.9, 1.9, .67], e: [0, 0, 4.8], s: HS(0, 0, 0, 1.9, 1.9, 6) },
+      ram: { p: [5.7, .9, .39], b: [1.4, 1.0, .22], e: [.8, -.2, 4.0] },
+      sw: { p: [1.0, 2.2, .39], b: [1.3, 1.3, .28], e: [-.8, 0, 4.0] },
+      eth: { p: [1.2, 3.55, .39], b: [5.6, 1.25, .95], e: [0, .9, 3.6], s: [B(0, 0, 0, 5.6, 1.25, .95), R('L', .15, 1.26, .2, 5.3, .58, 5)] },
+      cover: { p: [0, 0, .2], b: [8, 5, 1.6], e: [0, 0, 8.4], s: [CY('z', 1.2, .14, .9, .17, 4.2), CY('z', 6.8, .14, .9, .17, 4.2), CY('z', 1.2, .14, .9, .26, .7), CY('z', 6.8, .14, .9, .26, .7),
+        B(7.85, 0, 0, .15, 5, 1.4), B(0, 4.85, 0, 8, .15, 1.4), B(0, 0, 1.4, 8, 5, .2),
+        R('L', 1.35, 5.01, .39, 5.3, .58, 5), R('L', .35, 5.01, 1.02, .8, .12, 3, { c: LED }), R('T', 2.2, 1.5, 1.61, 3.6, 1.5, 9)] }
+    },
+    /* 1U rack switch: rack ears, two rows of RJ45, SFP cages on the right */
+    switch: {
+      base: { p: [0, 0, 0], b: [10, 4.4, 1.2], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 10, 4.4, .15), B(0, 0, .15, 10, .12, 1.05), B(0, 0, .15, .12, 4.4, 1.05),
+        B(-.75, 4.28, .08, .75, .12, 1.12), R('L', -.55, 4.41, .25, .3, .78, 1, { m: 2, g: .5 })],
+        sf: [B(10, 4.28, .08, .75, .12, 1.12), R('L', 10.25, 4.41, .25, .3, .78, 1, { m: 2, g: .5 })] },
+      psu: { p: [.4, .4, .15], b: [2.4, 2.2, .85], e: [-.6, 0, 3.2], s: [B(0, 0, 0, 2.4, 2.2, .85), D('T', 1.2, 1.1, .86, .7), D('T', 1.2, 1.1, .87, .18, { c: '#5a8dff' })] },
+      pcb: { p: [3.0, .3, .15], b: [6.7, 2.7, .12], e: [0, 0, 2.3] },
+      asic: { p: [4.2, .7, .27], b: [1.9, 1.9, .67], e: [0, 0, 4.8], s: HS(0, 0, 0, 1.9, 1.9, 6) },
+      cpu: { p: [7.2, .9, .27], b: [1.3, 1.3, .28], e: [.8, 0, 4.0] },
+      sfp: { p: [7.9, 3.1, .15], b: [1.8, 1.2, .8], e: [1.0, .9, 3.8], s: [B(0, 0, 0, 1.8, 1.2, .8), R('L', .12, 1.21, .2, 1.56, .46, 2)] },
+      ports: { p: [.5, 3.1, .15], b: [7.1, 1.2, .9], e: [0, .9, 3.6], s: [B(0, 0, 0, 7.1, 1.2, .9), R('L', .15, 1.21, .1, 6.8, .72, 12, { m: 2 })] },
+      cover: { p: [0, 0, .15], b: [10, 4.4, 1.2], e: [0, 0, 8], s: [B(9.88, 0, 0, .12, 4.4, 1.05), B(0, 4.28, 0, 10, .12, 1.05), B(0, 0, 1.05, 10, 4.4, .15),
+        R('L', .65, 4.41, .1, 6.8, .72, 12, { m: 2 }), R('L', 8.02, 4.41, .2, 1.56, .46, 2), R('L', .15, 4.41, .86, .36, .1, 2, { c: LED }),
+        R('R', 10.01, .6, .3, 2.6, .5, 9), R('T', 1, .7, 1.21, 8, 1.0, 20)] }
+    },
+    /* Ceiling access point: a round disc with a low dome and an LED ring */
+    ap: {
+      mount: { p: [0, 0, 0], b: [6, 6, .25], e: [0, 0, 0], o: -1, s: [CY('z', 3, 3, 0, 2.3, .25), R('T', 2.4, 2.7, .26, 1.2, .6, 1)] },
+      pcb: { p: [.6, .6, .4], b: [4.8, 4.8, .12], e: [0, 0, 1.9], s: [CY('z', 2.4, 2.4, 0, 2.45, .12)] },
+      pd: { p: [1.2, 3.5, .52], b: [1.5, 1.1, .4], e: [-.8, .5, 3.0], o: 2.5 },
+      soc: { p: [2.3, 1.5, .52], b: [1.4, 1.4, .34], e: [-.3, 0, 3.8] },
+      radio: { p: [3.8, 2.9, .52], b: [1.4, 1.0, .28], e: [.9, 0, 3.4] },
+      ant: { p: [.9, .9, .52], b: [4.2, 4.2, .5], e: [0, 0, 5.2], s: [B(1.6, 0, 0, 1.0, .22, .5), B(0, 1.6, 0, .22, 1.0, .5), B(3.98, 1.6, 0, .22, 1.0, .5), B(1.6, 3.98, 0, 1.0, .22, .5)] },
+      dome: { p: [0, 0, .25], b: [6, 6, 1.5], e: [0, 0, 7.6], s: [CY('z', 3, 3, 0, 3, .75), DM(3, 3, .75, 3, .22), D('T', 3, 3, 1.42, .6, { c: LED }), D('T', 3, 3, 1.43, .42)] }
+    },
+    /* Dome camera: round base, lens inside a clear dome, ring of infrared LEDs */
+    camera: {
+      base: { p: [0, 0, 0], b: [5.2, 5.2, .9], e: [0, 0, 0], o: -1, s: [CY('y', 2.6, -.7, .45, .3, .9), CY('z', 2.6, 2.6, 0, 2.6, .9)] },
+      pcb: { p: [.6, .6, .9], b: [4, 4, .12], e: [0, 0, 1.5], s: [CY('z', 2, 2, 0, 2, .12)] },
+      sd: { p: [3.4, 1.6, 1.02], b: [.8, 1.0, .15], e: [1.1, -.6, 2.4], s: [B(0, 0, 0, .8, 1, .15), R('T', .12, .12, .16, .56, .76, 1)] },
+      sensor: { p: [1.8, 1.8, 1.02], b: [1.6, 1.6, .2], e: [0, 0, 2.9], s: [B(0, 0, 0, 1.6, 1.6, .2), R('T', .45, .45, .21, .7, .7, 1)] },
+      ir: { p: [.9, .9, 1.22], b: [3.4, 3.4, .1], e: [0, 0, 4.0], o: 3.5, s: [CY('z', 1.7, 1.7, 0, 1.7, .1), D('T', 1.7, 1.7, .11, .82)].concat(
+        Array.from({ length: 8 }, (_, i) => D('T', 1.7 + Math.cos(i * Math.PI / 4 + .39) * 1.26, 1.7 + Math.sin(i * Math.PI / 4 + .39) * 1.26, .11, .2, { c: '#f2b0b8' }))) },
+      lens: { p: [1.9, 1.9, 1.3], b: [1.4, 1.4, 1.25], e: [0, 0, 5.4], s: [CY('z', .7, .7, 0, .7, .85), CY('z', .7, .7, .85, .56, .35), D('T', .7, .7, 1.21, .38)] },
+      dome: { p: [0, 0, .9], b: [5.2, 5.2, 2.7], e: [0, 0, 8.6], o: 3.2, s: [CY('z', 2.6, 2.6, 0, 2.6, .45)], sf: [DM(2.6, 2.6, .45, 2.2, 1, { f: 'glass' })] }
+    },
+    /* Tower PC: upright case, front panel on the right, side panel pulled towards the viewer */
+    pc: {
+      case: { p: [0, 0, 0], b: [7, 3.2, 7.2], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 7, 3.2, .25), B(0, 0, .25, 7, .15, 6.7), B(0, 0, .25, .15, 3.2, 6.7)],
+        sf: [B(6.8, 0, .25, .2, 3.2, 6.7), B(0, 0, 6.95, 7, 3.2, .25), D('R', 7.01, 1.6, 6.35, .2, { c: LED }), R('R', 7.01, .7, 5.3, 1.8, .4, 2), R('R', 7.01, .5, .8, 2.2, 3.8, 1, { m: 9, g: .4 })] },
+      mobo: { p: [.6, .15, 1.0], b: [5.4, .15, 5.5], e: [0, 2.2, 0], o: .5 },
+      psu: { p: [.3, .5, .3], b: [2.6, 2.4, 1.5], e: [0, 4.2, 0], s: [B(0, 0, 0, 2.6, 2.4, 1.5), D('L', 1.3, 2.41, .75, .6), D('L', 1.3, 2.42, .75, .16, { c: '#5a8dff' })] },
+      drive: { p: [4.4, .5, .4], b: [2.1, 2.2, 1.1], e: [0, 5.2, 0], s: [B(0, 0, 0, 2.1, 2.2, .45), B(0, 0, .62, 2.1, 2.2, .45)] },
+      cpu: { p: [2.2, .3, 4.0], b: [1.8, 1.3, 1.8], e: [0, 6.2, 0], s: [B(0, 0, 0, 1.8, 1.3, 1.8), D('L', .9, 1.31, .9, .76), D('L', .9, 1.32, .9, .2, { c: '#5a8dff' })] },
+      ram: { p: [4.4, .3, 3.9], b: [.9, .8, 2.0], e: [.3, 7.0, 0], s: [B(0, 0, 0, .14, .8, 2), B(.3, 0, 0, .14, .8, 2), B(.6, 0, 0, .14, .8, 2)] },
+      gpu: { p: [.5, .3, 2.5], b: [4.6, 1.6, .55], e: [0, 8.2, 0], s: [B(0, 0, 0, 4.6, 1.6, .55), R('L', .3, 1.61, .12, 4.0, .3, 3)] },
+      lid: { p: [.15, 3.05, .25], b: [6.65, .15, 6.7], e: [0, 10.4, 0], s: [B(0, 0, 0, 6.65, .15, 6.7), R('L', 1.0, .16, 3.6, 2.6, 2.4, 9)] }
+    },
+    /* Laptop: wedge base with keyboard and touchpad, upright screen on hinges */
+    laptop: {
+      base: { p: [0, 0, 0], b: [9, 6, .3], e: [0, 0, 0], o: -1, s: [RB(0, 0, 0, 9, 6, .3, .4), RR(.25, .25, .301, 8.5, 5.5, .3, { f: 'right' })] },
+      lid: { p: [0, 0, .6], b: [9, .3, 5.8], e: [0, -1.4, 4.2], o: -.5, s: [CY('x', 1.0, .15, .02, .16, 1.3), CY('x', 6.7, .15, .02, .16, 1.3), B(0, 0, .1, 9, .3, 5.7), R('L', .35, .31, .45, 8.3, 5.0, 1), D('L', 4.5, .31, 5.62, .07, { c: '#5a8dff' })] },
+      batt: { p: [1.2, 3.3, .12], b: [6.6, 2.2, .2], e: [0, .8, 1.7] },
+      mobo: { p: [.6, .5, .12], b: [7.8, 2.5, .1], e: [0, 0, 2.7] },
+      cpu: { p: [4.8, .8, .22], b: [2.2, 1.8, .25], e: [.6, 0, 4.2], s: [B(0, 0, 0, 2.2, 1.8, .25), D('T', 1.5, .9, .26, .7), D('T', 1.5, .9, .27, .16, { c: '#5a8dff' })] },
+      ssd: { p: [1.3, .9, .22], b: [2.2, .8, .12], e: [-.6, 0, 4.2] },
+      deck: { p: [0, 0, .3], b: [9, 6, .3], e: [0, 0, 6.2], s: [RB(0, 0, 0, 9, 6, .3, .4), R('T', .6, .75, .301, 7.8, 2.9, 14, { m: 5, g: .18 }), R('T', 3.3, 4.15, .301, 2.4, 1.4, 1)] }
+    },
+    /* Smartphone: thin rounded slab, glass front, side buttons */
+    phone: {
+      back: { p: [0, 0, 0], b: [3.4, 7, .34], e: [0, 0, 0], o: -1, s: [RB(0, 0, 0, 3.4, 7, .34, .5), RR(.18, .18, .341, 3.04, 6.64, .38, { f: 'right' }), B(3.4, 1.5, .1, .07, 1.0, .14), B(3.4, 2.9, .1, .07, .55, .14)] },
+      batt: { p: [.35, 2.7, .1], b: [2.7, 3.6, .16], e: [0, 0, 1.5], s: [RB(0, 0, 0, 2.7, 3.6, .16, .2)] },
+      pcb: { p: [.35, .45, .1], b: [2.7, 2.0, .08], e: [0, -.2, 2.9] },
+      soc: { p: [.6, .95, .18], b: [1.1, 1.1, .12], e: [-.2, -.2, 4.3] },
+      cam: { p: [1.95, .6, .18], b: [1.0, 1.5, .2], e: [.4, -.2, 5.6], s: [RB(0, 0, 0, 1.0, 1.5, .2, .28), D('T', .5, .45, .21, .3), D('T', .5, 1.05, .21, .3)] },
+      disp: { p: [.1, .1, .34], b: [3.2, 6.8, .06], e: [0, 0, 6.9], s: [RB(0, 0, 0, 3.2, 6.8, .06, .42), RR(.1, .1, .061, 3.0, 6.6, .34)] },
+      glass: { p: [0, 0, .4], b: [3.4, 7, .08], e: [0, 0, 8.4], s: [RB(0, 0, 0, 3.4, 7, .08, .5), RR(.14, .14, .081, 3.12, 6.72, .38), D('T', 1.7, .5, .082, .1, { c: '#5a8dff' })] }
+    },
+    /* 2U rack server: rack ears, eight front drive bays, twin power supplies */
+    server: {
+      base: { p: [0, 0, 0], b: [10, 6, 1.7], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 10, 6, .15), B(0, 0, .15, 10, .12, 1.4), B(0, 0, .15, .12, 6, 1.4),
+        B(-.7, 5.88, .08, .7, .12, 1.62), R('L', -.5, 6.01, .3, .3, 1.2, 1, { m: 3, g: .5 })],
+        sf: [B(10, 5.88, .08, .7, .12, 1.62), R('L', 10.2, 6.01, .3, .3, 1.2, 1, { m: 3, g: .5 })] },
+      psu: { p: [.4, .3, .15], b: [2.6, 2.6, 1.2], e: [-.6, 0, 3.4], s: [B(0, 0, 0, 1.24, 2.6, 1.2), B(1.36, 0, 0, 1.24, 2.6, 1.2), D('T', .62, 1.3, 1.21, .45), D('T', 1.98, 1.3, 1.21, .45)] },
+      pcb: { p: [3.2, .3, .15], b: [6.4, 3.6, .12], e: [0, 0, 2.3], o: 1.5 },
+      drives: { p: [.3, 4.6, .15], b: [9.4, 1.3, 1.4], e: [0, 1.1, 3.2], o: 5.5, s: [B(0, 0, 0, 9.4, 1.3, 1.4), R('L', .15, 1.31, .12, 9.1, 1.16, 8, { g: .12 }), R('L', .3, 1.32, 1.08, 9.1, .08, 8, { c: LED, g: .8 })] },
+      cpu: { p: [4.0, .8, .27], b: [2, 2, .67], e: [0, 0, 4.8], s: HS(0, 0, 0, 2, 2, 7) },
+      ram: { p: [6.8, .7, .27], b: [2.4, 2.4, .6], e: [.8, 0, 4.0], s: Array.from({ length: 6 }, (_, i) => B(i * .42, 0, 0, .14, 2.4, .6)) },
+      cover: { p: [0, 0, .15], b: [10, 6, 1.55], e: [0, 0, 8.2], s: [B(9.88, 0, 0, .12, 6, 1.4), B(0, 0, 1.4, 10, 4.6, .15),
+        R('T', 1, 3.1, 1.551, 8, .9, 24, { g: .45 }), R('T', .4, .5, 1.551, 9.2, .06, 1), R('R', 10.01, .6, .4, 3.2, .6, 10)] }
+    },
+    /* NVR: low desktop recorder, two surveillance disks inside, status LEDs and USB on the front */
+    nvr: {
+      base: { p: [0, 0, 0], b: [8, 5.4, 1.5], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 8, 5.4, .15), B(0, 0, .15, 8, .12, 1.2), B(0, 0, .15, .12, 5.4, 1.2)] },
+      psu: { p: [.4, .4, .15], b: [2.0, 1.6, .8], e: [-.5, 0, 3.0] },
+      pcb: { p: [2.8, .3, .15], b: [4.9, 2.0, .12], e: [0, 0, 3.4], o: 1.5 },
+      disks: { p: [.6, 2.5, .15], b: [4.6, 2.5, .6], e: [0, .4, 2.6], o: 4.5, s: [B(0, 0, 0, 2.2, 2.5, .6), B(2.4, 0, 0, 2.2, 2.5, .6), D('T', 1.1, 1.15, .61, .85), D('T', 3.5, 1.15, .61, .85),
+        D('T', 1.1, 1.15, .62, .2, { c: '#5a8dff' }), D('T', 3.5, 1.15, .62, .2, { c: '#5a8dff' })] },
+      soc: { p: [4.2, .5, .27], b: [1.5, 1.5, .67], e: [0, 0, 5.0], s: HS(0, 0, 0, 1.5, 1.5, 5) },
+      cover: { p: [0, 0, .15], b: [8, 5.4, 1.35], e: [0, 0, 7.8], s: [B(7.88, 0, 0, .12, 5.4, 1.2), B(0, 5.28, 0, 8, .12, 1.2), B(0, 0, 1.2, 8, 5.4, .15),
+        R('L', .5, 5.41, .78, 1.3, .12, 4, { c: LED }), R('L', 5.9, 5.41, .3, 1.0, .32, 2), D('L', 7.3, 5.41, .6, .16, { c: LED }),
+        R('R', 8.01, 1.0, .35, 3.4, .5, 10), R('T', 1.5, 1.2, 1.36, 5, 1.6, 12)] }
+    },
+    /* Tower UPS: battery and transformer low down, display and button on the front */
+    ups: {
+      base: { p: [0, 0, 0], b: [3.2, 5.4, 4.6], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 3.2, 5.4, .2), B(0, 0, .2, 3.2, .12, 4.2), B(0, 0, .2, .12, 5.4, 4.2)] },
+      trans: { p: [.5, .4, .2], b: [2.2, 1.6, 1.7], e: [0, 0, 6.6], o: .5, s: [B(0, 0, 0, 2.2, 1.6, 1.7), R('L', .2, 1.61, .25, 1.8, 1.2, 6), R('T', .2, .2, 1.71, 1.8, 1.2, 6)] },
+      batt: { p: [.4, 2.3, .2], b: [2.4, 2.7, 2.2], e: [0, .5, 5.2], s: [B(0, 0, 0, 2.4, 2.7, 2.2), B(.4, .5, 2.2, .35, .35, .16), B(1.65, .5, 2.2, .35, .35, .16)] },
+      inv: { p: [.4, .4, 2.7], b: [2.4, 4.4, .12], e: [0, 0, 8.4] },
+      panel: { p: [.6, 4.85, 2.9], b: [2.0, .35, 1.1], e: [0, .7, 9.8], s: [B(0, 0, 0, 2.0, .35, 1.1), R('L', .25, .36, .4, 1.5, .55, 1)] },
+      cover: { p: [0, 0, .2], b: [3.2, 5.4, 4.4], e: [0, 0, 12.4], s: [B(3.08, 0, 0, .12, 5.4, 4.2), B(0, 5.28, 0, 3.2, .12, 4.2), B(0, 0, 4.2, 3.2, 5.4, .2),
+        R('L', .85, 5.41, 3.1, 1.5, .55, 1), D('L', 1.6, 5.41, 2.5, .2, { c: LED }), R('L', .6, 5.41, .5, 2.0, 1.2, 1, { m: 6, g: .4 }), R('R', 3.21, 1.0, 1.0, 3.4, 1.4, 12)] }
+    },
+    /* Laser multifunction printer: paper cassette, output slot, scanner with document feeder */
+    printer: {
+      tray: { p: [0, 0, 0], b: [8, 6.4, 2.8], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 8, 6.4, 1.0), R('L', .6, 6.41, .22, 6.8, .56, 1), R('L', 3.3, 6.42, .42, 1.4, .14, 1, { c: '#5a8dff' }),
+        B(0, 0, 1.0, 8, .15, 1.8), B(0, 0, 1.0, .15, 6.4, 1.8)],
+        sf: [PG([[.5, 6.3, 1.55], [7.5, 6.3, 1.55], [7.5, 3.4, 2.3], [.5, 3.4, 2.3]]), PG([[1.7, 7.0, 1.42], [6.3, 7.0, 1.42], [6.3, 4.0, 2.2], [1.7, 4.0, 2.2]], { c: '#c9d6ee' }),
+          B(7.85, 0, 1.0, .15, 6.4, 1.8), B(0, 6.25, 1.0, 8, .15, .55)] },
+      toner: { p: [.6, .8, 1.0], b: [3.0, 1.3, 1.3], e: [-.4, 0, 4.4], s: [CY('x', 0, .65, .65, .62, 3.0)] },
+      fuser: { p: [4.2, .8, 1.0], b: [3.2, 2.2, 1.25], e: [.6, 0, 4.4], s: [B(0, 0, 0, 3.2, 2.2, .5), CY('x', .1, .65, .85, .36, 3.0), CY('x', .1, 1.5, .85, .36, 3.0)] },
+      feed: { p: [.6, 3.5, 1.05], b: [6.8, .8, .7], e: [0, .5, 5.6], s: [CY('x', 0, .4, .35, .12, 6.8), CY('x', .7, .4, .35, .33, .7), CY('x', 3.05, .4, .35, .33, .7), CY('x', 5.4, .4, .35, .33, .7)] },
+      scan: { p: [0, 0, 2.8], b: [8, 6.4, 2.0], e: [0, 0, 7.2], s: [B(0, 0, 0, 8, 6.4, .75), R('L', .3, 6.41, .34, 7.4, .07, 1),
+        B(.4, .4, .75, 7.2, 3.6, .5), PG([[1.3, 3.8, 1.25], [6.7, 3.8, 1.25], [6.7, 1.2, 2.0], [1.3, 1.2, 2.0]]), PG([[2.0, 3.5, 1.36], [6.0, 3.5, 1.36], [6.0, .9, 2.12], [2.0, .9, 2.12]], { c: '#c9d6ee' }),
+        B(5.0, 4.9, .75, 2.6, 1.2, .22), R('T', 5.2, 5.05, .98, 1.1, .9, 1), R('T', 6.5, 5.1, .98, .9, .8, 3, { m: 2, c: '#5a8dff' })] }
+    },
+    /* Fibre ONU: small box, Wi-Fi antennas at the back, green SC fibre port on the side */
+    onu: {
+      base: { p: [0, 0, 0], b: [5, 4, 1.1], e: [0, 0, 0], o: -1, s: [B(0, 0, 0, 5, 4, .15), B(0, 0, .15, 5, .12, .8), B(0, 0, .15, .12, 4, .8)] },
+      pcb: { p: [.3, .3, .15], b: [4.4, 3.2, .1], e: [0, 0, 1.9] },
+      optic: { p: [3.4, 1.2, .25], b: [1.3, .9, .5], e: [.9, 0, 3.0], s: [B(0, 0, 0, 1.3, .9, .5), CY('x', 1.3, .45, .25, .17, .22)] },
+      soc: { p: [1.2, 1.0, .25], b: [1.3, 1.3, .32], e: [0, 0, 3.8] },
+      cover: { p: [0, 0, .15], b: [5, 4, .95], e: [0, 0, 6.4], s: [CY('z', .9, .12, .4, .14, 3.4), CY('z', 4.1, .12, .4, .14, 3.4), CY('z', .9, .12, .4, .22, .6), CY('z', 4.1, .12, .4, .22, .6),
+        B(4.88, 0, 0, .12, 4, .8), B(0, 3.88, 0, 5, .12, .8), B(0, 0, .8, 5, 4, .15),
+        R('T', .6, 3.2, .951, 2.8, .2, 5, { c: LED, g: .5 }), D('R', 5.01, 1.65, .35, .2, { c: LED }), R('R', 5.01, 2.3, .15, 1.2, .45, 2), R('T', 1.2, 1.0, .951, 2.6, 1.2, 8)] }
+    }
   };
-  Object.keys(DECOS).forEach(k => DEVICES[k].parts.forEach(pt => { if (DECOS[k][pt.id]) pt.d = DECOS[k][pt.id]; }));
+  Object.keys(GEO).forEach(k => DEVICES[k].parts.forEach((pt, i) => { Object.assign(pt, GEO[k][pt.id]); if (!GEO[k][pt.id] || GEO[k][pt.id].o == null) pt.o = i; }));
 
   /* ---------- geometry ---------- */
   const proj = (x, y, z) => [(x - y) * C, (x + y) * H - z];
-  const hexRGB = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const shade = (hex, f) => {
-    const [r, g, b] = hexRGB(hex);
-    const m = (v) => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1));
-    return `rgb(${m(r)},${m(g)},${m(b)})`;
-  };
-  const pts = (a, s, ox, oy) => a.map(([x, y]) => (x * s + ox).toFixed(1) + ',' + (y * s + oy).toFixed(1)).join(' ');
   const cur = (pt, t) => [pt.p[0] + pt.e[0] * t, pt.p[1] + pt.e[1] * t, pt.p[2] + pt.e[2] * t];
+  const P2 = (a) => a.map(v => proj(v[0], v[1], v[2]));
+  const hull = (P) => {                                                                  /* convex outline of projected points */
+    const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  };
+  const ring = (ax, cx, cy, cz, r, n = 30) => Array.from({ length: n }, (_, i) => {
+    const a = i / n * Math.PI * 2, u = Math.cos(a) * r, v = Math.sin(a) * r;
+    return ax === 'z' ? [cx + u, cy + v, cz] : ax === 'x' ? [cx, cy + u, cz + v] : [cx + u, cy, cz + v];
+  });
+  const corners = (x, y, z, w, d, r) => [[x + r, y + r], [x + w - r, y + r], [x + w - r, y + d - r], [x + r, y + d - r]].flatMap(c => ring('z', c[0], c[1], z, r, 20));
+  const CLS = { top: 'dx-f-top', left: 'dx-f-left', right: 'dx-f-right', deco: 'dx-deco', led: 'dx-deco dx-led', glass: 'dx-f-top dx-glass' };
 
-  function fit(dev, W, Hh, padR, ts) {
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    dev.parts.forEach(pt => (ts || [0, 1]).forEach(t => {
-      const [x, y, z] = cur(pt, t), [w, d, h] = pt.b;
-      [[x, y, z], [x + w, y, z], [x, y + d, z], [x + w, y + d, z], [x, y, z + h], [x + w, y, z + h], [x, y + d, z + h], [x + w, y + d, z + h]]
-        .forEach(v => { const q = proj(...v); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
-    }));
-    const s = Math.min((W - padR - 24) / (x1 - x0), (Hh - 24) / (y1 - y0));
-    return { s, ox: 12 - x0 * s + ((W - padR - 24) - (x1 - x0) * s) / 2, oy: 12 - y0 * s + ((Hh - 24) - (y1 - y0) * s) / 2, right: 12 + (x1 - x0) * s + ((W - padR - 24) - (x1 - x0) * s) / 2 };
+  /* one shape -> the flat faces that draw it */
+  function faces(pr) {
+    const k = pr[0], o = pr[pr.length - 1];
+    const F = (pts, f) => ({ pts, f: o.f || f, c: o.c });
+    if (k === 'box') {
+      const [, x, y, z, w, d, h] = pr;
+      return [F(P2([[x, y + d, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x, y + d, z]]), 'left'),
+        F(P2([[x + w, y, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x + w, y, z]]), 'right'),
+        F(P2([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]), 'top')];
+    }
+    if (k === 'rbox') {
+      const [, x, y, z, w, d, h, r] = pr;
+      return [F(hull(P2(corners(x, y, z, w, d, r).concat(corners(x, y, z + h, w, d, r)))), 'left'), F(hull(P2(corners(x, y, z + h, w, d, r))), 'top')];
+    }
+    if (k === 'cyl') {
+      const [, ax, cx, cy, cz, r, len] = pr;
+      const a = ring(ax, cx, cy, cz, r), b = ring(ax, cx + (ax === 'x' ? len : 0), cy + (ax === 'y' ? len : 0), cz + (ax === 'z' ? len : 0), r);
+      return [F(hull(P2(a.concat(b))), ax === 'z' ? 'left' : 'top'), F(P2(b), ax === 'z' ? 'top' : ax === 'x' ? 'right' : 'left')];
+    }
+    if (k === 'dome') {
+      const [, cx, cy, cz, r, kz] = pr, pts = [];
+      for (let i = 0; i <= 14; i++) { const ph = i / 14 * Math.PI / 2; pts.push(...ring('z', cx, cy, cz + Math.sin(ph) * r * kz, Math.cos(ph) * r, 36)); }
+      return [F(hull(P2(pts)), 'top')];
+    }
+    if (k === 'rr') { const [, x, y, z, w, d, r] = pr; return [F(hull(P2(corners(x, y, z, w, d, r))), o.c ? 'led' : 'deco')]; }
+    if (k === 'disc') { const [, pl, cx, cy, cz, r] = pr; return [F(P2(ring(pl === 'T' ? 'z' : pl === 'L' ? 'y' : 'x', cx, cy, cz, r, 26)), o.c ? 'led' : 'deco')]; }
+    if (k === 'poly') return [F(P2(pr[1]), o.c ? 'led' : 'top')];
+    if (k === 'rect') {
+      const [, pl, x, y, z, w, h, n] = pr, N = n || 1, M = o.m || 1, g = o.g == null ? .24 : o.g, out = [];
+      const cw = w / N, ch = h / M, gu = N > 1 ? cw * g / 2 : 0, gv = M > 1 ? ch * g / 2 : 0;
+      for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+        const u0 = i * cw + gu, u1 = (i + 1) * cw - gu, v0 = j * ch + gv, v1 = (j + 1) * ch - gv;
+        out.push(F(P2(pl === 'T' ? [[x + u0, y + v0, z], [x + u1, y + v0, z], [x + u1, y + v1, z], [x + u0, y + v1, z]]
+          : pl === 'L' ? [[x + u0, y, z + v1], [x + u1, y, z + v1], [x + u1, y, z + v0], [x + u0, y, z + v0]]
+            : [[x, y + u0, z + v1], [x, y + u1, z + v1], [x, y + u1, z + v0], [x, y + u0, z + v0]]), o.c ? 'led' : 'deco'));
+      }
+      return out;
+    }
+    return [];
   }
 
   /* ---------- one drawable device ---------- */
   function createModel(svg, key, opt) {
     const dev = DEVICES[key];
     const W = opt.w, Hh = opt.h, padR = opt.labels ? 230 : 0;
-    const f = fit(dev, W, Hh, padR, opt.fitT);
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const shapes = dev.parts.map(pt => ({ pt, back: (pt.s || [B(0, 0, 0, pt.b[0], pt.b[1], pt.b[2])]).flatMap(faces), front: (pt.sf || []).flatMap(faces) }));
+
+    /* scale so the assembled and the fully exploded device both fit the stage */
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    shapes.forEach(sh => (opt.fitT || [0, 1]).forEach(t => {
+      const o = proj(...cur(sh.pt, t));
+      sh.back.concat(sh.front).forEach(fc => fc.pts.forEach(q => { x0 = Math.min(x0, q[0] + o[0]); x1 = Math.max(x1, q[0] + o[0]); y0 = Math.min(y0, q[1] + o[1]); y1 = Math.max(y1, q[1] + o[1]); }));
+    }));
+    const s = Math.min((W - padR - 24) / (x1 - x0), (Hh - 24) / (y1 - y0));
+    const f = { s, ox: 12 - x0 * s + ((W - padR - 24) - (x1 - x0) * s) / 2, oy: 12 - y0 * s + ((Hh - 24) - (y1 - y0) * s) / 2, right: 12 + (x1 - x0) * s + ((W - padR - 24) - (x1 - x0) * s) / 2 };
+
     svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
     svg.textContent = '';
-    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
     const gLead = mk('g', { 'class': 'dx-leads' }), gParts = mk('g', {}), gLab = mk('g', { 'class': 'dx-labels' });
     svg.append(gLead, gParts, gLab);
-    const items = dev.parts.map(pt => {
-      const g = mk('g', { 'class': 'dx-part', 'data-id': pt.id, tabindex: opt.interactive ? '0' : '-1' });
-      if (opt.interactive) { g.setAttribute('role', 'button'); g.setAttribute('aria-label', pt.n); }
-      const top = mk('polygon', { 'class': 'dx-f-top' }), left = mk('polygon', { 'class': 'dx-f-left' }), right = mk('polygon', { 'class': 'dx-f-right' });
-      g.append(left, right, top);
-      const decos = [];
-      (pt.d || []).forEach(dc => {
-        const cell = (1 - 0) / dc.n, polys = [];
-        for (let i = 0; i < dc.n; i++) { const q = mk('polygon', dc.c === '#0a101e' ? { 'class': 'dx-deco' } : { 'class': 'dx-deco dx-led', fill: dc.c }); g.append(q); polys.push(q); }
-        decos.push({ dc, polys, cell });
+    const group = (pt, list, main) => {
+      const g = mk('g', { 'class': 'dx-part', 'data-id': pt.id, tabindex: opt.interactive && main ? '0' : '-1' });
+      if (opt.interactive && main) { g.setAttribute('role', 'button'); g.setAttribute('aria-label', pt.n); }
+      list.forEach(fc => {
+        const q = mk('polygon', { 'class': CLS[fc.f] || CLS.top, points: fc.pts.map(v => (v[0] * s).toFixed(1) + ',' + (v[1] * s).toFixed(1)).join(' ') });
+        if (fc.f === 'led') q.style.fill = fc.c;
+        g.append(q);
       });
+      return g;
+    };
+    const items = shapes.map(sh => {
+      const pt = sh.pt, g = group(pt, sh.back, true), gf = sh.front.length ? group(pt, sh.front, false) : null;
       const lead = mk('line', { 'class': 'dx-lead' });
       gLead.append(lead);
       let lab = null, con = null;
       if (opt.labels) {
         con = mk('polyline', { 'class': 'dx-con', fill: 'none' });
-        gLab.append(con);
         lab = mk('text', { 'class': 'dx-lab', 'text-anchor': 'start' });
         lab.textContent = pt.n;
-        gLab.append(lab);
+        gLab.append(con, lab);
       }
-      return { pt, g, top, left, right, lead, lab, con, decos };
+      return { pt, g, gf, lead, lab, con };
     });
-    let order = '';
+    /* fixed painting order: back to front, then the panels that sit in front of everything */
+    const ordered = items.slice().sort((a, b) => a.pt.o - b.pt.o);
+    ordered.forEach(it => gParts.append(it.g));
+    ordered.forEach(it => { if (it.gf) gParts.append(it.gf); });
+
     function render(t, active) {
-      const sorted = items.map(it => { const [x, y, z] = cur(it.pt, t); return { it, k: z * 3 + (x + y) * .9 + it.pt.b[2] * .2 + (it.pt.o || 0) }; })
-        .sort((a, b) => a.k - b.k);
-      const o = sorted.map(s => s.it.pt.id).join();
-      if (o !== order) { order = o; sorted.forEach(s => gParts.append(s.it.g)); }
       items.forEach(it => {
         const [x, y, z] = cur(it.pt, t), [w, d, h] = it.pt.b;
-        const P = (a, b, c) => proj(a, b, c);
-        it.top.setAttribute('points', pts([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], f.s, f.ox, f.oy));
-        it.left.setAttribute('points', pts([P(x, y + d, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x, y + d, z)], f.s, f.ox, f.oy));
-        it.right.setAttribute('points', pts([P(x + w, y, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x + w, y, z)], f.s, f.ox, f.oy));
-        it.decos.forEach(({ dc, polys }) => {
-          const n = polys.length, span = dc.a[1] - dc.a[0], step = span / n, gap = Math.min(step * .28, .05);
-          polys.forEach((q, i) => {
-            const u0 = dc.a[0] + step * i + gap / 2, u1 = dc.a[0] + step * (i + 1) - gap / 2, v0 = dc.b[0], v1 = dc.b[1];
-            let c;
-            if (dc.f === 'T') { const X0 = x + w * u0, X1 = x + w * u1, Y0 = y + d * v0, Y1 = y + d * v1, Z = z + h + .01; c = [P(X0, Y0, Z), P(X1, Y0, Z), P(X1, Y1, Z), P(X0, Y1, Z)]; }
-            else if (dc.f === 'L') { const X0 = x + w * u0, X1 = x + w * u1, Y = y + d + .01, Z0 = z + h * (1 - v1), Z1 = z + h * (1 - v0); c = [P(X0, Y, Z1), P(X1, Y, Z1), P(X1, Y, Z0), P(X0, Y, Z0)]; }
-            else { const Y0 = y + d * u0, Y1 = y + d * u1, X = x + w + .01, Z0 = z + h * (1 - v1), Z1 = z + h * (1 - v0); c = [P(X, Y0, Z1), P(X, Y1, Z1), P(X, Y1, Z0), P(X, Y0, Z0)]; }
-            q.setAttribute('points', pts(c, f.s, f.ox, f.oy));
-          });
-        });
+        const o = proj(x, y, z), tr = `translate(${(o[0] * f.s + f.ox).toFixed(1)} ${(o[1] * f.s + f.oy).toFixed(1)})`;
+        [it.g, it.gf].forEach(g => { if (!g) return; g.setAttribute('transform', tr); g.classList.toggle('is-on', active === it.pt.id); g.classList.toggle('is-dim', !!active && active !== it.pt.id); });
         const c0 = proj(it.pt.p[0] + w / 2, it.pt.p[1] + d / 2, it.pt.p[2] + h / 2), c1 = proj(x + w / 2, y + d / 2, z + h / 2);
         it.lead.setAttribute('x1', (c0[0] * f.s + f.ox).toFixed(1)); it.lead.setAttribute('y1', (c0[1] * f.s + f.oy).toFixed(1));
         it.lead.setAttribute('x2', (c1[0] * f.s + f.ox).toFixed(1)); it.lead.setAttribute('y2', (c1[1] * f.s + f.oy).toFixed(1));
         it.lead.style.opacity = (clamp(t * 3) * .5).toFixed(2);
-        it.g.classList.toggle('is-on', active === it.pt.id);
-        it.g.classList.toggle('is-dim', !!active && active !== it.pt.id);
       });
       if (opt.labels) {
         /* labels sit in a right-hand column, spaced so they never overlap */
@@ -380,11 +554,12 @@
         bt.addEventListener('click', () => { pinned = pt.id; setActive(pt.id); });
         li.append(bt); list.append(li);
       });
-      model.items.forEach(it => {
-        it.g.addEventListener('mouseenter', () => setActive(it.pt.id));
-        it.g.addEventListener('focus', () => setActive(it.pt.id));
-        it.g.addEventListener('click', () => { pinned = it.pt.id; setActive(it.pt.id); });
-      });
+      model.items.forEach(it => [it.g, it.gf].forEach(g => {
+        if (!g) return;
+        g.addEventListener('mouseenter', () => setActive(it.pt.id));
+        g.addEventListener('focus', () => setActive(it.pt.id));
+        g.addEventListener('click', () => { pinned = it.pt.id; setActive(it.pt.id); });
+      }));
       svg.onmouseleave = () => setActive(pinned);
       active = null; pinned = null; setPanel(null); model.render(t, null);
       svg.setAttribute('aria-label', DEVICES[key].name + ': ' + L.exBar);
@@ -421,109 +596,6 @@
     }
   }
 
-  /* ---------- Decorative devices further down the page: they open up as you scroll past ---------- */
-  function initFloaters() {
-    const els = document.querySelectorAll('[data-dx-float]');
-    if (!els.length || !matchMedia('(min-width: 1100px)').matches) return;
-    const items = [...els].map(el => {
-      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); el.append(svg);
-      const m = createModel(svg, el.dataset.dxFloat, { w: 560, h: 440, labels: false, interactive: false, fitT: [0, .95] }); m.render(0, null);
-      return { el, m, t: -1 };
-    });
-    const vis = new Set(); let raf = 0;
-    const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }), { rootMargin: '120px' });
-    items.forEach(i => io.observe(i.el));
-    const upd = () => {
-      raf = 0; const vh = innerHeight;
-      items.forEach(i => {
-        if (!vis.has(i.el)) return;
-        const r = i.el.getBoundingClientRect(), p = clamp((vh * .92 - r.top) / (vh * .75)), t = reduce.matches ? .3 : ease(p) * .95;
-        if (Math.abs(t - i.t) > .004) { i.t = t; i.m.render(t, null); }
-      });
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
-  }
-
-  /* ---------- Hero objects: assemble from dust, turn to dust on hover, explode and vanish on scroll ---------- */
-  function initHero() {
-    const host = document.querySelector('.hero-visual');
-    if (!host || !matchMedia('(min-width: 901px)').matches) return;
-    const spec = [['pc', 'ho-a', 760, 520, 1100], ['laptop', 'ho-b', 760, 520, 1100], ['router', 'ho-c', 760, 520, 1100]];
-    const dpr = Math.min(devicePixelRatio || 1, 1.25);
-    const objs = spec.map(([k, cls, w, h, count]) => {
-      const wrap = document.createElement('div'); wrap.className = 'hero-obj ' + cls;
-      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-      const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-      wrap.append(svg, cv); host.append(wrap);
-      const m = createModel(svg, k, { w, h, labels: false, interactive: false, fitT: [0, .5] });
-      m.render(0, null);
-      /* sample dust particles from the assembled faces (area-weighted) */
-      const tris = []; let area = 0, bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
-      m.items.forEach(it => [it.left, it.right, it.top].concat(it.decos.flatMap(d => d.polys)).forEach(poly => {
-        const v = poly.getAttribute('points').split(' ').map(q => q.split(',').map(Number)), col = getComputedStyle(poly).fill || '#5a8dff';
-        v.forEach(([x, y]) => { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); });
-        [[v[0], v[1], v[2]], [v[0], v[2], v[3]]].forEach(t => { const ar = Math.abs((t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[2][0] - t[0][0]) * (t[1][1] - t[0][1])) / 2; if (ar > 0) { tris.push({ t, ar, col }); area += ar; } });
-      }));
-      const parts = [];
-      tris.forEach(tr => { const n = Math.max(1, Math.round(count * tr.ar / area)); for (let i = 0; i < n; i++) {
-        let r1 = Math.random(), r2 = Math.random(); if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
-        const [A, B, C] = tr.t, hx = A[0] + r1 * (B[0] - A[0]) + r2 * (C[0] - A[0]), hy = A[1] + r1 * (B[1] - A[1]) + r2 * (C[1] - A[1]), a = Math.random() * 6.283, dist = 50 + Math.random() * 190;
-        parts.push({ hx, hy, vx: Math.cos(a) * dist, vy: Math.sin(a) * dist * .7 - 40 - Math.random() * 70, e: 1, del: Math.random() * .28 + (hx - bx0) / (bx1 - bx0 + 1) * .22, rate: .6 + Math.random() * 1.1, ph: Math.random() * 6.283, sz: .9 + Math.random() * 1.5, col: tr.col, tm: 0 });
-      } });
-      return { wrap, svg, cv, ctx: cv.getContext('2d'), m, parts, w, h, t: 0, dust: false, formed: false, box: [bx0, by0, bx1, by1] };
-    });
-    let prog = 0, raf = 0, last = 0, clock = 0;
-    const size = () => objs.forEach(o => { const r = o.wrap.getBoundingClientRect(); o.cv.width = Math.round(r.width * dpr); o.cv.height = Math.round(r.height * dpr); o.sc = o.cv.width / o.w; });
-    const draw = (o, dt) => {
-      const { ctx, cv, parts } = o; ctx.clearRect(0, 0, cv.width, cv.height);
-      let moving = false;
-      for (const q of parts) {
-        const goal = o.dust ? 1 : 0;
-        if (goal === 1) { q.tm += dt; if (q.tm > q.del) q.e = Math.min(1, q.e + dt * q.rate * 1.5); }
-        else { q.tm = 0; q.e = Math.max(0, q.e - dt * q.rate * 1.1); }
-        if (q.e > 0 && q.e < 1) moving = true; else if (q.e === 1 && goal === 0) moving = true;
-        const E = 1 - Math.pow(1 - q.e, 3), wob = Math.sin(clock * 3 + q.ph) * 4 * E;
-        const x = q.hx + q.vx * E + wob, y = q.hy + q.vy * E - E * E * 40;
-        ctx.globalAlpha = 1 - .65 * E; ctx.fillStyle = q.col;
-        const z = q.sz * o.sc * (1 - .45 * E); ctx.fillRect(x * o.sc, y * o.sc, z, z);
-      }
-      ctx.globalAlpha = 1; return moving || o.dust;
-    };
-    const loop = (now) => {
-      raf = 0; const dt = Math.min(.1, (now - (last || now)) / 1000); last = now; clock += dt; let busy = false;
-      objs.forEach(o => {
-        const want = reduce.matches ? 0 : (prog < .12 && o.hover);
-        o.dust = !!want;
-        const d = prog - o.t; o.t = reduce.matches ? prog : (Math.abs(d) < .002 ? prog : o.t + d * .14);
-        if (Math.abs(prog - o.t) > .002) busy = true;
-        if (o.t > .004 || !o.formed) o.m.render(o.t, null);
-        const moving = draw(o, dt); if (moving) busy = true;
-        const resting = !moving && !o.dust;
-        o.svg.style.opacity = resting ? '1' : '0'; o.cv.style.opacity = resting ? '0' : '1';
-        o.wrap.style.opacity = (1 - clamp((prog - .45) / .5)).toFixed(3);
-        o.wrap.style.transform = `translateY(${(-prog * 36).toFixed(1)}px)`;
-      });
-      if (busy) raf = requestAnimationFrame(loop);
-    };
-    const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
-    size(); addEventListener('resize', () => { size(); kick(); });
-    /* hit test against each object's footprint so empty space does not trigger it */
-    host.addEventListener('mousemove', (ev) => {
-      let any = false;
-      objs.slice().reverse().forEach(o => {
-        const r = o.wrap.getBoundingClientRect(), k = r.width / o.w, x = (ev.clientX - r.left) / k, y = (ev.clientY - r.top) / k;
-        const inside = !any && x > o.box[0] - 6 && x < o.box[2] + 6 && y > o.box[1] - 6 && y < o.box[3] + 6;
-        if (inside) any = true; if (inside !== !!o.hover) { o.hover = inside; kick(); }
-      });
-    });
-    host.addEventListener('mouseleave', () => { objs.forEach(o => { if (o.hover) { o.hover = false; kick(); } }); });
-    const onScroll = () => { const hero = host.closest('.hero') || host; const p = clamp(scrollY / (hero.offsetHeight * .8)); if (p !== prog) { prog = p; kick(); } };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    /* entrance: the devices assemble out of dust (instant when reduced motion is on) */
-    if (reduce.matches) objs.forEach(o => o.parts.forEach(q => q.e = 0));
-    objs.forEach((o, i) => { o.formed = true; setTimeout(kick, 120 + i * 180); }); kick();
-  }
-
-  const start = () => { initExplorer(); initHero(); initFloaters(); };
+  const start = () => { initExplorer(); };
   if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();

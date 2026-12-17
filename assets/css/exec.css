@@ -408,3 +408,8 @@ h3, h4 { font-family: var(--f-ui); font-stretch: 108%; font-weight: 650; letter-
 @media (max-width: 620px) { .x-launch { grid-template-columns: 1fr; padding: var(--s5); } }
 .x-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); }
 .x-cta h2 { margin: 0; }
+
+/* ---------- Device Explorer v6 shapes ---------- */
+.dx-part polygon.dx-glass { fill: color-mix(in srgb, var(--cy) 30%, var(--dx-top)); fill-opacity: .2; }
+.dx-part polygon { stroke-width: 1; }
+.dx-part polygon.dx-deco { stroke-width: .7; }
