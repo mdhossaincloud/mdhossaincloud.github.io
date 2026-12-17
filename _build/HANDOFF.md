@@ -23,6 +23,9 @@ For the next working session. Read this first, then `README.md`.
 - Only the owner's own work is shown as portfolio. Third-party templates or sites are not
   presented as his projects.
 
+## Career Hub
+- The job search launcher (search by role and country) was moved off the Career Hub on 2026-12-17 (owner decision: employers should not see it). It now lives at `career/search/` (`_build/pages/career-search.html`): no page links to it, it is `noindex` and not in the sitemap. It is unlisted, not secret: the repository is public.
+
 ## Status wording
 - "Live" is used where the owner has confirmed a public address: KRKM (krkamilmadrasah.com), and since 2026-12-17 MNS Int. Clothing (mnsint.net), Salman Print Media (salmanprintbd.com) and Alif Embroidery Village (almbd.com). The three new addresses were given by the owner; they could not be opened from the build session (network policy), so nothing about their content was checked.
 - Finished work without a confirmed public address is "Completed" (English Hero, Carnation, Modina). If the owner supplies their addresses, switch them to "Live" and add the link on `projects/client-work/`.

@@ -11,7 +11,8 @@ Personal website of **Md. Hossain**, IT Support & Systems Engineer in Dhaka, Ban
 | `index.html`, `de/` `fr/` `es/` `it/` `pt/` `nl/` `zh/` `bn/` | Home page in 9 languages (Bengali is written as natural standard Bengali, not a word-for-word translation): hero with 3D network, about with scroll-assembled portrait, experience, expertise, services, Fixible IT feature, insights lab, achievements, contact |
 | `projects/*/index.html` | Case studies: Fixible IT, Fixible OS, OneDesk (path `hossain-onedesk/`), OneDesk Business, Fixible Intelligent Agent, OneDesk Cheque Writer, Fixible Web Engine, this website |
 | `projects/client-work/` | Client and brand work: seven entries with real screenshots (`assets/img/work/`) and the true status of each |
-| `career/index.html` | Career Hub for recruiters: role-fit evidence, web CV, relocation and sponsorship facts, job search launcher |
+| `career/index.html` | Career Hub for recruiters: role-fit evidence, web CV, relocation and sponsorship facts |
+| `career/search/index.html` | Job search launcher for the owner's own use: not linked from any page, `noindex`, left out of the sitemap |
 | `career/pipeline.json` | Optional snapshot written by the job search engine (see below); hidden while `"published": false` |
 | `knowledge/index.html` | Knowledge Hub: learning paths, searchable library, IT glossary |
 | `knowledge/<slug>/` | Written guides, generated from `_build/articles/*.md` |
