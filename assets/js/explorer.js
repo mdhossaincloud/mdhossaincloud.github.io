@@ -384,6 +384,13 @@
         R('T', .6, 3.2, .951, 2.8, .2, 5, { c: LED, g: .5 }), D('R', 5.01, 1.65, .35, .2, { c: LED }), R('R', 5.01, 2.3, .15, 1.2, .45, 2), R('T', 1.2, 1.0, .951, 2.6, 1.2, 8)] }
     }
   };
+  /* Translated device names and explanations come from the page dictionary (js.dx); the English above is the fallback. */
+  Object.keys(DEVICES).forEach(k => {
+    const T = L.dx && L.dx[k]; if (!T) return;
+    if (T.name) DEVICES[k].name = T.name;
+    if (T.short) DEVICES[k].short = T.short;
+    DEVICES[k].parts.forEach(pt => { const p = T.parts && T.parts[pt.id]; if (!p) return; if (p.n) pt.n = p.n; if (p.w) pt.w = p.w; if (p.k) pt.k = p.k; });
+  });
   Object.keys(GEO).forEach(k => DEVICES[k].parts.forEach((pt, i) => { Object.assign(pt, GEO[k][pt.id]); if (!GEO[k][pt.id] || GEO[k][pt.id].o == null) pt.o = i; }));
 
   /* ---------- geometry ---------- */

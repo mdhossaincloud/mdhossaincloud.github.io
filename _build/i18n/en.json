@@ -416,6 +416,485 @@
       "Branch office A",
       "Branch office B"
     ],
-    "vpn": "site-to-site VPN"
+    "vpn": "site-to-site VPN",
+    "dx": {
+      "router": {
+        "name": "Router",
+        "short": "MikroTik-class",
+        "parts": {
+          "base": {
+            "n": "Chassis and base plate",
+            "w": "The case holds every board in place and carries heat away. Many routers rely on the metal body as a passive heat sink.",
+            "k": "Ventilation and mounting. In a hot cabinet, temperature is the first thing I look at before blaming the router."
+          },
+          "psu": {
+            "n": "Power input and regulators",
+            "w": "Turns the supply (DC adapter or PoE-in) into the several stable voltages the CPU, memory and ports need.",
+            "k": "Input voltage and adapter. A failing supply shows up as random reboots and “power failure” entries in the log."
+          },
+          "pcb": {
+            "n": "Mainboard (PCB)",
+            "w": "The green board that every chip plugs into. Copper traces carry data between CPU, memory, switch chip and ports.",
+            "k": "Rarely touched on site: board faults usually mean replacement, so I keep a tested config backup ready."
+          },
+          "cpu": {
+            "n": "CPU and heat sink",
+            "w": "Runs the operating system and does the thinking: routing, NAT, firewall rules and VPN encryption.",
+            "k": "CPU load. On RouterOS: /system resource print. High load often comes from firewall rules that skip the fast path."
+          },
+          "ram": {
+            "n": "RAM and flash storage",
+            "w": "RAM holds the live connection table and routes. Flash stores the firmware and the saved configuration.",
+            "k": "Free memory and a recent configuration export. Flash survives power loss; RAM does not."
+          },
+          "sw": {
+            "n": "Switch chip",
+            "w": "Moves frames between the LAN ports in hardware, so ordinary local traffic never burdens the CPU.",
+            "k": "VLAN and bridge settings. If hardware offload is off, local traffic falls back to the CPU and slows down."
+          },
+          "eth": {
+            "n": "Ethernet ports and magnetics",
+            "w": "RJ45 sockets with isolation transformers. They negotiate speed and duplex with whatever is plugged in.",
+            "k": "Link lights, cable test and negotiated speed. A link stuck at 100 Mbps usually means a bad cable or crimp."
+          },
+          "cover": {
+            "n": "Top cover and status LEDs",
+            "w": "Closes the box and shows power, link and activity on LEDs, the quickest health check there is.",
+            "k": "LED pattern first, before any login. Steady link, blinking activity, no amber warning."
+          }
+        }
+      },
+      "switch": {
+        "name": "Managed PoE switch",
+        "short": "LAN core",
+        "parts": {
+          "base": {
+            "n": "Rack chassis",
+            "w": "A 19-inch metal case that bolts into the rack and channels airflow from front to back.",
+            "k": "Rack screws, clear vents and cable strain relief. Blocked airflow shortens a switch’s life."
+          },
+          "psu": {
+            "n": "Power supply and PoE budget",
+            "w": "Converts mains power for the electronics and supplies the PoE budget shared by all powered ports (cameras, phones, access points).",
+            "k": "PoE budget. Adding one more camera than the budget allows makes ports drop or stay dark."
+          },
+          "pcb": {
+            "n": "Mainboard (PCB)",
+            "w": "Connects the switching chip, management CPU, memory and every port circuit.",
+            "k": "Board faults are replacement jobs; the configuration backup is what saves the time."
+          },
+          "asic": {
+            "n": "Switching ASIC and heat sink",
+            "w": "Forwards frames at wire speed and keeps the MAC address table, the list of which device sits behind which port.",
+            "k": "The MAC table when a device “disappears”: show it, find the port, then check cable and VLAN."
+          },
+          "cpu": {
+            "n": "Management CPU and flash",
+            "w": "A small processor that runs the web and command-line interface, VLAN and spanning-tree logic. It does not forward traffic.",
+            "k": "Config backup and firmware version. A busy management CPU slows the admin page, not the network."
+          },
+          "sfp": {
+            "n": "SFP+ uplink cages",
+            "w": "Slots for fibre or direct-attach modules, used for fast uplinks between switches or to the router.",
+            "k": "Module type and light levels. Mixed or unsupported modules are a common cause of “no link”."
+          },
+          "ports": {
+            "n": "RJ45 PoE ports",
+            "w": "Copper ports that carry data and, on PoE ports, electrical power for powered devices over the same cable.",
+            "k": "Port status, speed, PoE draw and errors. Rising CRC errors point to a bad cable."
+          },
+          "cover": {
+            "n": "Top cover and vents",
+            "w": "Protects the board and shapes the airflow; the front panel LEDs mirror port state.",
+            "k": "Amber LEDs on a port, or a whole row dark, tell me where to start before opening the web page."
+          }
+        }
+      },
+      "ap": {
+        "name": "Wi-Fi access point",
+        "short": "Wireless",
+        "parts": {
+          "mount": {
+            "n": "Mounting plate",
+            "w": "Fixes the unit to a ceiling or wall and sets its height, which matters as much as its settings for coverage.",
+            "k": "Mount high and central, clear of metal. Coverage problems are often placement problems."
+          },
+          "pd": {
+            "n": "PoE input and power regulation",
+            "w": "Receives power and data over one network cable and converts it for the radios and processor.",
+            "k": "The switch port’s PoE class and cable length. Weak PoE makes radios downshift or reboot."
+          },
+          "pcb": {
+            "n": "Mainboard (PCB)",
+            "w": "Carries the processor, radios and the wired Ethernet connection.",
+            "k": "Firmware version and uptime; frequent reboots usually trace back to power or firmware."
+          },
+          "soc": {
+            "n": "SoC (controller CPU)",
+            "w": "Runs the access point software: client association, roaming, VLAN tagging and security.",
+            "k": "Connected-client count. Too many clients on one AP is a capacity problem, not a signal problem."
+          },
+          "radio": {
+            "n": "Wi-Fi radios (2.4 and 5 GHz)",
+            "w": "Two radios: 2.4 GHz reaches further through walls, 5 GHz is faster over shorter range.",
+            "k": "Channel and signal level. Neighbouring networks on the same channel are the usual cause of slow Wi-Fi."
+          },
+          "ant": {
+            "n": "Antenna array",
+            "w": "Printed or internal antennas that shape where the signal goes; a ceiling unit radiates downward.",
+            "k": "Orientation and obstructions. Do not hide it above a metal ceiling tile or inside a cabinet."
+          },
+          "dome": {
+            "n": "Cover and status LED",
+            "w": "The plastic cover is transparent to radio waves; the LED shows boot, ready and fault states.",
+            "k": "The LED state, then the controller’s view of the device."
+          }
+        }
+      },
+      "camera": {
+        "name": "IP camera",
+        "short": "CCTV",
+        "parts": {
+          "base": {
+            "n": "Mount base and cable entry",
+            "w": "Attaches to the ceiling or wall and holds the network cable. A weather seal keeps moisture out.",
+            "k": "Seal and cable gland. Water in the housing kills more outdoor cameras than anything else."
+          },
+          "pcb": {
+            "n": "Main board (SoC and memory)",
+            "w": "The processor compresses video (H.264 / H.265), runs the web server and speaks the network protocols.",
+            "k": "Stream settings. Bitrate and frame rate decide both picture quality and how much storage you need."
+          },
+          "sd": {
+            "n": "microSD slot",
+            "w": "Optional local recording, a safety net when the network to the recorder drops.",
+            "k": "Card health and write endurance. Use cards rated for continuous recording."
+          },
+          "sensor": {
+            "n": "Image sensor board",
+            "w": "Turns light into a digital image. A bigger sensor gathers more light, which helps at night.",
+            "k": "Image quality at night and against bright windows (wide dynamic range)."
+          },
+          "lens": {
+            "n": "Lens assembly",
+            "w": "Focuses the scene on the sensor. Focal length sets the field of view: short is wide, long is zoomed in.",
+            "k": "Focus and field of view at install time. A dirty or fogged lens looks like a camera fault."
+          },
+          "ir": {
+            "n": "Infrared LEDs",
+            "w": "Invisible light that lets the camera see in the dark. Black-and-white night mode is switched on by a light sensor.",
+            "k": "Reflection from nearby walls or the dome glare. Mount away from surfaces that bounce IR back."
+          },
+          "dome": {
+            "n": "Dome cover",
+            "w": "A clear, impact-resistant dome that protects the lens and hides which way the camera points.",
+            "k": "Scratches and condensation. Clean it as part of preventive maintenance."
+          }
+        }
+      },
+      "pc": {
+        "name": "Desktop PC",
+        "short": "Workstation",
+        "parts": {
+          "case": {
+            "n": "Case and chassis",
+            "w": "The steel frame that holds every component, shields the electronics and guides airflow from the front fans to the rear.",
+            "k": "Dust. A clogged filter or fan is the most common reason an office PC runs hot and slows down."
+          },
+          "psu": {
+            "n": "Power supply (PSU)",
+            "w": "Converts mains AC into the low DC voltages the board, drives and graphics card use, and protects them from surges.",
+            "k": "Wattage headroom and age. An ageing supply causes random shutdowns under load."
+          },
+          "drive": {
+            "n": "SSD / hard drive",
+            "w": "Permanent storage for the operating system and files. An SSD has no moving parts and boots in seconds.",
+            "k": "SMART health and free space. A failing drive warns first: slow boots, freezes, clicking."
+          },
+          "mobo": {
+            "n": "Motherboard",
+            "w": "The main circuit board that links the CPU, memory, storage, graphics and every port.",
+            "k": "BIOS version and that the board sees all RAM and drives."
+          },
+          "cpu": {
+            "n": "CPU and cooler",
+            "w": "The processor that runs every program, topped by a heat sink and fan that carry heat away.",
+            "k": "Temperature and thermal paste. High idle temperatures usually mean a loose cooler or dried paste."
+          },
+          "ram": {
+            "n": "Memory (RAM) sticks",
+            "w": "Fast working memory for open programs. More RAM means more things open at once before the PC slows.",
+            "k": "Reseat the sticks first if the PC beeps or will not start."
+          },
+          "gpu": {
+            "n": "Graphics card",
+            "w": "Draws the picture on the screen. Office PCs often use the graphics built into the CPU instead of a separate card.",
+            "k": "Display cable and driver. Black screen with fans running often means a loose card or monitor input."
+          },
+          "lid": {
+            "n": "Side panel and front fans",
+            "w": "The removable panel gives access; fans pull cool air through the front and push warm air out the back.",
+            "k": "Free space around the case. A PC pushed against a wall or inside a cupboard overheats."
+          }
+        }
+      },
+      "laptop": {
+        "name": "Laptop",
+        "short": "Mobile",
+        "parts": {
+          "base": {
+            "n": "Bottom case",
+            "w": "The underside holds the rubber feet and vents, and has service hatches on many business models.",
+            "k": "Vents on a soft surface cause overheating. A hard desk or a cooling stand helps."
+          },
+          "batt": {
+            "n": "Battery",
+            "w": "A lithium-ion pack that powers the laptop away from a socket. It wears out with charge cycles.",
+            "k": "Battery health report (powercfg /batteryreport). A swollen battery is replaced immediately."
+          },
+          "mobo": {
+            "n": "Motherboard",
+            "w": "One compact board carries CPU, memory, ports and wireless. It is the most expensive part to replace.",
+            "k": "Test with the charger only (battery removed) to separate board faults from battery faults."
+          },
+          "cpu": {
+            "n": "CPU and cooling fan",
+            "w": "The processor and a small fan with a heat pipe that moves heat to the vents.",
+            "k": "Fan noise and temperature. Cleaning the fan restores performance on many old laptops."
+          },
+          "ssd": {
+            "n": "SSD and Wi-Fi card",
+            "w": "The SSD stores everything; the small Wi-Fi card connects to wireless networks.",
+            "k": "Drive health, and the Wi-Fi driver when the laptop cannot see networks."
+          },
+          "deck": {
+            "n": "Keyboard and touchpad",
+            "w": "The top deck with keys, touchpad and palm rests, wired to the board by thin ribbon cables.",
+            "k": "Spilled drinks. Power off at once, then clean and dry before turning it on."
+          },
+          "lid": {
+            "n": "Display lid and screen",
+            "w": "The LCD panel with a webcam and antennas in the frame. The hinge carries the display cable.",
+            "k": "Cracked panel or flicker is usually the screen cable at the hinge, not the board."
+          }
+        }
+      },
+      "phone": {
+        "name": "Mobile phone",
+        "short": "Smartphone",
+        "parts": {
+          "back": {
+            "n": "Back cover",
+            "w": "Glass or polymer back. It holds the NFC and wireless-charging coils on many phones.",
+            "k": "Cracks let in water. A case and screen protector are the cheapest repair plan."
+          },
+          "batt": {
+            "n": "Battery",
+            "w": "A flat lithium-polymer cell that takes up about half of the phone’s volume.",
+            "k": "Battery health in settings. Heat and full discharge cycles wear it fastest."
+          },
+          "pcb": {
+            "n": "Mainboard",
+            "w": "A tiny board folded around the battery, carrying the processor, memory and radios.",
+            "k": "Liquid damage shows on a small indicator inside the SIM tray."
+          },
+          "soc": {
+            "n": "Chip (SoC) and modem",
+            "w": "One chip that combines CPU, graphics, AI engine and the cellular modem and Wi-Fi radios.",
+            "k": "Updates. System updates fix most speed and battery complaints."
+          },
+          "cam": {
+            "n": "Camera module",
+            "w": "Lenses, a small image sensor and stabiliser. Phone cameras rely heavily on software processing.",
+            "k": "Clean the lens first; most “blurry camera” faults are a smudge."
+          },
+          "disp": {
+            "n": "Display panel",
+            "w": "The OLED or LCD layer plus the touch sensor that reads your finger.",
+            "k": "Ghost touches usually mean a damaged digitiser or a poor screen protector."
+          },
+          "glass": {
+            "n": "Cover glass",
+            "w": "Hardened glass that protects the display and forms the front of the phone.",
+            "k": "Use a tempered-glass protector and avoid keeping keys in the same pocket."
+          }
+        }
+      },
+      "server": {
+        "name": "Rack server",
+        "short": "Compute",
+        "parts": {
+          "base": {
+            "n": "Chassis",
+            "w": "A 1U steel case that bolts into the rack and guides cool air from the front fans to the back.",
+            "k": "Rail fit and free airflow in front and behind. Blocked air shortens a server’s life."
+          },
+          "psu": {
+            "n": "Redundant power supply",
+            "w": "Converts mains power for the board. Servers usually carry two, so one can fail without downtime.",
+            "k": "Both supplies lit and on separate power feeds (or a UPS)."
+          },
+          "drives": {
+            "n": "Drive bays",
+            "w": "Hot-swap slots for SSDs or hard disks, usually grouped in a RAID set.",
+            "k": "Drive lights and RAID health. Replace a failed disk before a second one fails."
+          },
+          "pcb": {
+            "n": "Mainboard",
+            "w": "Carries the CPU sockets, memory slots, storage controller and network ports.",
+            "k": "Firmware and BIOS version, and that all memory and drives are detected."
+          },
+          "cpu": {
+            "n": "CPU and heat sink",
+            "w": "The processor that runs every service, with a finned heat sink that carries heat to the airflow.",
+            "k": "Temperature and load. High idle temperature means dust or dried thermal paste."
+          },
+          "ram": {
+            "n": "Memory modules",
+            "w": "Fast working memory. Servers use error-correcting (ECC) memory that repairs single-bit faults.",
+            "k": "Memory errors in the log. A repeating error points to one bad stick."
+          },
+          "cover": {
+            "n": "Top cover and fans",
+            "w": "Closes the case and holds the fan wall that pulls air across the hot parts.",
+            "k": "Fan speed and noise. A fan that stops causes thermal shutdown within minutes."
+          }
+        }
+      },
+      "nvr": {
+        "name": "NVR recorder",
+        "short": "CCTV storage",
+        "parts": {
+          "base": {
+            "n": "Chassis",
+            "w": "A compact metal case that holds the disks and board and shields them from dust.",
+            "k": "Ventilation. An NVR in a closed cupboard overheats and drops recordings."
+          },
+          "psu": {
+            "n": "Power supply",
+            "w": "Supplies the disks and board. Often an internal adapter with a small fan.",
+            "k": "Stable power or a UPS. Power cuts are the main cause of corrupted recordings."
+          },
+          "disks": {
+            "n": "Surveillance disks",
+            "w": "Hard disks built for constant writing, storing every camera’s video for the retention period.",
+            "k": "Disk health and free space. Retention days = disk space ÷ daily recording size."
+          },
+          "pcb": {
+            "n": "Mainboard",
+            "w": "Joins the video processor, memory and the PoE or network ports for the cameras.",
+            "k": "Firmware version. Updates fix many playback and camera-compatibility faults."
+          },
+          "soc": {
+            "n": "Video processor",
+            "w": "Decodes and records many camera streams at once and serves live view to apps.",
+            "k": "CPU load and the stream settings. Too many high-bitrate cameras overload it."
+          },
+          "cover": {
+            "n": "Top cover and LEDs",
+            "w": "The front LEDs show power, network and disk activity.",
+            "k": "A blinking disk LED means it is recording. Steady or dark is a reason to investigate."
+          }
+        }
+      },
+      "ups": {
+        "name": "UPS",
+        "short": "Power backup",
+        "parts": {
+          "base": {
+            "n": "Housing base",
+            "w": "The sturdy base that carries the heavy batteries.",
+            "k": "Place it on a hard, level surface with air space around it."
+          },
+          "batt": {
+            "n": "Battery pack",
+            "w": "Sealed lead-acid or lithium cells that keep devices running during a power cut.",
+            "k": "Battery age. They last three to five years; test runtime yearly."
+          },
+          "inv": {
+            "n": "Inverter board",
+            "w": "Turns battery DC back into clean AC and switches over in milliseconds.",
+            "k": "Self-test result and any overload alarm."
+          },
+          "trans": {
+            "n": "Transformer",
+            "w": "Steps the voltage up or down and smooths sags and surges from the supply.",
+            "k": "Heat and humming. A hot, loud transformer means overload."
+          },
+          "panel": {
+            "n": "Display panel",
+            "w": "Shows load, battery level and alarms.",
+            "k": "Load percentage. Stay under about 80 percent for headroom."
+          },
+          "cover": {
+            "n": "Top cover",
+            "w": "Encloses everything and vents heat.",
+            "k": "Keep the vents clear."
+          }
+        }
+      },
+      "printer": {
+        "name": "Office printer",
+        "short": "Print and scan",
+        "parts": {
+          "tray": {
+            "n": "Paper tray and base",
+            "w": "Holds the paper stack and feeds one sheet at a time.",
+            "k": "Paper type and tray guides. Most paper jams are the wrong paper or a loose guide."
+          },
+          "toner": {
+            "n": "Toner cartridge",
+            "w": "Holds the powder that is fused to the page to make the print.",
+            "k": "Toner level, and use matching cartridges to avoid streaks."
+          },
+          "fuser": {
+            "n": "Fuser unit",
+            "w": "Heated rollers that melt toner into the paper.",
+            "k": "Smeared prints or wrinkles point to a worn fuser. Let it cool before touching."
+          },
+          "feed": {
+            "n": "Feed rollers",
+            "w": "Rubber rollers that pull paper from the tray into the machine.",
+            "k": "Clean or replace glazed rollers when it pulls two sheets or none."
+          },
+          "scan": {
+            "n": "Scanner bed and feeder",
+            "w": "A glass scanner bed with an automatic feeder that copies and scans documents.",
+            "k": "Clean the glass. Streaks on every copy are usually a dirty strip."
+          }
+        }
+      },
+      "onu": {
+        "name": "Fibre modem (ONU)",
+        "short": "ISP link",
+        "parts": {
+          "base": {
+            "n": "Base",
+            "w": "Holds the board and stands or wall-mounts the unit.",
+            "k": "Keep it cool and away from the router’s Wi-Fi."
+          },
+          "pcb": {
+            "n": "Mainboard",
+            "w": "Joins the optical module, processor and Ethernet ports.",
+            "k": "Reboot only after checking the lights; many ISPs lock the config."
+          },
+          "optic": {
+            "n": "Optical module",
+            "w": "Converts light pulses on the fibre into electrical data and back.",
+            "k": "The PON and LOS lights. A red LOS light means no light from the street: check the fibre."
+          },
+          "soc": {
+            "n": "Processor",
+            "w": "Handles the connection to the ISP and passes traffic to your router.",
+            "k": "Firmware is managed by the ISP; report persistent faults to them."
+          },
+          "cover": {
+            "n": "Cover and LEDs",
+            "w": "The case with LEDs for power, PON, LOS and LAN.",
+            "k": "Read the LEDs first: PON steady, LOS off, LAN blinking."
+          }
+        }
+      }
+    }
   }
 }

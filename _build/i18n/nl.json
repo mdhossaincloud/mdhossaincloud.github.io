@@ -405,6 +405,485 @@
     "exBar": "Sleep om het apparaat uit elkaar te halen",
     "exHint": "Sleep de balk om het apparaat uit elkaar te halen en beweeg over een onderdeel of tik erop om te zien wat het doet.",
     "exWhat": "Wat het doet",
-    "exCheck": "Wat ik controleer"
+    "exCheck": "Wat ik controleer",
+    "dx": {
+      "router": {
+        "name": "Router",
+        "short": "MikroTik-klasse",
+        "parts": {
+          "base": {
+            "n": "Behuizing en basisplaat",
+            "w": "De behuizing houdt alle printplaten op hun plek en voert warmte af. Veel routers gebruiken het metalen lichaam als passieve koellichaam.",
+            "k": "Ventilatie en montage. In een warme kast kijk ik eerst naar de temperatuur voordat ik de router de schuld geef."
+          },
+          "psu": {
+            "n": "Voedingsingang en regelaars",
+            "w": "Zet de voeding (DC-adapter of PoE-in) om in de verschillende stabiele spanningen die CPU, geheugen en poorten nodig hebben.",
+            "k": "Ingangsspanning en adapter. Een falende voeding uit zich in willekeurige herstarts en meldingen als “power failure” in het log."
+          },
+          "pcb": {
+            "n": "Moederbord (PCB)",
+            "w": "Het groene bord waarop alle chips zitten. Koperen banen vervoeren data tussen CPU, geheugen, switchchip en poorten.",
+            "k": "Wordt zelden ter plaatse aangepakt: een defect bord betekent meestal vervanging, dus houd ik een geteste configuratiebackup klaar."
+          },
+          "cpu": {
+            "n": "CPU en koellichaam",
+            "w": "Draait het besturingssysteem en doet het rekenwerk: routing, NAT, firewallregels en VPN-versleuteling.",
+            "k": "De CPU-belasting. Op RouterOS: /system resource print. Hoge belasting komt vaak door firewallregels die het fast path overslaan."
+          },
+          "ram": {
+            "n": "RAM en flashgeheugen",
+            "w": "RAM bevat de actieve verbindingstabel en de routes. Flash bewaart de firmware en de opgeslagen configuratie.",
+            "k": "Vrij geheugen en een recente export van de configuratie. Flash overleeft een stroomuitval, RAM niet."
+          },
+          "sw": {
+            "n": "Switchchip",
+            "w": "Verplaatst frames tussen de LAN-poorten in hardware, zodat gewoon lokaal verkeer de CPU niet belast.",
+            "k": "VLAN- en bridge-instellingen. Staat hardware-offload uit, dan valt lokaal verkeer terug op de CPU en wordt het langzamer."
+          },
+          "eth": {
+            "n": "Ethernetpoorten en magnetics",
+            "w": "RJ45-aansluitingen met scheidingstransformatoren. Ze onderhandelen over snelheid en duplex met wat er is aangesloten.",
+            "k": "Linkledjes, kabeltest en onderhandelde snelheid. Een verbinding die op 100 Mbps blijft hangen wijst meestal op een slechte kabel of krimp."
+          },
+          "cover": {
+            "n": "Bovenkap en statusleds",
+            "w": "Sluit de behuizing af en toont voeding, link en activiteit met leds: de snelste gezondheidscheck die er is.",
+            "k": "Eerst het ledpatroon, vóór ik inlog. Constante link, knipperende activiteit, geen oranje waarschuwing."
+          }
+        }
+      },
+      "switch": {
+        "name": "Beheerde PoE-switch",
+        "short": "LAN-kern",
+        "parts": {
+          "base": {
+            "n": "Rackbehuizing",
+            "w": "Een metalen behuizing van 19 inch die in het rack wordt geschroefd en de luchtstroom van voor naar achter leidt.",
+            "k": "Rackschroeven, vrije ventilatieopeningen en kabelontlasting. Geblokkeerde luchtstroom verkort de levensduur van een switch."
+          },
+          "psu": {
+            "n": "Voeding en PoE-budget",
+            "w": "Zet netspanning om voor de elektronica en levert het PoE-budget dat alle gevoede poorten delen (camera's, telefoons, access points).",
+            "k": "Het PoE-budget. Eén camera meer dan het budget toelaat, zorgt dat poorten uitvallen of donker blijven."
+          },
+          "pcb": {
+            "n": "Moederbord (PCB)",
+            "w": "Verbindt de switchchip, beheer-CPU, geheugen en alle poortschakelingen.",
+            "k": "Bordstoringen los je op met vervanging; de configuratiebackup is wat tijd bespaart."
+          },
+          "asic": {
+            "n": "Switch-ASIC en koellichaam",
+            "w": "Stuurt frames door op lijnsnelheid en houdt de MAC-adrestabel bij, de lijst van welk apparaat achter welke poort zit.",
+            "k": "De MAC-tabel als een apparaat “verdwijnt”: tonen, de poort zoeken en dan kabel en VLAN controleren."
+          },
+          "cpu": {
+            "n": "Beheer-CPU en flash",
+            "w": "Een kleine processor die de web- en opdrachtregelinterface, VLAN- en spanning-tree-logica draait. Hij stuurt zelf geen verkeer door.",
+            "k": "Configuratiebackup en firmwareversie. Een drukke beheer-CPU vertraagt de beheerpagina, niet het netwerk."
+          },
+          "sfp": {
+            "n": "SFP+-uplinkpoorten",
+            "w": "Slots voor glasvezel- of direct-attach-modules, gebruikt voor snelle uplinks tussen switches of naar de router.",
+            "k": "Moduletype en lichtniveaus. Gemengde of niet-ondersteunde modules zijn een veelvoorkomende oorzaak van “no link”."
+          },
+          "ports": {
+            "n": "RJ45 PoE-poorten",
+            "w": "Koperen poorten die data voeren en, op PoE-poorten, ook stroom voor gevoede apparaten via dezelfde kabel.",
+            "k": "Poortstatus, snelheid, PoE-verbruik en fouten. Oplopende CRC-fouten wijzen op een slechte kabel."
+          },
+          "cover": {
+            "n": "Bovenkap en ventilatieopeningen",
+            "w": "Beschermt het bord en stuurt de luchtstroom; de leds op het voorpaneel geven de poortstatus weer.",
+            "k": "Oranje leds op een poort, of een hele rij donker, vertellen me waar ik moet beginnen voordat ik de webpagina open."
+          }
+        }
+      },
+      "ap": {
+        "name": "Wi-Fi-access point",
+        "short": "Draadloos",
+        "parts": {
+          "mount": {
+            "n": "Montageplaat",
+            "w": "Bevestigt het toestel aan plafond of muur en bepaalt de hoogte, wat voor het bereik net zo belangrijk is als de instellingen.",
+            "k": "Hoog en centraal monteren, uit de buurt van metaal. Bereikproblemen zijn vaak plaatsingsproblemen."
+          },
+          "pd": {
+            "n": "PoE-ingang en voedingsregeling",
+            "w": "Ontvangt stroom en data via één netwerkkabel en zet die om voor de radio's en de processor.",
+            "k": "De PoE-klasse van de switchpoort en de kabellengte. Zwakke PoE zorgt dat radio's terugschakelen of herstarten."
+          },
+          "pcb": {
+            "n": "Moederbord (PCB)",
+            "w": "Draagt de processor, de radio's en de bekabelde Ethernetverbinding.",
+            "k": "Firmwareversie en uptime; frequente herstarts zijn meestal terug te voeren op voeding of firmware."
+          },
+          "soc": {
+            "n": "SoC (controller-CPU)",
+            "w": "Draait de software van het access point: clientassociatie, roaming, VLAN-tagging en beveiliging.",
+            "k": "Het aantal verbonden clients. Te veel clients op één AP is een capaciteitsprobleem, geen signaalprobleem."
+          },
+          "radio": {
+            "n": "Wi-Fi-radio's (2,4 en 5 GHz)",
+            "w": "Twee radio's: 2,4 GHz reikt verder door muren, 5 GHz is sneller op kortere afstand.",
+            "k": "Kanaal en signaalsterkte. Naburige netwerken op hetzelfde kanaal zijn de gebruikelijke oorzaak van traag Wi-Fi."
+          },
+          "ant": {
+            "n": "Antennegroep",
+            "w": "Geprinte of interne antennes die bepalen waarheen het signaal gaat; een plafondtoestel straalt naar beneden.",
+            "k": "Oriëntatie en obstakels. Verberg het niet boven een metalen plafondplaat of in een kast."
+          },
+          "dome": {
+            "n": "Kap en statusled",
+            "w": "De kunststof kap is doorlaatbaar voor radiogolven; de led toont de status opstarten, gereed en storing.",
+            "k": "De ledstatus, daarna hoe de controller het apparaat ziet."
+          }
+        }
+      },
+      "camera": {
+        "name": "IP-camera",
+        "short": "Camerabewaking",
+        "parts": {
+          "base": {
+            "n": "Montagevoet en kabelingang",
+            "w": "Wordt aan plafond of muur bevestigd en voert de netwerkkabel naar binnen. Een afdichting houdt vocht tegen.",
+            "k": "Afdichting en kabelwartel. Water in de behuizing doodt meer buitencamera's dan wat dan ook."
+          },
+          "pcb": {
+            "n": "Hoofdbord (SoC en geheugen)",
+            "w": "De processor comprimeert video (H.264 / H.265), draait de webserver en spreekt de netwerkprotocollen.",
+            "k": "De streaminstellingen. Bitrate en framerate bepalen zowel de beeldkwaliteit als hoeveel opslag je nodig hebt."
+          },
+          "sd": {
+            "n": "microSD-slot",
+            "w": "Optionele lokale opname, een vangnet als het netwerk naar de recorder wegvalt.",
+            "k": "Staat van de kaart en schrijfduurzaamheid. Gebruik kaarten die geschikt zijn voor continu opnemen."
+          },
+          "sensor": {
+            "n": "Beeldsensorbord",
+            "w": "Zet licht om in een digitaal beeld. Een grotere sensor vangt meer licht, wat 's nachts helpt.",
+            "k": "Beeldkwaliteit 's nachts en tegen heldere ramen (wide dynamic range)."
+          },
+          "lens": {
+            "n": "Lenssamenstel",
+            "w": "Focust het beeld op de sensor. De brandpuntsafstand bepaalt het gezichtsveld: kort is wijd, lang is ingezoomd.",
+            "k": "Scherpte en gezichtsveld bij de installatie. Een vuile of beslagen lens lijkt op een camerastoring."
+          },
+          "ir": {
+            "n": "Infrarood-leds",
+            "w": "Onzichtbaar licht waarmee de camera in het donker kan zien. De zwart-witte nachtmodus wordt geschakeld door een lichtsensor.",
+            "k": "Weerkaatsing van nabije muren of schittering in de koepel. Monteer uit de buurt van oppervlakken die IR terugkaatsen."
+          },
+          "dome": {
+            "n": "Koepelkap",
+            "w": "Een heldere, slagvaste koepel die de lens beschermt en verbergt waarheen de camera kijkt.",
+            "k": "Krassen en condens. Schoonmaken hoort bij preventief onderhoud."
+          }
+        }
+      },
+      "pc": {
+        "name": "Desktop-pc",
+        "short": "Werkstation",
+        "parts": {
+          "case": {
+            "n": "Behuizing en chassis",
+            "w": "Het stalen frame dat alle onderdelen draagt, de elektronica afschermt en de luchtstroom van de voorste ventilatoren naar achteren leidt.",
+            "k": "Stof. Een verstopt filter of een vuile ventilator is de meest voorkomende reden dat een kantoor-pc heet wordt en vertraagt."
+          },
+          "psu": {
+            "n": "Voeding (PSU)",
+            "w": "Zet netspanning (AC) om in de lage gelijkspanningen die moederbord, schijven en videokaart gebruiken, en beschermt ze tegen pieken.",
+            "k": "Vermogensreserve en leeftijd. Een verouderende voeding veroorzaakt willekeurige uitval onder belasting."
+          },
+          "drive": {
+            "n": "SSD / harde schijf",
+            "w": "Permanente opslag voor het besturingssysteem en bestanden. Een SSD heeft geen bewegende delen en start in seconden op.",
+            "k": "SMART-status en vrije ruimte. Een falende schijf waarschuwt eerst: trage starts, vastlopers, geklik."
+          },
+          "mobo": {
+            "n": "Moederbord",
+            "w": "Het hoofdbord dat CPU, geheugen, opslag, grafische kaart en alle poorten verbindt.",
+            "k": "BIOS-versie en of het bord al het RAM en alle schijven ziet."
+          },
+          "cpu": {
+            "n": "CPU en koeler",
+            "w": "De processor die elk programma uitvoert, met een koellichaam en ventilator die de warmte afvoeren.",
+            "k": "Temperatuur en koelpasta. Hoge temperaturen in rust betekenen meestal een losse koeler of uitgedroogde pasta."
+          },
+          "ram": {
+            "n": "Geheugenmodules (RAM)",
+            "w": "Snel werkgeheugen voor geopende programma's. Meer RAM betekent meer tegelijk open voordat de pc vertraagt.",
+            "k": "Eerst de modules opnieuw plaatsen als de pc piept of niet start."
+          },
+          "gpu": {
+            "n": "Grafische kaart",
+            "w": "Tekent het beeld op het scherm. Kantoor-pc's gebruiken vaak de in de CPU ingebouwde graphics in plaats van een aparte kaart.",
+            "k": "Beeldkabel en driver. Een zwart scherm terwijl de ventilatoren draaien wijst vaak op een loszittende kaart of monitoringang."
+          },
+          "lid": {
+            "n": "Zijpaneel en voorste ventilatoren",
+            "w": "Het afneembare paneel geeft toegang; ventilatoren zuigen koele lucht aan de voorkant naar binnen en blazen warme lucht achter uit.",
+            "k": "Vrije ruimte rond de behuizing. Een pc die tegen een muur of in een kast staat, oververhit."
+          }
+        }
+      },
+      "laptop": {
+        "name": "Laptop",
+        "short": "Mobiel",
+        "parts": {
+          "base": {
+            "n": "Onderkant",
+            "w": "De onderkant bevat de rubberen voetjes en ventilatieroosters, en heeft op veel zakelijke modellen onderhoudsluikjes.",
+            "k": "Roosters op een zacht oppervlak veroorzaken oververhitting. Een hard bureau of een koelstandaard helpt."
+          },
+          "batt": {
+            "n": "Accu",
+            "w": "Een lithium-ionpakket dat de laptop van stroom voorziet zonder stopcontact. Hij slijt door laadcycli.",
+            "k": "Het accugezondheidsrapport (powercfg /batteryreport). Een opgezwollen accu wordt direct vervangen."
+          },
+          "mobo": {
+            "n": "Moederbord",
+            "w": "Eén compact bord draagt CPU, geheugen, poorten en draadloze onderdelen. Het is het duurste onderdeel om te vervangen.",
+            "k": "Testen met alleen de lader (accu verwijderd) om bordstoringen van accustoringen te onderscheiden."
+          },
+          "cpu": {
+            "n": "CPU en koelventilator",
+            "w": "De processor en een kleine ventilator met een heatpipe die de warmte naar de roosters brengt.",
+            "k": "Ventilatorgeluid en temperatuur. Het schoonmaken van de ventilator herstelt de prestaties van veel oude laptops."
+          },
+          "ssd": {
+            "n": "SSD en Wi-Fi-kaart",
+            "w": "De SSD slaat alles op; de kleine Wi-Fi-kaart maakt verbinding met draadloze netwerken.",
+            "k": "Schijfstatus, en het Wi-Fi-stuurprogramma als de laptop geen netwerken ziet."
+          },
+          "deck": {
+            "n": "Toetsenbord en touchpad",
+            "w": "Het bovendek met toetsen, touchpad en polssteunen, met dunne lintkabels op het bord aangesloten.",
+            "k": "Gemorste drank. Meteen uitzetten, dan schoonmaken en laten drogen voordat je hem aanzet."
+          },
+          "lid": {
+            "n": "Schermdeksel en scherm",
+            "w": "Het LCD-paneel met een webcam en antennes in de rand. Het scharnier voert de beeldkabel.",
+            "k": "Een gebarsten paneel of flikkering komt meestal door de schermkabel bij het scharnier, niet door het bord."
+          }
+        }
+      },
+      "phone": {
+        "name": "Mobiele telefoon",
+        "short": "Smartphone",
+        "parts": {
+          "back": {
+            "n": "Achterkant",
+            "w": "Een achterkant van glas of kunststof. Bij veel telefoons zitten hier de NFC- en draadloze oplaadspoelen.",
+            "k": "Scheuren laten water door. Een hoesje en een schermbeschermer zijn het goedkoopste reparatieplan."
+          },
+          "batt": {
+            "n": "Accu",
+            "w": "Een platte lithium-polymeercel die ongeveer de helft van het volume van de telefoon inneemt.",
+            "k": "De accustatus in de instellingen. Hitte en volledige ontlaadcycli laten hem het snelst slijten."
+          },
+          "pcb": {
+            "n": "Moederbord",
+            "w": "Een piepklein bord, om de accu heen gevouwen, met de processor, het geheugen en de radio's.",
+            "k": "Vochtschade is zichtbaar aan een kleine indicator in de simlade."
+          },
+          "soc": {
+            "n": "Chip (SoC) en modem",
+            "w": "Eén chip die CPU, graphics, AI-engine, het mobiele modem en de Wi-Fi-radio's combineert.",
+            "k": "Updates. Systeemupdates lossen de meeste klachten over snelheid en accuduur op."
+          },
+          "cam": {
+            "n": "Cameramodule",
+            "w": "Lenzen, een kleine beeldsensor en een stabilisator. Telefooncamera's leunen sterk op softwareverwerking.",
+            "k": "Maak eerst de lens schoon; de meeste “wazige camera”-storingen zijn een vlek."
+          },
+          "disp": {
+            "n": "Displaypaneel",
+            "w": "De OLED- of LCD-laag plus de aanraaksensor die je vinger leest.",
+            "k": "Spooktikken wijzen meestal op een beschadigde digitizer of een slechte schermbeschermer."
+          },
+          "glass": {
+            "n": "Dekglas",
+            "w": "Gehard glas dat het scherm beschermt en de voorkant van de telefoon vormt.",
+            "k": "Gebruik een screenprotector van gehard glas en bewaar geen sleutels in dezelfde zak."
+          }
+        }
+      },
+      "server": {
+        "name": "Rackserver",
+        "short": "Rekenkracht",
+        "parts": {
+          "base": {
+            "n": "Behuizing",
+            "w": "Een stalen 1U-behuizing die in het rack wordt geschroefd en koele lucht van de voorste ventilatoren naar achteren leidt.",
+            "k": "Pasvorm van de rails en vrije luchtstroom voor en achter. Geblokkeerde lucht verkort de levensduur van een server."
+          },
+          "psu": {
+            "n": "Redundante voeding",
+            "w": "Zet netspanning om voor het bord. Servers hebben meestal twee voedingen, zodat er één kan uitvallen zonder downtime.",
+            "k": "Beide voedingen aan en op aparte stroomvoorzieningen (of een UPS)."
+          },
+          "drives": {
+            "n": "Schijfbays",
+            "w": "Hot-swap-slots voor SSD's of harde schijven, meestal gegroepeerd in een RAID-set.",
+            "k": "Schijfledjes en RAID-status. Vervang een defecte schijf voordat er een tweede uitvalt."
+          },
+          "pcb": {
+            "n": "Moederbord",
+            "w": "Draagt de CPU-sockets, geheugenslots, opslagcontroller en netwerkpoorten.",
+            "k": "Firmware- en BIOS-versie, en of al het geheugen en alle schijven worden gedetecteerd."
+          },
+          "cpu": {
+            "n": "CPU en koellichaam",
+            "w": "De processor die elke dienst draait, met een gelamelleerd koellichaam dat de warmte aan de luchtstroom afgeeft.",
+            "k": "Temperatuur en belasting. Een hoge temperatuur in rust wijst op stof of uitgedroogde koelpasta."
+          },
+          "ram": {
+            "n": "Geheugenmodules",
+            "w": "Snel werkgeheugen. Servers gebruiken foutcorrigerend (ECC) geheugen dat enkelbitsfouten herstelt.",
+            "k": "Geheugenfouten in het log. Een terugkerende fout wijst op één slechte module."
+          },
+          "cover": {
+            "n": "Bovenkap en ventilatoren",
+            "w": "Sluit de behuizing af en draagt de ventilatorwand die lucht langs de hete onderdelen trekt.",
+            "k": "Ventilatorsnelheid en geluid. Een ventilator die stopt veroorzaakt binnen enkele minuten een thermische uitschakeling."
+          }
+        }
+      },
+      "nvr": {
+        "name": "NVR-recorder",
+        "short": "Camera-opslag",
+        "parts": {
+          "base": {
+            "n": "Behuizing",
+            "w": "Een compacte metalen behuizing die de schijven en het bord bevat en tegen stof beschermt.",
+            "k": "Ventilatie. Een NVR in een gesloten kast oververhit en mist opnames."
+          },
+          "psu": {
+            "n": "Voeding",
+            "w": "Voedt de schijven en het bord. Vaak een interne adapter met een kleine ventilator.",
+            "k": "Stabiele stroom of een UPS. Stroomuitval is de belangrijkste oorzaak van beschadigde opnames."
+          },
+          "disks": {
+            "n": "Bewakingsschijven",
+            "w": "Harde schijven gemaakt voor constant schrijven, die de video van elke camera bewaren gedurende de bewaartermijn.",
+            "k": "Schijfstatus en vrije ruimte. Bewaardagen = schijfruimte ÷ dagelijkse opnamegrootte."
+          },
+          "pcb": {
+            "n": "Moederbord",
+            "w": "Verbindt de videoprocessor, het geheugen en de PoE- of netwerkpoorten voor de camera's.",
+            "k": "De firmwareversie. Updates lossen veel afspeel- en cameracompatibiliteitsproblemen op."
+          },
+          "soc": {
+            "n": "Videoprocessor",
+            "w": "Decodeert en neemt veel camerastreams tegelijk op en levert live beeld aan apps.",
+            "k": "CPU-belasting en de streaminstellingen. Te veel camera's met hoge bitrate overbelasten hem."
+          },
+          "cover": {
+            "n": "Bovenkap en leds",
+            "w": "De leds aan de voorkant tonen voeding, netwerk en schijfactiviteit.",
+            "k": "Een knipperende schijfled betekent dat hij opneemt. Constant of uit is een reden om te onderzoeken."
+          }
+        }
+      },
+      "ups": {
+        "name": "UPS",
+        "short": "Noodstroom",
+        "parts": {
+          "base": {
+            "n": "Behuizingsbasis",
+            "w": "De stevige basis die de zware accu's draagt.",
+            "k": "Plaats hem op een hard, vlak oppervlak met ruimte voor lucht eromheen."
+          },
+          "batt": {
+            "n": "Accupakket",
+            "w": "Gesloten loodzuur- of lithiumcellen die apparaten draaiende houden tijdens een stroomstoring.",
+            "k": "De leeftijd van de accu's. Ze gaan drie tot vijf jaar mee; test de overbruggingstijd jaarlijks."
+          },
+          "inv": {
+            "n": "Omvormerbord",
+            "w": "Zet de gelijkspanning van de accu weer om in schone wisselspanning en schakelt over in milliseconden.",
+            "k": "Het resultaat van de zelftest en eventuele overbelastingsalarmen."
+          },
+          "trans": {
+            "n": "Transformator",
+            "w": "Verhoogt of verlaagt de spanning en egaliseert dalen en pieken in de voeding.",
+            "k": "Hitte en gezoem. Een hete, luide transformator betekent overbelasting."
+          },
+          "panel": {
+            "n": "Displaypaneel",
+            "w": "Toont belasting, accuniveau en alarmen.",
+            "k": "Het belastingspercentage. Blijf onder ongeveer 80 procent voor reserve."
+          },
+          "cover": {
+            "n": "Bovenkap",
+            "w": "Sluit alles in en voert warmte af.",
+            "k": "Houd de ventilatieopeningen vrij."
+          }
+        }
+      },
+      "printer": {
+        "name": "Kantoorprinter",
+        "short": "Printen en scannen",
+        "parts": {
+          "tray": {
+            "n": "Papierlade en basis",
+            "w": "Bevat de stapel papier en voert één vel tegelijk in.",
+            "k": "Papiersoort en ladegeleiders. De meeste papierstoringen komen door verkeerd papier of een losse geleider."
+          },
+          "toner": {
+            "n": "Tonercartridge",
+            "w": "Bevat het poeder dat op de pagina wordt gesmolten om de afdruk te maken.",
+            "k": "Het tonerniveau, en gebruik passende cartridges om strepen te voorkomen."
+          },
+          "fuser": {
+            "n": "Fuser-eenheid",
+            "w": "Verwarmde rollen die de toner in het papier smelten.",
+            "k": "Uitgesmeerde afdrukken of kreuken wijzen op een versleten fuser. Laat hem afkoelen voordat je hem aanraakt."
+          },
+          "feed": {
+            "n": "Invoerrollen",
+            "w": "Rubberen rollen die het papier uit de lade de machine in trekken.",
+            "k": "Maak verglaasde rollen schoon of vervang ze als hij twee vellen of geen enkel vel pakt."
+          },
+          "scan": {
+            "n": "Scannerglas en documentinvoer",
+            "w": "Een glazen scannerplaat met automatische documentinvoer waarmee documenten worden gekopieerd en gescand.",
+            "k": "Maak het glas schoon. Strepen op elke kopie komen meestal door een vuil strookje."
+          }
+        }
+      },
+      "onu": {
+        "name": "Glasvezelmodem (ONU)",
+        "short": "Provider-verbinding",
+        "parts": {
+          "base": {
+            "n": "Basis",
+            "w": "Draagt het bord en laat het toestel staan of aan de muur hangen.",
+            "k": "Houd hem koel en uit de buurt van de Wi-Fi van de router."
+          },
+          "pcb": {
+            "n": "Moederbord",
+            "w": "Verbindt de optische module, de processor en de Ethernetpoorten.",
+            "k": "Herstart pas na het controleren van de lampjes; veel providers vergrendelen de configuratie."
+          },
+          "optic": {
+            "n": "Optische module",
+            "w": "Zet lichtpulsen op de glasvezel om in elektrische data en weer terug.",
+            "k": "De PON- en LOS-lampjes. Een rood LOS-lampje betekent geen licht vanaf de straat: controleer de glasvezel."
+          },
+          "soc": {
+            "n": "Processor",
+            "w": "Verzorgt de verbinding met de provider en geeft het verkeer door aan je router.",
+            "k": "De firmware wordt door de provider beheerd; meld aanhoudende storingen bij hen."
+          },
+          "cover": {
+            "n": "Kap en leds",
+            "w": "De behuizing met leds voor voeding, PON, LOS en LAN.",
+            "k": "Lees eerst de leds: PON constant, LOS uit, LAN knipperend."
+          }
+        }
+      }
+    }
   }
 }

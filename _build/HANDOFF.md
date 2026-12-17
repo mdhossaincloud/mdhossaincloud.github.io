@@ -32,7 +32,7 @@ For the next working session. Read this first, then `README.md`.
 
 ## Open items
 - Accessibility/Lighthouse audit done 2026-12-17 (axe-core, 8 pages x light/dark x 390/1440; Lighthouse on `/`, `/career/`, `/projects/client-work/`). Fixed: pipeline list semantics, brand link name, RAID tool `<dl>`, scrollable port list focus, footer binary strip (now CSS content). Remaining axe result: 0 violations. Lighthouse local: Perf 98-100, A11y/BP/SEO 100, CLS ~0, TBT 0. Not testable locally: GitHub Pages cache headers/minification.
-- Device Explorer part names and explanations are English in every language.
+- Device Explorer is translated (2026-12-17): names, part names and both explanations live in `js.dx` of each `_build/i18n/<lang>.json` (12 devices, 81 parts). English in `assets/js/explorer.js` is the fallback and `en.json` holds a copy; when a part's English text changes, update `js.dx` in all 9 files. Translations were machine-drafted and checked for structure, not reviewed by native speakers.
 - Screenshots added 2026-12-17 for Fixible OS (fresh dev DB, zero figures), OneDesk and Cheque Writer (seeded placeholder data only), in `assets/img/work/` and on the three project pages and home cards. OneDesk Business (Android) has none: its repo was not checked for screenshots and it was skipped. Cheque Writer shots needed a lower-case `logo.png` copy locally (Linux is case-sensitive; the repo has `Logo.png`) — harmless on Windows.
 - Optional next step discussed: real demo/concept sites built on Fixible Web Engine,
   shown in their own section and labelled as concepts.
