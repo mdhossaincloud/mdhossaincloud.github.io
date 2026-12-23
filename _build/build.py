@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_build" / "pages"
 I18N = ROOT / "_build" / "i18n"
 SITE = "https://mdhossaincloud.github.io"
-NAME = "Md. Hossain"
+NAME = "Md Hossain"
 EMAIL = "mdhossain.cloud@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mdhossain-cloud"
 GITHUB = "https://github.com/mdhossaincloud"
@@ -109,7 +109,7 @@ def head(meta, depth, lang, alternates):
 <meta property="og:image" content="{SITE}/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Md. Hossain, IT professional and technology entrepreneur, Dhaka">
+<meta property="og:image:alt" content="Md Hossain, IT professional and technology entrepreneur, Dhaka">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -157,7 +157,7 @@ def header(depth, lang, home_page, active=None):
     return f"""<header class="site-header" id="top">
   <div class="wrap bar">
     <a class="brand" href="{home}">
-      {MONOGRAM}<span>Md. Hossain<small>{html.escape(t(lang, 'ui.brandline'))}</small></span>
+      {MONOGRAM}<span>Md Hossain<small>{html.escape(t(lang, 'ui.brandline'))}</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="{html.escape(t(lang, 'ui.mainnav'))}">
       <ul class="nav-links">{''.join(items)}</ul>
@@ -192,7 +192,7 @@ def footer(depth, lang, scripts, site_root, home_page=False):
   </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="{home or './'}">{MONOGRAM}<span>Md. Hossain<small>{e('ui.brandline')}</small></span></a>
+      <a class="brand" href="{home or './'}">{MONOGRAM}<span>Md Hossain<small>{e('ui.brandline')}</small></span></a>
       <p class="foot-avail"><i aria-hidden="true"></i>{e('spec.avail.v')}</p>
     </div>
     <nav class="foot-col" aria-label="{e('foot.explore')}">
@@ -221,7 +221,7 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     </nav>
   </div>
   <div class="wrap foot-base">
-    <p>&copy; {year} Md. Hossain &middot; {e('ui.place')}</p>
+    <p>&copy; {year} Md Hossain &middot; {e('ui.place')}</p>
     <p class="foot-time">{e('foot.time')} <time id="dhaka-time">GMT+6</time></p>
     <p>{e('foot.privacy')}</p>
     <a class="foot-top" href="#top">{e('foot.top')} <span aria-hidden="true">&uarr;</span></a>
@@ -251,7 +251,7 @@ def home_ld(lang):
         "@graph": [
             {
                 "@type": "Person", "@id": SITE + "/#person", "name": NAME,
-                "alternateName": "Md Hossain", "url": SITE + "/",
+                "alternateName": "Md. Hossain", "url": SITE + "/",
                 "email": "mailto:" + EMAIL,
                 "jobTitle": "Senior IT Officer",
                 "worksFor": {"@type": "Organization", "name": "MKR Group"},
@@ -266,7 +266,7 @@ def home_ld(lang):
             },
             {
                 "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-                "name": "Md. Hossain", "inLanguage": [b for _, _, b, _ in LANGS],
+                "name": "Md Hossain", "inLanguage": [b for _, _, b, _ in LANGS],
                 "publisher": {"@id": SITE + "/#person"},
             },
             {
@@ -430,7 +430,7 @@ def build_articles():
         r = rel(depth)
         meta = {
             "path": path, "out": path, "ogtype": "article",
-            "title": f"{a['title']} | Knowledge Hub | Md. Hossain",
+            "title": f"{a['title']} | Knowledge Hub | Md Hossain",
             "description": a["summary"],
             "jsonld": {"@context": "https://schema.org", "@graph": [
                 {"@type": "TechArticle", "headline": a["title"], "description": a["summary"],
@@ -460,7 +460,7 @@ def build_articles():
       <li><span>Level</span>{a['level']}</li>
       <li><span>Reading time</span>{a['minutes']} minutes</li>
       <li><span>Updated</span><time datetime="{PUBLISHED}">10 November 2026</time></li>
-      <li><span>Written by</span>Md. Hossain</li>
+      <li><span>Written by</span>Md Hossain</li>
     </ul>
   </div>
 </header>
@@ -475,7 +475,7 @@ def build_articles():
     </div>
     <div class="author-card">
       <img src="{r}assets/img/hossain-avatar.jpg" alt="" width="56" height="56" loading="lazy">
-      <div><p><b>Md. Hossain</b>, IT Support &amp; Systems Engineer in Dhaka. 8+ years supporting users, networks and Microsoft 365 in Bangladeshi companies.</p>
+      <div><p><b>Md Hossain</b>, IT Support &amp; Operations Specialist in Dhaka. 8+ years supporting users, networks and Microsoft 365 in Bangladeshi companies.</p>
       <p class="muted">General guidance for learning. Test changes in a lab and follow your organisation's change process before applying them to live systems.</p></div>
     </div>
     <a class="next-guide" href="../{nxt['slug']}/"><span>Next guide</span><b>{html.escape(nxt['title'])}</b>{ICON['arrow']}</a>

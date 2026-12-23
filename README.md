@@ -1,6 +1,6 @@
-# Md. Hossain — professional portfolio and Career Hub (v6)
+# Md Hossain — professional portfolio and Career Hub (v6)
 
-Personal website of **Md. Hossain**, IT Support & Systems Engineer in Dhaka, Bangladesh.
+Personal website of **Md Hossain**, IT Support & Operations Specialist in Dhaka, Bangladesh.
 
 **Live:** https://mdhossaincloud.github.io/
 
