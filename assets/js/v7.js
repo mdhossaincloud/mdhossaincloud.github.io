@@ -123,6 +123,17 @@
   const stack = [...d.querySelectorAll('.x-cap-col')];
   if (stack.length) {
     stack.forEach((c, i) => c.style.setProperty('--n', i));
+    /* equal heights: a taller card would leave the stack before the others */
+    const level = () => {
+      stack.forEach((c) => { c.style.minHeight = ''; });
+      if (!phone.matches) return;
+      const h = Math.max(...stack.map((c) => c.offsetHeight));
+      stack.forEach((c) => { c.style.minHeight = `${h}px`; });
+    };
+    level();
+    let lw = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; level(); } }, { passive: true });
+    d.fonts?.ready.then(level);
     if (!reduce) {
       jobs.push(() => {
         if (!phone.matches) return;
@@ -146,7 +157,9 @@
     const measure = () => {
       if (!wide.matches) { cancelAnimationFrame(raf); raf = 0; x = goal = 0; travel.classList.remove('on'); travel.style.height = ''; track.style.transform = ''; dist = 0; return; }
       travel.classList.add('on');
-      dist = Math.max(0, track.scrollWidth - track.clientWidth);
+      /* scrollWidth leaves out the last card's margin, so measure to the card and add the opening gap */
+      const last = items[items.length - 1];
+      dist = Math.max(0, last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingLeft) - track.clientWidth);
       travel.style.height = innerHeight + dist * PACE + 'px';
     };
     const glide = () => {

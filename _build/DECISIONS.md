@@ -34,6 +34,15 @@ labs, contact, because recruiters found the availability facts 21 screens down. 
 open on request (or when a link points at them), long texts open with "Show all", and the menu carries the CV. On wide
 screens the contact button moved into the header and nothing floats over the text.
 
+**Third round: weight.** Hossain found it too light, so a design review and a design check followed. Section headlines are
+now Archivo 700 in one voice; Newsreader stays for the hero sentence and the About paragraph. Experience is one full-screen
+slab per job led by its year, Career & availability is one teal field, the About quote fills a cobalt screen, Services is a
+giant index. Projects, About's opening and the Knowledge Hub stay on calm paper so the heavy moments land.
+- Year slabs are sticky. A keyboard user can focus something in a slab that lies under the next one, so `v7.js` scrolls to
+  the place where that job is on top.
+- `[data-tone]` tells the header which colour to take; the last matching element in the page wins, because slabs overlap.
+- The four skill cards get equal heights in script: a taller one would leave the stack before the others.
+
 **Portrait.** `hossain-cutout*.webp` is `hossain-portrait.jpg` with the grey background removed. The face is untouched.
 
 **Research.** The Refero subscription was inactive, so no Refero reference was used.
