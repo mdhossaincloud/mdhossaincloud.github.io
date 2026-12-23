@@ -136,7 +136,7 @@ void main() { vec2 p = gl_PointCoord - .5; float a = vC.a * smoothstep(.5, .36, 
   const pause = () => new Promise((r) => setTimeout(r));
   async function sampleFigures() {
     const mine = ++run, next = [];
-    const maxW = (phone.matches ? W * 0.86 : nums[0].clientWidth * 0.95), maxH = Math.min(H * 0.34, phone.matches ? 220 : 330);
+    const maxW = (phone.matches ? W * 0.86 : nums[0].clientWidth * 0.95), maxH = Math.min(H * 0.36, nums[0].clientHeight * 0.8 || 999, phone.matches ? 220 : 360);
     for (const t of texts) {
       await pause();  /* one figure per task keeps the page responsive while it loads */
       if (mine !== run) return;
@@ -203,7 +203,7 @@ void main() { vec2 p = gl_PointCoord - .5; float a = vC.a * smoothstep(.5, .36, 
 
   function frame(now) {
     raf = 0;
-    if (!live || d.hidden) return;
+    if (plain || !live || d.hidden) return;
     const dt = Math.min(64, now - last || 16); last = now;
     const top = cv.getBoundingClientRect().top;
     const p = img.getBoundingClientRect(), m = metrics.getBoundingClientRect(), vh = innerHeight;
@@ -243,16 +243,17 @@ void main() { vec2 p = gl_PointCoord - .5; float a = vC.a * smoothstep(.5, .36, 
 
     /* a slow device gets fewer points and fewer pixels, never a slow page */
     seen++;
-    if (seen > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 27 && draw > 3000) { draw = Math.round(draw * 0.7); quality = Math.max(0.5, quality * 0.8); slow = 16; seen = 0; size(); } }
+    if (seen > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 40 && draw > 3000) { draw = Math.round(draw * 0.7); quality = Math.max(0.5, quality * 0.8); slow = 16; seen = 0; size(); } }
     raf = requestAnimationFrame(frame);
   }
-  const kick = () => { if (live && !raf && !d.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const kick = () => { if (!plain && live && !raf && !d.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   async function start() {
     try {
       await Promise.all([img.decode ? img.decode().catch(() => {}) : 0, d.fonts ? d.fonts.load('700 200px Archivo', '0123456789+.%') : 0,
         d.fonts && root.lang.startsWith('bn') ? d.fonts.load('600 200px "Hind Siliguri"', texts.join('')) : 0]);
-      if (!img.naturalWidth) await new Promise((r) => img.addEventListener('load', r, { once: true }));
+      if (img.complete && !img.naturalWidth) throw new Error('portrait missing');
+      if (!img.naturalWidth) await new Promise((r, no) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', no, { once: true }); });
       samplePortrait(); await pause(); size(); await sampleFigures(); colours();
     } catch (_) { off(); return; }
     new IntersectionObserver(([en]) => { live = en.isIntersecting; kick(); }).observe(story);

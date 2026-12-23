@@ -189,7 +189,7 @@
     }
     const er = endStep.getBoundingClientRect();
     const small = matchMedia('(max-width: 900px)').matches;
-    brk = reduce.matches ? 0 : clamp((vh * (small ? 0.98 : 0.95) - er.top) / (vh * (small ? 0.5 : 0.7)));
+    brk = reduce.matches ? 0 : clamp((vh * (small ? 0.98 : 0.95) - er.top) / (vh * (small ? 0.5 : 0.7))) * (small ? 0.55 : 1);  /* phones keep the ones and zeros on stage: no empty box at the end */
     fig.style.opacity = String(1 - smooth(0.7, 1, brk));
   }
 

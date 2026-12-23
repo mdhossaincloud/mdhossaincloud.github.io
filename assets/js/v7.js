@@ -41,8 +41,13 @@
         if (open) nav?.querySelector('a')?.focus({ preventScroll: true });
         else if (phone.matches && nav?.contains(d.activeElement)) mine.focus({ preventScroll: true });
       }).observe(menuBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
-      /* a tap outside the sheet closes it */
-      d.addEventListener('click', (e) => { if (phone.matches && nav?.classList.contains('open') && !nav.contains(e.target) && !dock.contains(e.target) && e.target !== menuBtn) menuBtn.click(); });
+      /* a tap outside the sheet closes it and reaches nothing underneath */
+      const scrim = d.createElement('div');
+      scrim.className = 'v-scrim';
+      scrim.addEventListener('click', () => { if (nav?.classList.contains('open')) menuBtn.click(); });
+      nav?.before(scrim);
+      /* a dock link chosen while the menu is open closes it first */
+      dock.addEventListener('click', (e) => { if (e.target.closest('a') && nav?.classList.contains('open')) menuBtn.click(); });
     }
     const links = [...dock.querySelectorAll('[data-dock]')].map((a) => [a, d.getElementById(a.dataset.dock)]).filter(([, s]) => s);
     if (links.length) {
@@ -92,7 +97,11 @@
       let best = 0, bd = Infinity;
       const at = cards.map((c) => c.offsetLeft + c.offsetWidth / 2 - mid);
       at.forEach((v, i) => { if (Math.abs(v) < bd) { bd = Math.abs(v); best = i; } });
-      if (!reduce) cards.forEach((c, i) => c.style.setProperty('--o', clamp(at[i] / c.offsetWidth, -1.4, 1.4).toFixed(3)));
+      if (!reduce) cards.forEach((c, i) => {
+        /* the first and last card cannot reach the middle: a small offset still counts as flat */
+        const o = at[i] / c.offsetWidth, f = Math.sign(o) * Math.max(0, Math.abs(o) - 0.14);
+        c.style.setProperty('--o', clamp(f, -1.2, 1.2).toFixed(3));
+      });
       bar.style.transform = `scaleX(${max > 0 ? clamp((deck.scrollLeft / max) * (1 - 1 / cards.length) + 1 / cards.length) : 1})`;
       if (best !== n) { n = best; now.textContent = nf.format(best + 1); }
     };
@@ -123,7 +132,7 @@
   const travel = d.getElementById('v-travel');
   if (travel && !reduce) {
     const pin = travel.firstElementChild, track = travel.querySelector('.x-works'), items = [...track.children];
-    const PACE = 0.62;  /* page pixels per gallery pixel: nine projects in about four screens */
+    const PACE = 0.42;  /* page pixels per gallery pixel: nine projects in under three screens */
     let dist = 0, x = 0, goal = 0, raf = 0;
     const measure = () => {
       if (!wide.matches) { cancelAnimationFrame(raf); raf = 0; x = goal = 0; travel.classList.remove('on'); travel.style.height = ''; track.style.transform = ''; dist = 0; return; }
@@ -181,6 +190,35 @@
       set(false); ul.after(b);
     });
   }
+
+  /* ---------- Long passages: a first part, then the rest on request (phones) ---------- */
+  d.querySelectorAll('[data-clamp]').forEach((el, i) => {
+    const b = d.createElement('button');
+    el.id = el.id || `v-clamp-${i}`;
+    b.type = 'button'; b.className = 'v-more-btn'; b.setAttribute('aria-controls', el.id);
+    el.style.setProperty('--clamp', el.dataset.clamp);
+    const set = (o) => {
+      el.classList.toggle('v-clamp', !o);
+      b.setAttribute('aria-expanded', String(o)); b.textContent = o ? el.dataset.less : el.dataset.more;
+    };
+    b.addEventListener('click', () => { const o = el.classList.contains('v-clamp'); set(o); if (!o) el.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    /* keyboard: never leave the focus inside the hidden part */
+    el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && el.classList.contains('v-clamp')) set(true); });
+    set(false); el.after(b);
+  });
+
+  /* ---------- Labs stay folded on phones until someone wants them ---------- */
+  d.querySelectorAll('[data-fold]').forEach((sec) => {
+    const wrap = sec.querySelector('.wrap'), head = wrap.querySelector('.section-head'), title = head.querySelector('h2');
+    const b = d.createElement('button');
+    b.type = 'button'; b.className = 'btn primary v-fold-btn'; b.textContent = sec.dataset.fold;
+    b.setAttribute('aria-expanded', 'false'); title.id && b.setAttribute('aria-describedby', title.id);
+    const open = () => { sec.classList.remove('v-fold'); b.remove(); dispatchEvent(new Event('resize')); };
+    b.addEventListener('click', () => { open(); title.tabIndex = -1; title.focus({ preventScroll: true }); });
+    sec.classList.add('v-fold'); head.after(b);
+    const byHash = () => { if (location.hash === '#' + sec.id && sec.classList.contains('v-fold')) { open(); sec.scrollIntoView(); } };
+    addEventListener('hashchange', byHash); byHash();
+  });
 
   /* ---------- Cards lean towards the pointer ---------- */
   if (fine && !reduce) {

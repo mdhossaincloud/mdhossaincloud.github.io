@@ -24,10 +24,20 @@ Services are an accordion, long duty lists open on request.
 - Bengali pages preload one Hind Siliguri weight, not two, so the photo is not kept waiting.
 - No Lenis or GSAP: the site keeps its rule of no runtime dependencies.
 
+- `overflow-x: clip` sits on `body` only. On `html` as well, the menu's scroll lock makes `body` its own scroller and the
+  sticky header jumps away.
+- The dimmed area behind the menu is a real element, so a tap there never reaches a link underneath.
+- `env(safe-area-inset-bottom)` stays out of layout heights: it changes when a phone's toolbar hides.
+
+**Second round, after two independent reviews.** Order is now story, about, experience, availability, expertise, projects,
+labs, contact, because recruiters found the availability facts 21 screens down. On phones the Device Explorer and the rack
+open on request (or when a link points at them), long texts open with "Show all", and the menu carries the CV. On wide
+screens the contact button moved into the header and nothing floats over the text.
+
 **Portrait.** `hossain-cutout*.webp` is `hossain-portrait.jpg` with the grey background removed. The face is untouched.
 
 **Research.** The Refero subscription was inactive, so no Refero reference was used.
 
-**Measured** (Lighthouse, simulated slow phone; v6 live, v7 on a local compressed server): home 97 -> 97-99, Bengali
-86 -> 89-96, desktop 100 -> 100, accessibility 100. Phone length 39.8 -> about 28 screens at 390 x 844, tap targets under 40 px
-62 -> 4.
+**Measured** (Lighthouse, simulated slow phone; v6 live, v7 on a local compressed server): home 97 -> 97-98, Bengali
+86 -> 97, desktop 100 -> 100, accessibility 100. Phone length 39.8 -> 23.4 screens at 390 x 844, tap targets under 40 px
+62 -> 3. Checked in Chromium and in WebKit (Playwright on Windows), not on a physical iPhone.

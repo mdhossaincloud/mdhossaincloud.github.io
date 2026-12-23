@@ -67,7 +67,7 @@
       <h2 id="about-title">{{t:about.title}}</h2>
     </header>
     <div class="x-split-body">
-      <div class="prose">
+      <div class="prose" data-clamp="23rem" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
         <p class="big">{{t:about.p1}}</p>
         <p>{{t:about.p2}}</p>
         <p>{{t:about.p3}}</p>
@@ -80,6 +80,108 @@
         <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
         <div><dt>{{t:about.f.edu.k}}</dt><dd>{{t:about.f.edu.v}}</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Professional experience -->
+<section class="section x-sec x-alt" id="experience" aria-labelledby="xp-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.experience}}</p>
+      <h2 id="xp-title">{{t:xp.title}}</h2>
+      <p class="x-sub">{{t:xp.sub}}</p>
+    </header>
+    <ol class="timeline" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
+      <li class="role current">
+        <div class="when">{{t:xp.mkr.when}}</div>
+        <div class="body">
+          <h3>{{t:xp.mkr.title}}</h3>
+          <p class="org"><span lang="en">MKR Group</span>, {{t:common.dhaka}}</p>
+          <ul>
+            <li>{{t:xp.mkr.b1}}</li>
+            <li>{{t:xp.mkr.b2}}</li>
+            <li>{{t:xp.mkr.b3}}</li>
+            <li>{{t:xp.mkr.b4}}</li>
+            <li>{{t:xp.mkr.b5}}</li>
+            <li>{{t:xp.mkr.b6}}</li>
+            <li>{{t:xp.mkr.b7}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role current">
+        <div class="when">{{t:xp.fx.when}}</div>
+        <div class="body">
+          <h3>{{t:role.fx}}</h3>
+          <p class="org"><span lang="en">Fixible IT</span>, {{t:common.dhaka}} <span class="x-note">{{t:xp.fx.note}}</span></p>
+          <ul>
+            <li>{{t:xp.fx.b1}}</li>
+            <li>{{t:xp.fx.b2}}</li>
+            <li>{{t:xp.fx.b3}}</li>
+            <li>{{t:xp.fx.b4}}</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">{{t:xp.alif.when}}</div>
+        <div class="body">
+          <h3>{{t:xp.alif.title}}</h3>
+          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, {{t:common.dhaka}}</p>
+          <ul>
+            <li>{{t:xp.alif.b1}}</li>
+            <li>{{t:xp.alif.b2}}</li>
+            <li>{{t:xp.alif.b3}}</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="cv-row"><a class="btn" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:xp.cv}}</a></p>
+  </div>
+</section>
+
+<!-- 10. Career & availability -->
+<section class="section x-sec" id="availability" aria-labelledby="cr-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">{{t:nav.career}}</p>
+      <h2 id="cr-title">{{t:cr.title}}</h2>
+      <p class="x-sub">{{t:cr.sub}}</p>
+    </header>
+    <div class="x-career">
+      <dl class="x-facts">
+        <div><dt>{{t:cr.roles.k}}</dt><dd>{{t:cr.roles.v}}</dd></div>
+        <div><dt>{{t:cr.reloc.k}}</dt><dd>{{t:cr.reloc.v}}</dd></div>
+        <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}} <span class="mono">GMT+6</span></dd></div>
+        <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
+        <div><dt>{{t:about.f.edu.k}}</dt><dd>{{t:about.f.edu.v}}</dd></div>
+      </dl>
+      <div class="x-career-side">
+        <h3>{{t:sv.how}}</h3>
+        <ol class="engage-list">
+          <li><span class="engage-icon">{{icon:briefcase}}</span><div><h4>{{t:sv.e1.t}}</h4><p>{{t:sv.e1.d}}</p></div></li>
+          <li><span class="engage-icon">{{icon:calendar}}</span><div><h4>{{t:sv.e2.t}}</h4><p>{{t:sv.e2.d}}</p></div></li>
+          <li><span class="engage-icon">{{icon:support}}</span><div><h4>{{t:sv.e3.t}}</h4><p>{{t:sv.e3.d}}</p></div></li>
+        </ol>
+        <div class="btns">
+          <a class="btn primary" href="{{root}}career/">{{t:cr.btn}} {{icon:arrow}}</a>
+          <a class="btn" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:ui.cv}}</a>
+        </div>
+      </div>
+    </div>
+    <h3 class="creds-title">{{t:ac.creds}}</h3>
+    <div class="creds">
+      <div class="cred">
+        <div><h4>Google IT Support Professional Certificate</h4><p>{{t:ac.c1.d}}</p></div>
+        <div><span class="badge pro">{{t:ac.c1.type}}</span><p>Google, Coursera</p></div>
+        <div class="when">{{t:ac.c1.when}}</div>
+        <div><a href="https://www.coursera.org/account/accomplishments/professional-cert/3IWOZXU2M3HX" rel="noopener">{{t:ac.verify}}</a></div>
+      </div>
+      <div class="cred">
+        <div><h4>{{t:ac.c2.name}}</h4><p>{{t:ac.c2.d}}</p></div>
+        <div><span class="badge train">{{t:ac.c2.type}}</span><p>Creative IT Institute</p></div>
+        <div class="when">{{t:ac.c2.when}}</div>
+        <div><a href="https://certificate.citsmp.com/?certificate_id=ECCNA-22020102" rel="noopener">{{t:ac.verify}}</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -151,63 +253,8 @@
   </div>
 </section>
 
-<!-- 5. Professional experience -->
-<section class="section x-sec" id="experience" aria-labelledby="xp-title">
-  <div class="wrap">
-    <header class="x-head">
-      <p class="x-kicker">{{t:nav.experience}}</p>
-      <h2 id="xp-title">{{t:xp.title}}</h2>
-      <p class="x-sub">{{t:xp.sub}}</p>
-    </header>
-    <ol class="timeline" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
-      <li class="role current">
-        <div class="when">{{t:xp.mkr.when}}</div>
-        <div class="body">
-          <h3>{{t:xp.mkr.title}}</h3>
-          <p class="org"><span lang="en">MKR Group</span>, {{t:common.dhaka}}</p>
-          <ul>
-            <li>{{t:xp.mkr.b1}}</li>
-            <li>{{t:xp.mkr.b2}}</li>
-            <li>{{t:xp.mkr.b3}}</li>
-            <li>{{t:xp.mkr.b4}}</li>
-            <li>{{t:xp.mkr.b5}}</li>
-            <li>{{t:xp.mkr.b6}}</li>
-            <li>{{t:xp.mkr.b7}}</li>
-          </ul>
-        </div>
-      </li>
-      <li class="role current">
-        <div class="when">{{t:xp.fx.when}}</div>
-        <div class="body">
-          <h3>{{t:role.fx}}</h3>
-          <p class="org"><span lang="en">Fixible IT</span>, {{t:common.dhaka}} <span class="x-note">{{t:xp.fx.note}}</span></p>
-          <ul>
-            <li>{{t:xp.fx.b1}}</li>
-            <li>{{t:xp.fx.b2}}</li>
-            <li>{{t:xp.fx.b3}}</li>
-            <li>{{t:xp.fx.b4}}</li>
-          </ul>
-        </div>
-      </li>
-      <li class="role">
-        <div class="when">{{t:xp.alif.when}}</div>
-        <div class="body">
-          <h3>{{t:xp.alif.title}}</h3>
-          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, {{t:common.dhaka}}</p>
-          <ul>
-            <li>{{t:xp.alif.b1}}</li>
-            <li>{{t:xp.alif.b2}}</li>
-            <li>{{t:xp.alif.b3}}</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-    <p class="cv-row"><a class="btn" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:xp.cv}}</a></p>
-  </div>
-</section>
-
 <!-- 6. Featured projects -->
-<section class="section x-sec x-alt" id="projects" aria-labelledby="proj-title">
+<section class="section x-sec" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
     <header class="x-head">
       <p class="x-kicker">{{t:nav.projects}}</p>
@@ -297,6 +344,7 @@
     <div class="x-works" data-deck>
       <a class="x-work x-work-lead" href="{{root}}projects/client-work/#mns-int-clothing" data-rv>
         <img src="{{root}}assets/img/work/mns-int-clothing.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">MNS Int. Clothing Ltd.</h4>
           <p>{{t:cw.k3}}</p>
@@ -305,6 +353,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#salman-print-media" data-rv>
         <img src="{{root}}assets/img/work/salman-print-media.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Salman Print Media</h4>
           <p>{{t:cw.k2}}</p>
@@ -313,6 +362,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#krkm" data-rv>
         <img src="{{root}}assets/img/work/krkm.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Khalilur Rahman Kamil Madrasah</h4>
           <p>{{t:cw.k1}}</p>
@@ -321,6 +371,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#alif-embroidery" data-rv>
         <img src="{{root}}assets/img/work/alif-embroidery.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Alif Embroidery Village Ltd.</h4>
           <p>{{t:cw.k9}}</p>
@@ -329,6 +380,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#english-hero" data-rv>
         <img src="{{root}}assets/img/work/english-hero.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">English Hero</h4>
           <p>{{t:cw.k4}}</p>
@@ -337,6 +389,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#carnation" data-rv>
         <img src="{{root}}assets/img/work/carnation.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Carnation</h4>
           <p>{{t:cw.k5}}</p>
@@ -345,6 +398,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#modina-design" data-rv>
         <img src="{{root}}assets/img/work/modina-design.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Modina Design &amp; Dry Process</h4>
           <p>{{t:cw.k6}}</p>
@@ -353,6 +407,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#sf-bike-shed" data-rv>
         <img src="{{root}}assets/img/work/sf-bike-shed.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">SF Bike Shed</h4>
           <p>{{t:cw.k10}}</p>
@@ -361,6 +416,7 @@
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#habib-telecom" data-rv>
         <img src="{{root}}assets/img/work/habib-telecom.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true">{{icon:arrow}}</span>
         <div class="x-work-body">
           <h4 lang="en">Habib Telecom</h4>
           <p>{{t:cw.k11}}</p>
@@ -468,7 +524,8 @@
     <div class="x-fx-foot">
       <p><b lang="en">Fixible IT</b> · {{t:role.fx}} · {{t:xp.fx.when}}</p>
       <div class="btns">
-        <a class="btn primary" href="https://fixibleit.com/" rel="noopener">{{t:fx.cta}} {{icon:external}}</a>
+        <a class="btn primary" href="#contact">{{icon:mail}} {{t:hero.cta2}}</a>
+        <a class="btn" href="https://fixibleit.com/" rel="noopener">{{t:fx.cta}} {{icon:external}}</a>
         <a class="btn" href="https://fixibleit.com/about/" rel="noopener">{{t:fx.profile}} {{icon:external}}</a>
       </div>
     </div>
@@ -511,7 +568,7 @@
           </div>
           <figcaption id="scene-cap" class="scene-note">{{t:scene.note}}</figcaption>
         </figure>
-    <div class="lab-shell" id="lab-app">
+    <div class="lab-shell" id="lab-app" data-clamp="31rem" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
       <div class="lab-tabs" role="tablist" aria-label="{{t:in.tabs}}" id="lab-tabs"></div>
       <div class="lab-stage" id="lab-stage" role="tabpanel" tabindex="0" aria-live="polite">
         <noscript><p style="padding:1.5rem">{{t:in.noscript}}</p></noscript>
@@ -533,9 +590,8 @@
   </div>
 </section>
 
-
 <!-- Device explorer: exploded views (v4.5) -->
-<section class="section dx band-dark" id="explorer" aria-labelledby="dx-title">
+<section class="section dx band-dark" id="explorer" data-fold="{{t:ui.open}}" aria-labelledby="dx-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="dx-title">{{t:dx.title}}</h2>
@@ -559,9 +615,8 @@
   </div>
 </section>
 
-
 <!-- Server rack: scroll-driven 3D walkthrough -->
-<section class="section rack band-dark" id="rack" aria-labelledby="rk-title">
+<section class="section rack band-dark" id="rack" data-fold="{{t:ui.open}}" aria-labelledby="rk-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="rk-title">{{t:rk.title}}</h2>
@@ -583,54 +638,6 @@
         <li><span class="rk-u">U2–U3</span><h3>{{t:rk.u6.t}}</h3><p>{{t:rk.u6.d}}</p></li>
         <li class="rk-end"><span class="rk-u">01001001 01010100</span><h3>{{t:rk.end.t}}</h3><p>{{t:rk.end.d}}</p></li>
       </ol>
-    </div>
-  </div>
-</section>
-
-
-<!-- 10. Career & availability -->
-<section class="section x-sec x-alt" id="availability" aria-labelledby="cr-title">
-  <div class="wrap">
-    <header class="x-head">
-      <p class="x-kicker">{{t:nav.career}}</p>
-      <h2 id="cr-title">{{t:cr.title}}</h2>
-      <p class="x-sub">{{t:cr.sub}}</p>
-    </header>
-    <div class="x-career">
-      <dl class="x-facts">
-        <div><dt>{{t:cr.roles.k}}</dt><dd>{{t:cr.roles.v}}</dd></div>
-        <div><dt>{{t:cr.reloc.k}}</dt><dd>{{t:cr.reloc.v}}</dd></div>
-        <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}} <span class="mono">GMT+6</span></dd></div>
-        <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
-        <div><dt>{{t:about.f.edu.k}}</dt><dd>{{t:about.f.edu.v}}</dd></div>
-      </dl>
-      <div class="x-career-side">
-        <h3>{{t:sv.how}}</h3>
-        <ol class="engage-list">
-          <li><span class="engage-icon">{{icon:briefcase}}</span><div><h4>{{t:sv.e1.t}}</h4><p>{{t:sv.e1.d}}</p></div></li>
-          <li><span class="engage-icon">{{icon:calendar}}</span><div><h4>{{t:sv.e2.t}}</h4><p>{{t:sv.e2.d}}</p></div></li>
-          <li><span class="engage-icon">{{icon:support}}</span><div><h4>{{t:sv.e3.t}}</h4><p>{{t:sv.e3.d}}</p></div></li>
-        </ol>
-        <div class="btns">
-          <a class="btn primary" href="{{root}}career/">{{t:cr.btn}} {{icon:arrow}}</a>
-          <a class="btn" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:ui.cv}}</a>
-        </div>
-      </div>
-    </div>
-    <h3 class="creds-title">{{t:ac.creds}}</h3>
-    <div class="creds">
-      <div class="cred">
-        <div><h4>Google IT Support Professional Certificate</h4><p>{{t:ac.c1.d}}</p></div>
-        <div><span class="badge pro">{{t:ac.c1.type}}</span><p>Google, Coursera</p></div>
-        <div class="when">{{t:ac.c1.when}}</div>
-        <div><a href="https://www.coursera.org/account/accomplishments/professional-cert/3IWOZXU2M3HX" rel="noopener">{{t:ac.verify}}</a></div>
-      </div>
-      <div class="cred">
-        <div><h4>{{t:ac.c2.name}}</h4><p>{{t:ac.c2.d}}</p></div>
-        <div><span class="badge train">{{t:ac.c2.type}}</span><p>Creative IT Institute</p></div>
-        <div class="when">{{t:ac.c2.when}}</div>
-        <div><a href="https://certificate.citsmp.com/?certificate_id=ECCNA-22020102" rel="noopener">{{t:ac.verify}}</a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -667,7 +674,6 @@
     </div>
   </div>
 </section>
-
 
 <!-- 12. Contact -->
 <!-- Contact -->
@@ -706,7 +712,6 @@
     </form>
   </div>
 </section>
-
 
 <a class="fab" id="fab" href="#contact" tabindex="-1">{{icon:mail}}<span>{{t:hero.cta2}}</span></a>
 

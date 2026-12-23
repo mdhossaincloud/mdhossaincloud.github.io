@@ -51,7 +51,7 @@ LANGS = [
     ("zh", "中文", "zh-Hans", "zh/"),
     ("bn", "বাংলা", "bn", "bn/"),
 ]
-NAV = ["about", "experience", "expertise", "services", "projects", "career", "insights", "contact"]
+NAV = ["about", "experience", "expertise", "projects", "services", "career", "insights", "contact"]
 PAGE_NAV = {"career": "career/"}  # nav entries that are pages, not sections of the home page
 
 DICTS = {code: json.loads((I18N / f"{code}.json").read_text(encoding="utf-8")) for code, *_ in LANGS}
@@ -126,6 +126,7 @@ def head(meta, depth, lang, alternates):
 <link rel="stylesheet" href="{r}assets/css/v7.css?v={VERSION}">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
 (function(){{var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
+<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*.pdf"}}}}]}},"eagerness":"moderate"}}]}}</script>
 {js_dict}{ld_html}</head>
 <body>
 <a class="skip" href="#main">{html.escape(t(lang, 'ui.skip'))}</a>
@@ -164,6 +165,7 @@ def header(depth, lang, home_page, active=None):
     </a>
     <nav class="site-nav" id="site-nav" aria-label="{html.escape(t(lang, 'ui.mainnav'))}">
       <ul class="nav-links">{''.join(items)}</ul>
+      <a class="btn primary v-nav-cv" href="{r}cv/MD_Hossain_CV.pdf" download>{ICON['download']} {html.escape(t(lang, 'ui.cv'))}</a>
     </nav>
     {lang_switcher(lang, depth)}
     <button class="icon-btn theme-btn" id="theme-btn" type="button" data-label-light="{html.escape(t(lang, 'ui.tolight'))}" data-label-dark="{html.escape(t(lang, 'ui.todark'))}" aria-label="{html.escape(t(lang, 'ui.tolight'))}">{ICON['moon']}{ICON['sun']}</button>
@@ -179,7 +181,9 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     e = lambda k: html.escape(t(lang, k))
     home = "" if home_page else (r or "./")
     year = datetime.date.today().year
-    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer></script>' for s in ["site.js"] + ([] if "v7.js" in scripts else ["v7.js"]) + scripts)
+    # without story.js the figures fall back to the plain grid
+    lost = lambda s: ' onerror="document.documentElement.classList.remove(\'motion\')"' if s == "story.js" else ""
+    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer{lost(s)}></script>' for s in ["site.js"] + ([] if "v7.js" in scripts else ["v7.js"]) + scripts)
     explore = "".join(f'<li><a href="{home}#{k}">{e("nav." + k)}</a></li>' for k in ["about", "experience", "services", "projects"])
     explore += f'<li><a href="{sr}career/">{e("nav.career")}</a></li>'
     dock = "".join(

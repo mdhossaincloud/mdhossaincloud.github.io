@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="../assets/css/v7.css?v=7.0.0">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
 (function(){var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 <script>window.I18N={"copied":"Endereço de email copiado","copyfail":"Não foi possível copiar. O endereço é ","step":"Passo {n} de {m}","prev":"Passo anterior","next":"Passo seguinte","play":"Reproduzir todos os passos","pause":"Pausa","mailsubject":"Contacto através do site","types":{"cloud":["Serviços na nuvem","Microsoft 365 e outros serviços online: email, identidade e ficheiros, acedidos pela internet."],"isp":["Internet / fornecedor","A rede pública que liga todos os escritórios. Aqui acompanha-se a qualidade da ligação e o contacto com o fornecedor."],"fw":["Firewall e router de perímetro","Filtra o tráfego, faz NAT e termina os túneis VPN entre locais."],"rt":["Router de filial","Router de perímetro da classe MikroTik: acesso à internet, encaminhamento e túnel VPN para a sede."],"sw":["Switch central / de acesso","Liga os dispositivos com cabo e separa o tráfego em VLAN."],"srv":["Servidor","Serviços locais como partilhas de ficheiros, diretório ou ferramentas de gestão."],"ap":["Ponto de acesso Wi-Fi","Cobertura sem fios. O planeamento de canais e a autenticação definem a sua fiabilidade."],"pc":["Posto de trabalho","Onde termina a maior parte do suporte: configuração, acessos, atualizações e resolução de problemas."],"cam":["Câmara IP","Alimentada por Ethernet (PoE), envia vídeo para o NVR na sua própria VLAN."],"nvr":["NVR","Gravador de vídeo em rede: grava as câmaras e guarda as imagens durante o período definido."]},"sites":["Sede","Filial A","Filial B"],"vpn":"VPN entre locais","exTabs":"Escolher um equipamento","exAssembled":"Montado","exExploded":"Explodido","exBar":"Arraste para desmontar o equipamento","exHint":"Arraste a barra para desmontar o equipamento e passe o cursor ou toque numa peça para ver o que faz.","exWhat":"O que faz","exCheck":"O que verifico","dx":{"router":{"name":"Router","short":"Estilo MikroTik","parts":{"base":{"n":"Chassis e placa de base","w":"A caixa mantém todas as placas no lugar e dissipa o calor. Muitos routers usam o corpo metálico como dissipador passivo.","k":"Ventilação e fixação. Num armário quente, a temperatura é a primeira coisa que verifico antes de culpar o router."},"psu":{"n":"Entrada de alimentação e reguladores","w":"Converte a alimentação (adaptador DC ou PoE-in) nas várias tensões estáveis de que o CPU, a memória e as portas precisam.","k":"Tensão de entrada e adaptador. Uma fonte a falhar manifesta-se em reinícios aleatórios e em registos de “falha de energia” no log."},"pcb":{"n":"Placa principal (PCB)","w":"A placa verde onde todos os chips são ligados. As pistas de cobre transportam os dados entre o CPU, a memória, o chip do switch e as portas.","k":"Raramente se mexe nela no local: uma avaria na placa implica quase sempre substituição, por isso mantenho uma cópia de segurança da configuração testada."},"cpu":{"n":"CPU e dissipador","w":"Executa o sistema operativo e faz o trabalho de processamento: encaminhamento, NAT, regras de firewall e encriptação de VPN.","k":"A carga do CPU. No RouterOS: /system resource print. Uma carga alta resulta muitas vezes de regras de firewall que ignoram o fast path."},"ram":{"n":"RAM e armazenamento flash","w":"A RAM guarda a tabela de ligações ativas e as rotas. A flash armazena o firmware e a configuração guardada.","k":"Memória livre e uma exportação recente da configuração. A flash sobrevive a uma falha de energia; a RAM não."},"sw":{"n":"Chip do switch","w":"Move as tramas entre as portas da LAN por hardware, para que o tráfego local normal não sobrecarregue o CPU.","k":"Definições de VLAN e bridge. Se o hardware offload estiver desativado, o tráfego local passa para o CPU e fica mais lento."},"eth":{"n":"Portas Ethernet e magnéticos","w":"Fichas RJ45 com transformadores de isolamento. Negociam a velocidade e o duplex com o que estiver ligado.","k":"Luzes de ligação, teste de cabo e velocidade negociada. Uma ligação presa a 100 Mbps costuma indicar um cabo ou uma crimpagem defeituosa."},"cover":{"n":"Tampa superior e LEDs de estado","w":"Fecha a caixa e mostra a alimentação, a ligação e a atividade através de LEDs, a verificação de estado mais rápida que existe.","k":"Primeiro o padrão dos LEDs, antes de qualquer login. Ligação fixa, atividade a piscar, sem aviso âmbar."}}},"switch":{"name":"Switch PoE gerido","short":"Núcleo da LAN","parts":{"base":{"n":"Chassis para rack","w":"Uma caixa metálica de 19 polegadas que se aparafusa ao rack e canaliza o fluxo de ar da frente para trás.","k":"Parafusos do rack, aberturas desimpedidas e proteção contra tração dos cabos. Um fluxo de ar bloqueado encurta a vida útil do switch."},"psu":{"n":"Fonte de alimentação e orçamento PoE","w":"Converte a corrente da rede para a eletrónica e fornece o orçamento PoE partilhado por todas as portas alimentadas (câmaras, telefones, pontos de acesso).","k":"O orçamento PoE. Ligar mais uma câmara do que o orçamento permite faz as portas caírem ou ficarem sem energia."},"pcb":{"n":"Placa principal (PCB)","w":"Liga o chip de comutação, o CPU de gestão, a memória e todos os circuitos das portas.","k":"As avarias na placa resolvem-se com substituição; o que poupa tempo é a cópia de segurança da configuração."},"asic":{"n":"ASIC de comutação e dissipador","w":"Encaminha as tramas à velocidade da linha e mantém a tabela de endereços MAC, a lista de que dispositivo está atrás de cada porta.","k":"A tabela MAC quando um dispositivo “desaparece”: consultá-la, encontrar a porta e depois verificar o cabo e a VLAN."},"cpu":{"n":"CPU de gestão e flash","w":"Um pequeno processador que executa a interface web e de linha de comandos, a VLAN e a lógica de spanning-tree. Não encaminha tráfego.","k":"A cópia de segurança da configuração e a versão do firmware. Um CPU de gestão ocupado atrasa a página de administração, não a rede."},"sfp":{"n":"Ranhuras de uplink SFP+","w":"Ranhuras para módulos de fibra ou de ligação direta, usadas para uplinks rápidos entre switches ou até ao router.","k":"O tipo de módulo e os níveis de luz. Módulos misturados ou não suportados são uma causa frequente de “sem ligação”."},"ports":{"n":"Portas RJ45 PoE","w":"Portas de cobre que transportam dados e, nas portas PoE, energia elétrica para os dispositivos alimentados através do mesmo cabo.","k":"Estado da porta, velocidade, consumo PoE e erros. Erros CRC a aumentar apontam para um cabo defeituoso."},"cover":{"n":"Tampa superior e ventilação","w":"Protege a placa e orienta o fluxo de ar; os LEDs do painel frontal refletem o estado das portas.","k":"LEDs âmbar numa porta, ou uma fila inteira apagada, indicam-me por onde começar antes de abrir a página web."}}},"ap":{"name":"Ponto de acesso Wi-Fi","short":"Sem fios","parts":{"mount":{"n":"Placa de montagem","w":"Fixa a unidade ao teto ou à parede e define a sua altura, que é tão importante para a cobertura como as definições.","k":"Montar alto e ao centro, longe de metal. Os problemas de cobertura são muitas vezes problemas de posicionamento."},"pd":{"n":"Entrada PoE e regulação de energia","w":"Recebe energia e dados por um único cabo de rede e converte-os para os rádios e o processador.","k":"A classe PoE da porta do switch e o comprimento do cabo. Um PoE fraco faz os rádios reduzirem a velocidade ou reiniciarem."},"pcb":{"n":"Placa principal (PCB)","w":"Contém o processador, os rádios e a ligação Ethernet com fios.","k":"A versão do firmware e o uptime; reinícios frequentes têm normalmente origem na alimentação ou no firmware."},"soc":{"n":"SoC (CPU controlador)","w":"Executa o software do ponto de acesso: associação de clientes, roaming, etiquetagem VLAN e segurança.","k":"O número de clientes ligados. Demasiados clientes num AP é um problema de capacidade, não de sinal."},"radio":{"n":"Rádios Wi-Fi (2,4 e 5 GHz)","w":"Dois rádios: os 2,4 GHz chegam mais longe através de paredes, os 5 GHz são mais rápidos em distâncias curtas.","k":"O canal e o nível de sinal. Redes vizinhas no mesmo canal são a causa habitual de Wi-Fi lento."},"ant":{"n":"Conjunto de antenas","w":"Antenas impressas ou internas que moldam o destino do sinal; uma unidade de teto irradia para baixo.","k":"A orientação e as obstruções. Não o esconder atrás de uma placa de teto metálica nem dentro de um armário."},"dome":{"n":"Tampa e LED de estado","w":"A tampa de plástico é transparente às ondas de rádio; o LED mostra os estados de arranque, pronto e avaria.","k":"O estado do LED e depois a visão que o controlador tem do dispositivo."}}},"camera":{"name":"Câmara IP","short":"CCTV","parts":{"base":{"n":"Base de montagem e entrada de cabo","w":"Fixa-se ao teto ou à parede e prende o cabo de rede. Uma vedação à prova de intempéries impede a entrada de humidade.","k":"A vedação e o bucim do cabo. A água dentro da caixa destrói mais câmaras exteriores do que qualquer outra coisa."},"pcb":{"n":"Placa principal (SoC e memória)","w":"O processador comprime o vídeo (H.264 / H.265), executa o servidor web e fala os protocolos de rede.","k":"As definições do stream. O bitrate e a taxa de fotogramas determinam tanto a qualidade da imagem como o armazenamento necessário."},"sd":{"n":"Ranhura microSD","w":"Gravação local opcional, uma rede de segurança quando a rede até ao gravador falha.","k":"O estado do cartão e a resistência à escrita. Usar cartões indicados para gravação contínua."},"sensor":{"n":"Placa do sensor de imagem","w":"Converte a luz numa imagem digital. Um sensor maior capta mais luz, o que ajuda de noite.","k":"A qualidade da imagem à noite e contra janelas muito iluminadas (grande gama dinâmica)."},"lens":{"n":"Conjunto da lente","w":"Foca a cena no sensor. A distância focal define o campo de visão: curta é grande angular, longa é zoom.","k":"O foco e o campo de visão no momento da instalação. Uma lente suja ou embaciada parece uma avaria da câmara."},"ir":{"n":"LEDs infravermelhos","w":"Luz invisível que permite à câmara ver no escuro. O modo noturno a preto e branco é ativado por um sensor de luz.","k":"O reflexo de paredes próximas ou o brilho da cúpula. Montar longe de superfícies que devolvam o IR."},"dome":{"n":"Cúpula de proteção","w":"Uma cúpula transparente e resistente a impactos que protege a lente e esconde para onde a câmara aponta.","k":"Riscos e condensação. Limpá-la como parte da manutenção preventiva."}}},"pc":{"name":"PC de secretária","short":"Posto de trabalho","parts":{"case":{"n":"Caixa e chassis","w":"A estrutura de aço que suporta todos os componentes, protege a eletrónica e orienta o fluxo de ar das ventoinhas frontais para a traseira.","k":"O pó. Um filtro ou uma ventoinha entupidos são a razão mais comum de um PC de escritório aquecer e ficar lento."},"psu":{"n":"Fonte de alimentação (PSU)","w":"Converte a corrente alternada da rede nas baixas tensões DC usadas pela placa, pelos discos e pela placa gráfica, e protege-os de picos de tensão.","k":"A folga de potência e a idade. Uma fonte envelhecida causa desligamentos aleatórios em carga."},"drive":{"n":"SSD / disco rígido","w":"Armazenamento permanente do sistema operativo e dos ficheiros. Um SSD não tem peças móveis e arranca em segundos.","k":"O estado SMART e o espaço livre. Um disco a falhar avisa primeiro: arranques lentos, bloqueios, cliques."},"mobo":{"n":"Motherboard","w":"A placa de circuitos principal que liga o CPU, a memória, o armazenamento, a placa gráfica e todas as portas.","k":"A versão do BIOS e se a placa reconhece toda a RAM e todos os discos."},"cpu":{"n":"CPU e cooler","w":"O processador que executa todos os programas, coberto por um dissipador e uma ventoinha que retiram o calor.","k":"A temperatura e a pasta térmica. Temperaturas altas em repouso significam normalmente um cooler solto ou pasta seca."},"ram":{"n":"Módulos de memória (RAM)","w":"Memória de trabalho rápida para os programas abertos. Mais RAM permite ter mais coisas abertas ao mesmo tempo antes de o PC abrandar.","k":"Voltar a encaixar os módulos em primeiro lugar se o PC apitar ou não arrancar."},"gpu":{"n":"Placa gráfica","w":"Desenha a imagem no ecrã. Os PCs de escritório usam muitas vezes os gráficos integrados no CPU em vez de uma placa separada.","k":"O cabo de vídeo e o driver. Ecrã preto com as ventoinhas a funcionar indica muitas vezes uma placa solta ou a entrada errada do monitor."},"lid":{"n":"Painel lateral e ventoinhas","w":"O painel amovível dá acesso ao interior; as ventoinhas puxam ar fresco pela frente e expulsam o ar quente por trás.","k":"O espaço livre à volta da caixa. Um PC encostado a uma parede ou dentro de um armário sobreaquece."}}},"laptop":{"name":"Portátil","short":"Móvel","parts":{"base":{"n":"Caixa inferior","w":"A parte de baixo tem os pés de borracha e as aberturas de ventilação e, em muitos modelos profissionais, painéis de acesso para manutenção.","k":"Aberturas numa superfície macia causam sobreaquecimento. Uma secretária rígida ou um suporte de arrefecimento ajuda."},"batt":{"n":"Bateria","w":"Um conjunto de iões de lítio que alimenta o portátil longe de uma tomada. Desgasta-se com os ciclos de carga.","k":"O relatório de estado da bateria (powercfg /batteryreport). Uma bateria inchada é substituída de imediato."},"mobo":{"n":"Motherboard","w":"Uma única placa compacta com CPU, memória, portas e rede sem fios. É a peça mais cara de substituir.","k":"Testar só com o carregador (sem bateria) para separar as avarias da placa das da bateria."},"cpu":{"n":"CPU e ventoinha de arrefecimento","w":"O processador e uma pequena ventoinha com um heat pipe que leva o calor até às aberturas.","k":"O ruído da ventoinha e a temperatura. Limpar a ventoinha devolve o desempenho a muitos portáteis antigos."},"ssd":{"n":"SSD e placa Wi-Fi","w":"O SSD guarda tudo; a pequena placa Wi-Fi liga às redes sem fios.","k":"O estado do disco e o driver Wi-Fi quando o portátil não vê redes."},"deck":{"n":"Teclado e touchpad","w":"A parte superior com as teclas, o touchpad e os apoios para as mãos, ligada à placa por finos cabos flat.","k":"Líquidos derramados. Desligar de imediato, depois limpar e secar antes de voltar a ligar."},"lid":{"n":"Tampa do ecrã e painel","w":"O painel LCD com webcam e antenas na moldura. A dobradiça leva o cabo do ecrã.","k":"Um painel rachado ou a tremeluzir é normalmente o cabo do ecrã na dobradiça, não a placa."}}},"phone":{"name":"Telemóvel","short":"Smartphone","parts":{"back":{"n":"Tampa traseira","w":"Traseira de vidro ou polímero. Em muitos telemóveis aloja as bobinas de NFC e de carregamento sem fios.","k":"As fissuras deixam entrar água. Uma capa e uma película de proteção são o plano de reparação mais barato."},"batt":{"n":"Bateria","w":"Uma célula plana de lítio-polímero que ocupa cerca de metade do volume do telemóvel.","k":"O estado da bateria nas definições. O calor e os ciclos de descarga total desgastam-na mais depressa."},"pcb":{"n":"Placa principal","w":"Uma pequena placa dobrada à volta da bateria, com o processador, a memória e os rádios.","k":"Os danos por líquidos veem-se num pequeno indicador no interior da gaveta do SIM."},"soc":{"n":"Chip (SoC) e modem","w":"Um único chip que combina CPU, gráficos, motor de IA e o modem celular e os rádios Wi-Fi.","k":"As atualizações. As atualizações do sistema resolvem a maioria das queixas de lentidão e de bateria."},"cam":{"n":"Módulo da câmara","w":"Lentes, um pequeno sensor de imagem e estabilizador. As câmaras dos telemóveis dependem muito do processamento por software.","k":"Limpar primeiro a lente; a maioria das avarias de “câmara desfocada” é uma mancha."},"disp":{"n":"Painel do ecrã","w":"A camada OLED ou LCD mais o sensor tátil que lê o dedo.","k":"Toques fantasma significam normalmente um digitalizador danificado ou uma má película de proteção."},"glass":{"n":"Vidro de proteção","w":"Vidro temperado que protege o ecrã e forma a frente do telemóvel.","k":"Usar uma película de vidro temperado e evitar guardar chaves no mesmo bolso."}}},"server":{"name":"Servidor de rack","short":"Computação","parts":{"base":{"n":"Chassis","w":"Uma caixa de aço 1U que se aparafusa ao rack e conduz o ar frio das ventoinhas frontais para a traseira.","k":"O encaixe dos trilhos e o fluxo de ar livre à frente e atrás. O ar bloqueado encurta a vida útil do servidor."},"psu":{"n":"Fonte de alimentação redundante","w":"Converte a corrente da rede para a placa. Os servidores costumam ter duas, para que uma possa falhar sem tempo de inatividade.","k":"Ambas as fontes acesas e ligadas a alimentações separadas (ou a uma UPS)."},"drives":{"n":"Baías de discos","w":"Ranhuras hot-swap para SSDs ou discos rígidos, normalmente agrupados num conjunto RAID.","k":"As luzes dos discos e o estado do RAID. Substituir um disco avariado antes de falhar um segundo."},"pcb":{"n":"Motherboard","w":"Contém os sockets do CPU, as ranhuras de memória, o controlador de armazenamento e as portas de rede.","k":"A versão do firmware e do BIOS, e se toda a memória e todos os discos são detetados."},"cpu":{"n":"CPU e dissipador","w":"O processador que executa todos os serviços, com um dissipador de alhetas que leva o calor para o fluxo de ar.","k":"A temperatura e a carga. Uma temperatura alta em repouso significa pó ou pasta térmica seca."},"ram":{"n":"Módulos de memória","w":"Memória de trabalho rápida. Os servidores usam memória com correção de erros (ECC) que repara falhas de um único bit.","k":"Os erros de memória no log. Um erro repetido aponta para um único módulo defeituoso."},"cover":{"n":"Tampa superior e ventoinhas","w":"Fecha a caixa e aloja a parede de ventoinhas que puxa o ar através das peças quentes.","k":"A velocidade e o ruído das ventoinhas. Uma ventoinha que pára causa um desligamento térmico em minutos."}}},"nvr":{"name":"Gravador NVR","short":"Armazenamento CCTV","parts":{"base":{"n":"Chassis","w":"Uma caixa metálica compacta que aloja os discos e a placa e os protege do pó.","k":"A ventilação. Um NVR num armário fechado sobreaquece e perde gravações."},"psu":{"n":"Fonte de alimentação","w":"Alimenta os discos e a placa. Costuma ser um adaptador interno com uma pequena ventoinha.","k":"Alimentação estável ou uma UPS. Os cortes de energia são a principal causa de gravações corrompidas."},"disks":{"n":"Discos de videovigilância","w":"Discos rígidos feitos para escrita constante, que guardam o vídeo de todas as câmaras durante o período de retenção.","k":"O estado dos discos e o espaço livre. Dias de retenção = espaço em disco ÷ tamanho diário das gravações."},"pcb":{"n":"Motherboard","w":"Reúne o processador de vídeo, a memória e as portas PoE ou de rede para as câmaras.","k":"A versão do firmware. As atualizações resolvem muitas falhas de reprodução e de compatibilidade com câmaras."},"soc":{"n":"Processador de vídeo","w":"Descodifica e grava muitos streams de câmaras em simultâneo e serve a visualização em direto para as aplicações.","k":"A carga do CPU e as definições dos streams. Câmaras de alto bitrate em excesso sobrecarregam-no."},"cover":{"n":"Tampa superior e LEDs","w":"Os LEDs frontais mostram a alimentação, a rede e a atividade dos discos.","k":"Um LED do disco a piscar significa que está a gravar. Fixo ou apagado é motivo para investigar."}}},"ups":{"name":"UPS","short":"Energia de reserva","parts":{"base":{"n":"Base da caixa","w":"A base robusta que suporta as baterias pesadas.","k":"Colocá-la numa superfície dura e nivelada, com espaço de ar à volta."},"batt":{"n":"Conjunto de baterias","w":"Células de chumbo-ácido seladas ou de lítio que mantêm os dispositivos a funcionar durante um corte de energia.","k":"A idade da bateria. Duram de três a cinco anos; testar a autonomia todos os anos."},"inv":{"n":"Placa do inversor","w":"Converte a corrente contínua da bateria de novo em corrente alternada limpa e comuta em milissegundos.","k":"O resultado do autoteste e qualquer alarme de sobrecarga."},"trans":{"n":"Transformador","w":"Eleva ou reduz a tensão e suaviza as quedas e os picos da alimentação.","k":"O calor e o zumbido. Um transformador quente e ruidoso indica sobrecarga."},"panel":{"n":"Painel de visualização","w":"Mostra a carga, o nível da bateria e os alarmes.","k":"A percentagem de carga. Ficar abaixo de cerca de 80 por cento para ter folga."},"cover":{"n":"Tampa superior","w":"Envolve tudo e ventila o calor.","k":"Manter as aberturas desimpedidas."}}},"printer":{"name":"Impressora de escritório","short":"Impressão e digitalização","parts":{"tray":{"n":"Tabuleiro de papel e base","w":"Aloja a pilha de papel e alimenta uma folha de cada vez.","k":"O tipo de papel e as guias do tabuleiro. A maioria dos encravamentos deve-se a papel errado ou a uma guia solta."},"toner":{"n":"Cartucho de toner","w":"Contém o pó que é fixado na página para formar a impressão.","k":"O nível de toner, e usar cartuchos compatíveis para evitar riscas."},"fuser":{"n":"Unidade de fusão","w":"Rolos aquecidos que fundem o toner no papel.","k":"Impressões esborratadas ou com vincos apontam para uma unidade de fusão gasta. Deixá-la arrefecer antes de lhe tocar."},"feed":{"n":"Rolos de alimentação","w":"Rolos de borracha que puxam o papel do tabuleiro para dentro da máquina.","k":"Limpar ou substituir os rolos vitrificados quando puxa duas folhas ou nenhuma."},"scan":{"n":"Vidro do scanner e alimentador","w":"Um vidro de digitalização com alimentador automático que copia e digitaliza documentos.","k":"Limpar o vidro. Riscas em todas as cópias costumam ser uma faixa suja."}}},"onu":{"name":"Modem de fibra (ONU)","short":"Ligação ao ISP","parts":{"base":{"n":"Base","w":"Suporta a placa e permite colocar a unidade em pé ou na parede.","k":"Mantê-lo fresco e longe do Wi-Fi do router."},"pcb":{"n":"Placa principal","w":"Liga o módulo ótico, o processador e as portas Ethernet.","k":"Só reiniciar depois de verificar as luzes; muitos ISPs bloqueiam a configuração."},"optic":{"n":"Módulo ótico","w":"Converte os impulsos de luz na fibra em dados elétricos e vice-versa.","k":"As luzes PON e LOS. Uma luz LOS vermelha significa que não chega luz da rua: verificar a fibra."},"soc":{"n":"Processador","w":"Trata da ligação ao ISP e encaminha o tráfego para o seu router.","k":"O firmware é gerido pelo ISP; comunicar-lhe as avarias persistentes."},"cover":{"n":"Tampa e LEDs","w":"A caixa com LEDs para alimentação, PON, LOS e LAN.","k":"Ler primeiro os LEDs: PON fixo, LOS apagado, LAN a piscar."}}}}};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mdhossaincloud.github.io/#person","name":"Md Hossain","alternateName":"Md. Hossain","url":"https://mdhossaincloud.github.io/","email":"mailto:mdhossain.cloud@gmail.com","jobTitle":"Senior IT Officer","worksFor":{"@type":"Organization","name":"MKR Group"},"affiliation":{"@type":"Organization","name":"Fixible IT","url":"https://fixibleit.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsLanguage":["bn","en"],"knowsAbout":["IT support","Systems administration","Network administration","Microsoft 365 administration","Active Directory","Group Policy","MikroTik","Site-to-site VPN","VLAN","IP CCTV and NVR","IT asset management","PowerShell","WordPress","WooCommerce"],"sameAs":["https://www.linkedin.com/in/mdhossain-cloud","https://github.com/mdhossaincloud"]},{"@type":"WebSite","@id":"https://mdhossaincloud.github.io/#website","url":"https://mdhossaincloud.github.io/","name":"Md Hossain","inLanguage":["en","de","fr","es","it","pt","nl","zh-Hans","bn"],"publisher":{"@id":"https://mdhossaincloud.github.io/#person"}},{"@type":"ProfilePage","url":"https://mdhossaincloud.github.io/pt/","inLanguage":"pt","mainEntity":{"@id":"https://mdhossaincloud.github.io/#person"}}]}</script>
 </head>
@@ -54,7 +55,8 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sf-2)" stroke="var(--ln-2)"/><path d="M6 22V10l4.5 6 4.5-6v12" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 10v12M26 10v12M19 16h7" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Md Hossain<small>Especialista em suporte e operações de TI</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-      <ul class="nav-links"><li><a href="#about" data-spy="about">Sobre mim</a></li><li><a href="#experience" data-spy="experience">Experiência</a></li><li><a href="#expertise" data-spy="expertise">Competências</a></li><li><a href="#services" data-spy="services">Serviços</a></li><li><a href="#projects" data-spy="projects">Projetos</a></li><li><a href="../career/" data-spy="career">Carreira</a></li><li><a href="#insights" data-spy="insights">Aprender</a></li><li><a href="#contact" data-spy="contact">Contacto</a></li></ul>
+      <ul class="nav-links"><li><a href="#about" data-spy="about">Sobre mim</a></li><li><a href="#experience" data-spy="experience">Experiência</a></li><li><a href="#expertise" data-spy="expertise">Competências</a></li><li><a href="#projects" data-spy="projects">Projetos</a></li><li><a href="#services" data-spy="services">Serviços</a></li><li><a href="../career/" data-spy="career">Carreira</a></li><li><a href="#insights" data-spy="insights">Aprender</a></li><li><a href="#contact" data-spy="contact">Contacto</a></li></ul>
+      <a class="btn primary v-nav-cv" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> CV (PDF)</a>
     </nav>
     <details class="lang" id="lang">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><span class="sr-only"> Idioma: Português</span></summary>
@@ -125,7 +127,7 @@
       <h2 id="about-title">Manter pessoas e sistemas ligados</h2>
     </header>
     <div class="x-split-body">
-      <div class="prose">
+      <div class="prose" data-clamp="23rem" data-more="Ver tudo" data-less="Ver menos">
         <p class="big">A minha carreira em TI começou em 2018 no suporte técnico de uma empresa industrial do Bangladesh, mantendo mais de 250 pessoas produtivas na fábrica e no escritório. Entrei no MKR Group em 2020 como IT Officer e fui promovido a Senior IT Officer em janeiro de 2025. Sou responsável por utilizadores, redes e sistemas de segurança em quatro escritórios regionais.</p>
         <p>Importo-me com a TI que não se vê: redes que continuam a funcionar, contas criadas e removidas corretamente, câmaras que não param de gravar e documentação que permite a outra pessoa assumir amanhã.</p>
         <p>Em 2022 lancei a Fixible IT para levar os mesmos padrões a outras empresas. No final de 2023 constituí-a como empresa com um sócio: eu lidero todo o trabalho técnico e a prestação de serviços, e o meu sócio gere as finanças, a logística e a equipa. Hoje entrega sites, software empresarial, automação com IA e TI gerida.</p>
@@ -138,6 +140,108 @@
         <div><dt>Idiomas</dt><dd>Bengali (nativo), inglês (profissional)</dd></div>
         <div><dt>Formação</dt><dd>Licenciatura em Teologia e Estudos Islâmicos, 2019</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Professional experience -->
+<section class="section x-sec x-alt" id="experience" aria-labelledby="xp-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Experiência</p>
+      <h2 id="xp-title">Oito anos de trabalho prático em TI</h2>
+      <p class="x-sub">Ambientes industriais e de grupos empresariais no Bangladesh, do suporte de primeira linha à infraestrutura de vários locais.</p>
+    </header>
+    <ol class="timeline" data-more="Ver tudo" data-less="Ver menos">
+      <li class="role current">
+        <div class="when">Fev. 2020 – atualidade</div>
+        <div class="body">
+          <h3>Senior IT Officer (IT Officer até dez. 2024)</h3>
+          <p class="org"><span lang="en">MKR Group</span>, Dhaka</p>
+          <ul>
+            <li>Suporte L1/L3 para mais de 150 utilizadores em quatro escritórios regionais.</li>
+            <li>Administração do Microsoft 365 e do Active Directory: criação de contas, permissões de grupo e configuração de contas automatizada com PowerShell.</li>
+            <li>LAN/WAN multi-local com routers MikroTik e túneis VPN entre locais, mantendo 99,9% de disponibilidade da rede.</li>
+            <li>Políticas de segurança e acesso através de Política de Grupo, incluindo as definições de atualização dos postos.</li>
+            <li>Instalação e manutenção de 256 câmaras IP e NVR em seis locais.</li>
+            <li>Instalação completa de TI em novas filiais: postos de trabalho, equipamentos de rede e telefonia IP.</li>
+            <li>Registos centrais de inventário e documentação do ciclo de vida do hardware, topologia de rede, atribuição de IP e videovigilância.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role current">
+        <div class="when">2022 – presente</div>
+        <div class="body">
+          <h3>Cofundador e responsável técnico</h3>
+          <p class="org"><span lang="en">Fixible IT</span>, Dhaka <span class="x-note">Em paralelo com o emprego a tempo inteiro</span></p>
+          <ul>
+            <li>Lancei a Fixible IT em 2022 e constituí-a como empresa com um sócio no final de 2023. Lidero todo o trabalho técnico e a prestação de serviços; o meu sócio gere as finanças, a logística e a equipa.</li>
+            <li>Desenvolvi o site da empresa, fixibleit.com, em Next.js, React e TypeScript, e um motor de sites reutilizável para sites de clientes.</li>
+            <li>Criei 10 fluxos em n8n auto-alojado (Ubuntu, atrás de um Cloudflare Tunnel), com um alerta para execuções falhadas.</li>
+            <li>Automatizei publicações diárias de texto, foto e vídeo numa página de Facebook e no YouTube, com monitorização das publicações e relatórios de estado por Telegram.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">Jul. 2018 – jan. 2020</div>
+        <div class="body">
+          <h3>IT Officer (Assistant IT Officer até jan. 2019)</h3>
+          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, Dhaka</p>
+          <ul>
+            <li>Suporte de primeira linha (L1/L2) para mais de 250 colaboradores: Windows, periféricos e software de escritório.</li>
+            <li>Implementação de postos: instalação do sistema, configuração de rede, antivírus e configuração de utilizadores.</li>
+            <li>Estabilidade da LAN e do Wi-Fi e inventário de equipamentos nas unidades de produção.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="cv-row"><a class="btn" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Descarregar CV completo (PDF)</a></p>
+  </div>
+</section>
+
+<!-- 10. Career & availability -->
+<section class="section x-sec" id="availability" aria-labelledby="cr-title">
+  <div class="wrap">
+    <header class="x-head">
+      <p class="x-kicker">Carreira</p>
+      <h2 id="cr-title">Carreira e disponibilidade</h2>
+      <p class="x-sub">Procuro uma função de suporte e operações de TI numa equipa internacional, de preferência com sites e automação. Disponível para me mudar para a Europa; é necessário patrocínio da autorização de trabalho.</p>
+    </header>
+    <div class="x-career">
+      <dl class="x-facts">
+        <div><dt>Funções pretendidas</dt><dd>Suporte e operações de TI, engenheiro de suporte de TI, operações de TI, suporte web e automação</dd></div>
+        <div><dt>Mudança de país</dt><dd>Europa, com patrocínio da autorização de trabalho</dd></div>
+        <div><dt>Localização</dt><dd>Dhaka, Bangladesh <span class="mono">GMT+6</span></dd></div>
+        <div><dt>Idiomas</dt><dd>Bengali (nativo), inglês (profissional)</dd></div>
+        <div><dt>Formação</dt><dd>Licenciatura em Teologia e Estudos Islâmicos, 2019</dd></div>
+      </dl>
+      <div class="x-career-side">
+        <h3>Formas de colaboração</h3>
+        <ol class="engage-list">
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h4>Emprego a tempo inteiro</h4><p>Funções de suporte e operações de TI, no Bangladesh ou no estrangeiro.</p></div></li>
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span><div><h4>Por projeto</h4><p>Um trabalho definido: atualização da rede, migração para o Microsoft 365, abertura de uma filial.</p></div></li>
+          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><div><h4>Suporte mensal</h4><p>Acompanhamento contínuo de TI para pequenos escritórios, no local em Dhaka ou à distância.</p></div></li>
+        </ol>
+        <div class="btns">
+          <a class="btn primary" href="../career/">Abrir a área de carreira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+    <h3 class="creds-title">Credenciais</h3>
+    <div class="creds">
+      <div class="cred">
+        <div><h4>Google IT Support Professional Certificate</h4><p>Resolução de problemas, redes, sistemas operativos, administração de sistemas e fundamentos de segurança informática.</p></div>
+        <div><span class="badge pro">Certificado profissional</span><p>Google, Coursera</p></div>
+        <div class="when">Set. 2026</div>
+        <div><a href="https://www.coursera.org/account/accomplishments/professional-cert/3IWOZXU2M3HX" rel="noopener">Verificar</a></div>
+      </div>
+      <div class="cred">
+        <div><h4>Curso CCNA 200-301</h4><p>Endereçamento IP e sub-redes, IPv4/IPv6, VLAN, encaminhamento, comutação e segurança de rede.</p></div>
+        <div><span class="badge train">Certificado de formação</span><p>Creative IT Institute</p></div>
+        <div class="when">Jan. 2023</div>
+        <div><a href="https://certificate.citsmp.com/?certificate_id=ECCNA-22020102" rel="noopener">Verificar</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -209,63 +313,8 @@
   </div>
 </section>
 
-<!-- 5. Professional experience -->
-<section class="section x-sec" id="experience" aria-labelledby="xp-title">
-  <div class="wrap">
-    <header class="x-head">
-      <p class="x-kicker">Experiência</p>
-      <h2 id="xp-title">Oito anos de trabalho prático em TI</h2>
-      <p class="x-sub">Ambientes industriais e de grupos empresariais no Bangladesh, do suporte de primeira linha à infraestrutura de vários locais.</p>
-    </header>
-    <ol class="timeline" data-more="Ver tudo" data-less="Ver menos">
-      <li class="role current">
-        <div class="when">Fev. 2020 – atualidade</div>
-        <div class="body">
-          <h3>Senior IT Officer (IT Officer até dez. 2024)</h3>
-          <p class="org"><span lang="en">MKR Group</span>, Dhaka</p>
-          <ul>
-            <li>Suporte L1/L3 para mais de 150 utilizadores em quatro escritórios regionais.</li>
-            <li>Administração do Microsoft 365 e do Active Directory: criação de contas, permissões de grupo e configuração de contas automatizada com PowerShell.</li>
-            <li>LAN/WAN multi-local com routers MikroTik e túneis VPN entre locais, mantendo 99,9% de disponibilidade da rede.</li>
-            <li>Políticas de segurança e acesso através de Política de Grupo, incluindo as definições de atualização dos postos.</li>
-            <li>Instalação e manutenção de 256 câmaras IP e NVR em seis locais.</li>
-            <li>Instalação completa de TI em novas filiais: postos de trabalho, equipamentos de rede e telefonia IP.</li>
-            <li>Registos centrais de inventário e documentação do ciclo de vida do hardware, topologia de rede, atribuição de IP e videovigilância.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="role current">
-        <div class="when">2022 – presente</div>
-        <div class="body">
-          <h3>Cofundador e responsável técnico</h3>
-          <p class="org"><span lang="en">Fixible IT</span>, Dhaka <span class="x-note">Em paralelo com o emprego a tempo inteiro</span></p>
-          <ul>
-            <li>Lancei a Fixible IT em 2022 e constituí-a como empresa com um sócio no final de 2023. Lidero todo o trabalho técnico e a prestação de serviços; o meu sócio gere as finanças, a logística e a equipa.</li>
-            <li>Desenvolvi o site da empresa, fixibleit.com, em Next.js, React e TypeScript, e um motor de sites reutilizável para sites de clientes.</li>
-            <li>Criei 10 fluxos em n8n auto-alojado (Ubuntu, atrás de um Cloudflare Tunnel), com um alerta para execuções falhadas.</li>
-            <li>Automatizei publicações diárias de texto, foto e vídeo numa página de Facebook e no YouTube, com monitorização das publicações e relatórios de estado por Telegram.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="role">
-        <div class="when">Jul. 2018 – jan. 2020</div>
-        <div class="body">
-          <h3>IT Officer (Assistant IT Officer até jan. 2019)</h3>
-          <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, Dhaka</p>
-          <ul>
-            <li>Suporte de primeira linha (L1/L2) para mais de 250 colaboradores: Windows, periféricos e software de escritório.</li>
-            <li>Implementação de postos: instalação do sistema, configuração de rede, antivírus e configuração de utilizadores.</li>
-            <li>Estabilidade da LAN e do Wi-Fi e inventário de equipamentos nas unidades de produção.</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-    <p class="cv-row"><a class="btn" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Descarregar CV completo (PDF)</a></p>
-  </div>
-</section>
-
 <!-- 6. Featured projects -->
-<section class="section x-sec x-alt" id="projects" aria-labelledby="proj-title">
+<section class="section x-sec" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
     <header class="x-head">
       <p class="x-kicker">Projetos</p>
@@ -355,6 +404,7 @@
     <div class="x-works" data-deck>
       <a class="x-work x-work-lead" href="../projects/client-work/#mns-int-clothing" data-rv>
         <img src="../assets/img/work/mns-int-clothing.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">MNS Int. Clothing Ltd.</h4>
           <p>Identidade de marca, site de 30 páginas e perfil corporativo para uma empresa de compras de vestuário.</p>
@@ -363,6 +413,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#salman-print-media" data-rv>
         <img src="../assets/img/work/salman-print-media.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Salman Print Media</h4>
           <p>Site, trabalho de logótipo e um pacote para redes sociais para uma empresa de impressão e embalagem em Daca.</p>
@@ -371,6 +422,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#krkm" data-rv>
         <img src="../assets/img/work/krkm.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Khalilur Rahman Kamil Madrasah</h4>
           <p>Site bilingue para uma madraça fundada em 1942, desenvolvido a partir do design do cliente e publicado com SSL.</p>
@@ -379,6 +431,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#alif-embroidery" data-rv>
         <img src="../assets/img/work/alif-embroidery.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Alif Embroidery Village Ltd.</h4>
           <p>Nova página inicial para um fabricante exportador de bordados e vestuário, desenvolvida em Next.js com o Fixible Web Engine.</p>
@@ -387,6 +440,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#english-hero" data-rv>
         <img src="../assets/img/work/english-hero.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">English Hero</h4>
           <p>Site de marketing com peças de letras em 3D para um curso infantil de leitura em inglês.</p>
@@ -395,6 +449,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#carnation" data-rv>
         <img src="../assets/img/work/carnation.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Carnation</h4>
           <p>Site de marca com várias páginas para um negócio de compra e venda de automóveis.</p>
@@ -403,6 +458,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#modina-design" data-rv>
         <img src="../assets/img/work/modina-design.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Modina Design &amp; Dry Process</h4>
           <p>Pacote de logótipos, perfil da empresa e site de uma página para uma unidade de lavagem de vestuário.</p>
@@ -411,6 +467,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#sf-bike-shed" data-rv>
         <img src="../assets/img/work/sf-bike-shed.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">SF Bike Shed</h4>
           <p>Site de demonstração para uma oficina de motos: marcação de serviço, pesquisa de peças e uma mota em 3D.</p>
@@ -419,6 +476,7 @@
       </a>
       <a class="x-work" href="../projects/client-work/#habib-telecom" data-rv>
         <img src="../assets/img/work/habib-telecom.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="x-work-body">
           <h4 lang="en">Habib Telecom</h4>
           <p>Loja online de demonstração, em bengali e inglês, para uma loja de telemóveis, com encomendas por WhatsApp.</p>
@@ -526,7 +584,8 @@
     <div class="x-fx-foot">
       <p><b lang="en">Fixible IT</b> · Cofundador e responsável técnico · 2022 – presente</p>
       <div class="btns">
-        <a class="btn primary" href="https://fixibleit.com/" rel="noopener">Visitar fixibleit.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        <a class="btn primary" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Entrar em contacto</a>
+        <a class="btn" href="https://fixibleit.com/" rel="noopener">Visitar fixibleit.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         <a class="btn" href="https://fixibleit.com/about/" rel="noopener">Perfil da empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
       </div>
     </div>
@@ -569,7 +628,7 @@
           </div>
           <figcaption id="scene-cap" class="scene-note">Topologia ilustrativa para explicação. Não representa a rede de nenhum empregador. Passe o cursor ou toque num dispositivo para ver a sua função.</figcaption>
         </figure>
-    <div class="lab-shell" id="lab-app">
+    <div class="lab-shell" id="lab-app" data-clamp="31rem" data-more="Ver tudo" data-less="Ver menos">
       <div class="lab-tabs" role="tablist" aria-label="Temas do laboratório" id="lab-tabs"></div>
       <div class="lab-stage" id="lab-stage" role="tabpanel" tabindex="0" aria-live="polite">
         <noscript><p style="padding:1.5rem">O laboratório interativo precisa de JavaScript.</p></noscript>
@@ -591,9 +650,8 @@
   </div>
 </section>
 
-
 <!-- Device explorer: exploded views (v4.5) -->
-<section class="section dx band-dark" id="explorer" aria-labelledby="dx-title">
+<section class="section dx band-dark" id="explorer" data-fold="Abrir" aria-labelledby="dx-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="dx-title">Explorador de equipamentos: veja o hardware por dentro</h2>
@@ -617,9 +675,8 @@
   </div>
 </section>
 
-
 <!-- Server rack: scroll-driven 3D walkthrough -->
-<section class="section rack band-dark" id="rack" aria-labelledby="rk-title">
+<section class="section rack band-dark" id="rack" data-fold="Abrir" aria-labelledby="rk-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="rk-title">Dentro de um bastidor de servidores</h2>
@@ -641,54 +698,6 @@
         <li><span class="rk-u">U2–U3</span><h3>UPS (energia de reserva)</h3><p>Mantém tudo a funcionar em cortes curtos e desliga os sistemas em segurança nos longos.</p></li>
         <li class="rk-end"><span class="rk-u">01001001 01010100</span><h3>No fundo: uns e zeros</h3><p>Cada e-mail, ficheiro e imagem de vídeo que passa pelo bastidor é, no fim, informação binária. Continue a deslizar e veja-o desfazer-se.</p></li>
       </ol>
-    </div>
-  </div>
-</section>
-
-
-<!-- 10. Career & availability -->
-<section class="section x-sec x-alt" id="availability" aria-labelledby="cr-title">
-  <div class="wrap">
-    <header class="x-head">
-      <p class="x-kicker">Carreira</p>
-      <h2 id="cr-title">Carreira e disponibilidade</h2>
-      <p class="x-sub">Procuro uma função de suporte e operações de TI numa equipa internacional, de preferência com sites e automação. Disponível para me mudar para a Europa; é necessário patrocínio da autorização de trabalho.</p>
-    </header>
-    <div class="x-career">
-      <dl class="x-facts">
-        <div><dt>Funções pretendidas</dt><dd>Suporte e operações de TI, engenheiro de suporte de TI, operações de TI, suporte web e automação</dd></div>
-        <div><dt>Mudança de país</dt><dd>Europa, com patrocínio da autorização de trabalho</dd></div>
-        <div><dt>Localização</dt><dd>Dhaka, Bangladesh <span class="mono">GMT+6</span></dd></div>
-        <div><dt>Idiomas</dt><dd>Bengali (nativo), inglês (profissional)</dd></div>
-        <div><dt>Formação</dt><dd>Licenciatura em Teologia e Estudos Islâmicos, 2019</dd></div>
-      </dl>
-      <div class="x-career-side">
-        <h3>Formas de colaboração</h3>
-        <ol class="engage-list">
-          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div><h4>Emprego a tempo inteiro</h4><p>Funções de suporte e operações de TI, no Bangladesh ou no estrangeiro.</p></div></li>
-          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span><div><h4>Por projeto</h4><p>Um trabalho definido: atualização da rede, migração para o Microsoft 365, abertura de uma filial.</p></div></li>
-          <li><span class="engage-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><div><h4>Suporte mensal</h4><p>Acompanhamento contínuo de TI para pequenos escritórios, no local em Dhaka ou à distância.</p></div></li>
-        </ol>
-        <div class="btns">
-          <a class="btn primary" href="../career/">Abrir a área de carreira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> CV (PDF)</a>
-        </div>
-      </div>
-    </div>
-    <h3 class="creds-title">Credenciais</h3>
-    <div class="creds">
-      <div class="cred">
-        <div><h4>Google IT Support Professional Certificate</h4><p>Resolução de problemas, redes, sistemas operativos, administração de sistemas e fundamentos de segurança informática.</p></div>
-        <div><span class="badge pro">Certificado profissional</span><p>Google, Coursera</p></div>
-        <div class="when">Set. 2026</div>
-        <div><a href="https://www.coursera.org/account/accomplishments/professional-cert/3IWOZXU2M3HX" rel="noopener">Verificar</a></div>
-      </div>
-      <div class="cred">
-        <div><h4>Curso CCNA 200-301</h4><p>Endereçamento IP e sub-redes, IPv4/IPv6, VLAN, encaminhamento, comutação e segurança de rede.</p></div>
-        <div><span class="badge train">Certificado de formação</span><p>Creative IT Institute</p></div>
-        <div class="when">Jan. 2023</div>
-        <div><a href="https://certificate.citsmp.com/?certificate_id=ECCNA-22020102" rel="noopener">Verificar</a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -725,7 +734,6 @@
     </div>
   </div>
 </section>
-
 
 <!-- 12. Contact -->
 <!-- Contact -->
@@ -764,7 +772,6 @@
     </form>
   </div>
 </section>
-
 
 <a class="fab" id="fab" href="#contact" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Entrar em contacto</span></a>
 
@@ -820,7 +827,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../assets/js/site.js?v=7.0.0" defer></script>
 <script src="../assets/js/v7.js?v=7.0.0" defer></script>
-<script src="../assets/js/story.js?v=7.0.0" defer></script>
+<script src="../assets/js/story.js?v=7.0.0" defer onerror="document.documentElement.classList.remove('motion')"></script>
 <script src="../assets/js/scene.js?v=7.0.0" defer></script>
 <script src="../assets/js/lab-data.js?v=7.0.0" defer></script>
 <script src="../assets/js/lab.js?v=7.0.0" defer></script>
