@@ -30,13 +30,13 @@ Services are an accordion, long duty lists open on request.
 - `env(safe-area-inset-bottom)` stays out of layout heights: it changes when a phone's toolbar hides.
 
 **Second round, after two independent reviews.** Order is now story, about, experience, availability, expertise, projects,
-labs, contact, because recruiters found the availability facts 21 screens down. On phones the Device Explorer and the rack
-open on request (or when a link points at them), long texts open with "Show all", and the menu carries the CV. On wide
+labs, contact, because recruiters found the availability facts 21 screens down. The Device Explorer and the rack open
+on request (or when a link points at them). On phones long texts open with "Show all" and the menu carries the CV. On wide
 screens the contact button moved into the header and nothing floats over the text.
 
 **Third round: weight.** Hossain found it too light, so a design review and a design check followed. Section headlines are
 now Archivo 700 in one voice; Newsreader stays for the hero sentence and the About paragraph. Experience is one full-screen
-slab per job led by its year, Career & availability is one teal field, the About quote fills a cobalt screen, Services is a
+slab per job led by its year, Career & availability is one teal field led by the target roles, the About quote sits on cobalt, Services is a
 giant index. Projects, About's opening and the Knowledge Hub stay on calm paper so the heavy moments land.
 - Year slabs are sticky. A keyboard user can focus something in a slab that lies under the next one, so `v7.js` scrolls to
   the place where that job is on top.
@@ -48,5 +48,5 @@ giant index. Projects, About's opening and the Knowledge Hub stay on calm paper 
 **Research.** The Refero subscription was inactive, so no Refero reference was used.
 
 **Measured** (Lighthouse, simulated slow phone; v6 live, v7 on a local compressed server): home 97 -> 97-98, Bengali
-86 -> 97, desktop 100 -> 100, accessibility 100. Phone length 39.8 -> 23.4 screens at 390 x 844, tap targets under 40 px
-62 -> 3. Checked in Chromium and in WebKit (Playwright on Windows), not on a physical iPhone.
+86 -> 92-97, desktop 100 -> 100, accessibility 100. Phone length 39.8 -> 25.6 screens at 390 x 844, tap targets under 40 px
+62 -> 2. Checked in Chromium and in WebKit (Playwright on Windows), not on a physical iPhone.

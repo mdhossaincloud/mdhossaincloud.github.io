@@ -271,7 +271,7 @@
     set(false); el.after(b);
   });
 
-  /* ---------- Labs stay folded on phones until someone wants them ---------- */
+  /* ---------- Labs stay folded until someone wants them ---------- */
   d.querySelectorAll('[data-fold]').forEach((sec) => {
     const wrap = sec.querySelector('.wrap'), head = wrap.querySelector('.section-head'), title = head.querySelector('h2');
     const b = d.createElement('button');
