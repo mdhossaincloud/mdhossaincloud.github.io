@@ -171,7 +171,7 @@ h3, h4 { font-family: var(--f-ui); font-stretch: 108%; font-weight: 650; letter-
 /* ---------- 2. Key achievements ---------- */
 .x-metrics { padding: var(--s8) 0; }
 .x-metrics h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
-.figures.x-figures { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; border-color: var(--ln); border-bottom: 0; }
+.figures.x-figures { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-color: var(--ln); border-bottom: 0; }
 .figures.x-figures > div { padding: var(--s5) var(--s4) 0 0; border-bottom: 0; }
 .figures.x-figures > div + div { padding-left: var(--s4); border-left: 1px solid var(--ln); }
 .figures.x-figures dt { font: 600 .7rem/1.3 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cy); margin-bottom: .7rem; }
@@ -188,6 +188,7 @@ h3, h4 { font-family: var(--f-ui); font-stretch: 108%; font-weight: 650; letter-
   .figures.x-figures > div { border-left: 0; padding-left: 0; border-top: 0; }
   .figures.x-figures > div:nth-child(2n) { border-left: 1px solid var(--ln); padding-left: var(--s4); }
   .figures.x-figures > div:nth-child(n + 3) { border-top: 1px solid var(--ln); }
+  .figures.x-figures > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ---------- 4. Expertise: four ruled columns ---------- */
