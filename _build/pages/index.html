@@ -30,7 +30,6 @@
     </div>
     <div class="v-more">
       <p class="lead">{{t:hero.lead}}</p>
-      <p class="x-hero-links"><a href="#projects">{{t:hero.cta.proj}} {{icon:arrow}}</a><a href="#contact">{{t:hero.cta2}} {{icon:arrow}}</a></p>
     </div>
     <dl class="v-facts">
       <div><dt>{{t:hero.now.k}}</dt><dd>{{t:role.mkr}}</dd></div>
@@ -68,7 +67,7 @@
       <p class="x-sub">{{t:xp.sub}}</p>
     </header>
     <ol class="timeline" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
-      <li class="role current">
+      <li class="role current" data-tone="#1d4ed8">
         <div class="when">{{t:xp.mkr.when}}</div>
         <div class="body">
           <h3>{{t:xp.mkr.title}}</h3>
@@ -84,7 +83,7 @@
           </ul>
         </div>
       </li>
-      <li class="role current">
+      <li class="role current" data-tone="#0a1020">
         <div class="when">{{t:xp.fx.when}}</div>
         <div class="body">
           <h3>{{t:role.fx}}</h3>
@@ -97,7 +96,7 @@
           </ul>
         </div>
       </li>
-      <li class="role">
+      <li class="role" data-tone="paper">
         <div class="when">{{t:xp.alif.when}}</div>
         <div class="body">
           <h3>{{t:xp.alif.title}}</h3>
@@ -115,7 +114,7 @@
 </section>
 
 <!-- 10. Career & availability -->
-<section class="section x-sec x-alt" id="availability" aria-labelledby="cr-title">
+<section class="section x-sec v-teal" id="availability" data-tone="#0d6470" aria-labelledby="cr-title">
   <div class="wrap">
     <header class="x-head">
       <p class="x-kicker">{{t:nav.career}}</p>
@@ -124,8 +123,8 @@
     </header>
     <div class="x-career">
       <dl class="x-facts">
-        <div><dt>{{t:cr.roles.k}}</dt><dd>{{t:cr.roles.v}}</dd></div>
         <div><dt>{{t:cr.reloc.k}}</dt><dd>{{t:cr.reloc.v}}</dd></div>
+        <div><dt>{{t:cr.roles.k}}</dt><dd>{{t:cr.roles.v}}</dd></div>
         <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}} <span class="mono">GMT+6</span></dd></div>
         <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
         <div><dt>{{t:about.f.edu.k}}</dt><dd>{{t:about.f.edu.v}}</dd></div>
@@ -174,9 +173,6 @@
         <p>{{t:about.p2}}</p>
         <p>{{t:about.p3}}</p>
       </div>
-      <blockquote class="philosophy">
-        <p>{{t:about.quote}}</p>
-      </blockquote>
       <dl class="mini-facts">
         <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}}</dd></div>
         <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
@@ -184,6 +180,7 @@
       </dl>
     </div>
   </div>
+  <blockquote class="v-quote" data-tone="#1d4ed8"><p>{{t:about.quote}}</p></blockquote>
 </section>
 
 <!-- 4. Core technical expertise -->

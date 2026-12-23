@@ -71,7 +71,7 @@ void main() {
   n.y += z * sin(uTilt.y) + sin(uT * 1.3 + n.x * .02) * 1.6;
   float a = aR.y * 6.2832 + m * 2.4;
   n += vec2(cos(a), sin(a)) * sin(m * 3.1416) * (30. + 190. * aR.x);
-  float loose = step(.95, aR.w);
+  float loose = step(.985, aR.w);
   n = mix(n, n * 1.35 + vec2(cos(th), sin(th * 1.3)) * 60., loose);
   pos = mix(pos, uC + n, g);
   pos = mix(pos, field, uOut * uOut);
@@ -84,7 +84,7 @@ void main() {
   vec3 pal = mix(L, D, smoothstep(uEdge - 24., uEdge + 24., pos.y));
   vec3 c = mix(aCol, pal, clamp(max(smoothstep(.15, .75, d), g), 0., 1.));
   float al = smoothstep(-.03, .05, uFront - f - aR.x * .06);
-  al *= mix(1., uSize < 2.3 ? .26 : .3, free * smoothstep(.45, .95, d));
+  al *= mix(1., uRes.x < 721. ? .26 : .3, free * smoothstep(.45, .95, d));
   /* at rest the lower edge frays softly and nothing drifts across the face */
   float calm = 1. - smoothstep(.3, .62, uFront);
   al *= mix(1., smoothstep(0., .13, f) * smoothstep(1., .9, aSrc.x) * smoothstep(0., .08, aSrc.x) * smoothstep(.34, .16, d), calm * (1. - g));
@@ -136,7 +136,7 @@ void main() { vec2 p = gl_PointCoord - .5; float a = vC.a * smoothstep(.5, .36, 
   const pause = () => new Promise((r) => setTimeout(r));
   async function sampleFigures() {
     const mine = ++run, next = [];
-    const maxW = (phone.matches ? W * 0.86 : nums[0].clientWidth * 0.95), maxH = Math.min(H * 0.36, nums[0].clientHeight * 0.8 || 999, phone.matches ? 220 : 360);
+    const maxW = (phone.matches ? W * 0.92 : nums[0].clientWidth * 0.95), maxH = Math.min(H * 0.46, nums[0].clientHeight * 0.86 || 999, phone.matches ? 300 : 460);
     for (const t of texts) {
       await pause();  /* one figure per task keeps the page responsive while it loads */
       if (mine !== run) return;
@@ -236,7 +236,7 @@ void main() { vec2 p = gl_PointCoord - .5; float a = vC.a * smoothstep(.5, .36, 
     gl.uniform2f(U.uC, W / 2 + (phone.matches ? 0 : b.left + b.width / 2 - W / 2), b.top + b.height / 2 - top);
     gl.uniform2f(U.uTilt, tx + Math.sin(t * 0.5) * 0.16, ty + Math.cos(t * 0.4) * 0.1);
     gl.uniform1f(U.uFront, front); gl.uniform1f(U.uG, gather); gl.uniform1f(U.uM, mixv); gl.uniform1f(U.uOut, out);
-    gl.uniform1f(U.uEdge, m.top - top); gl.uniform1f(U.uSize, phone.matches ? 2.1 : 2.5);
+    gl.uniform1f(U.uEdge, m.top - top); gl.uniform1f(U.uSize, (phone.matches ? 2.1 : 2.5) * (1 + 0.45 * gather));  /* packed figures read as solid */
     gl.uniform3f(U.uPtr, px, py - top, pz);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, draw);

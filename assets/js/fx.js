@@ -48,8 +48,8 @@
     /* ---------- 3. Staggered entrance for cards and rows below the fold ---------- */
     const GROUPS = [
       ['.svc-grid > li', true], ['.skill-grid > .skill-group', true],
-      ['.projects > .project', false], ['.engage-list > li', false],
-      ['.creds > .cred', false], ['.timeline > .role', false],
+      ['.projects > .project', false], 
+      
     ];
     const reveal = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -106,35 +106,9 @@
       }, { threshold: 0.4 });
       fio.observe(figs);
     }
-
-    /* ---------- 5. Experience timeline draws itself as you scroll ---------- */
-    const tl = d.querySelector('.timeline');
-    if (tl) {
-      const roles = [...tl.querySelectorAll('.role')];
-      /* its own element and layer: moving it touches nothing else on the page */
-      const fill = d.createElement('li');
-      fill.className = 'v-fill'; fill.setAttribute('role', 'presentation'); fill.setAttribute('aria-hidden', 'true');
-      tl.append(fill);
-      let near = true;
-      new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) update(); }, { rootMargin: '20% 0px' }).observe(tl);
-      let ticking = false, lastP = '';
-      const update = () => {
-        ticking = false;
-        if (!near) return;
-        const vh = innerHeight, r = tl.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height)).toFixed(3);
-        if (p === lastP) return;
-        lastP = p;
-        fill.style.transform = `scaleY(${p})`;
-        roles.forEach((ro) => ro.classList.toggle('passed', ro.getBoundingClientRect().top + 8 < vh * 0.62));
-      };
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-      addEventListener('resize', update);
-      update();
-    }
   }
 
-  /* ---------- 6. Floating contact button: after the hero, until the contact section ---------- */
+  /* ---------- 5. Floating contact button: after the hero, until the contact section ---------- */
   const fab = d.getElementById('fab');
   const contact = d.getElementById('contact');
   if (fab && contact) {

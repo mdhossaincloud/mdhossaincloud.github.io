@@ -21,11 +21,20 @@
 
   /* ---------- Header takes the tone of the band under it ---------- */
   const header = d.querySelector('.site-header');
-  const bands = [...d.querySelectorAll('.band-dark')].filter((b) => b.matches('section, footer'));
+  const bands = [...d.querySelectorAll('section.band-dark, footer.band-dark, [data-tone]')];
   if (header && bands.length) {
+    let was = '';
     jobs.push(() => {
       const y = header.offsetHeight / 2;
-      header.classList.toggle('band-dark', bands.some((b) => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+      let tone = '';
+      /* later in the page means on top: the year slabs slide over one another */
+      bands.forEach((b) => { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) tone = b.dataset.tone || 'dark'; });
+      if (tone === was) return;
+      was = tone;
+      const own = tone[0] === '#';
+      header.classList.toggle('band-dark', own || tone === 'dark');
+      header.classList.toggle('v-solid', own);
+      if (own) header.style.setProperty('--bg', tone); else header.style.removeProperty('--bg');
     });
   }
 
@@ -65,7 +74,7 @@
   /* ---------- Headlines rise word by word from behind a line ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('v-in'); } }), { rootMargin: '0px 0px -10% 0px' });
-    d.querySelectorAll('main h2, .x-subhead h3').forEach((h) => {
+    d.querySelectorAll('main h2, .x-subhead h3, .v-quote p').forEach((h) => {
       if (h.children.length || h.closest('.guide-body, .v-pin, .case') || h.getBoundingClientRect().top < innerHeight) return;
       const words = h.textContent.trim().split(/\s+/);
       h.textContent = '';
@@ -178,6 +187,48 @@
     });
   });
 
+  /* ---------- Experience: one full screen per job, led by its year ---------- */
+  const jobsList = [...d.querySelectorAll('.timeline > .role')];
+  if (jobsList.length) {
+    jobsList.forEach((r) => {
+      const y = r.querySelector('.when')?.textContent.match(/[\d\u09E6-\u09EF]{4}/);
+      if (!y) return;
+      const s = d.createElement('span');
+      s.className = 'v-year'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<span></span>';
+      s.firstChild.textContent = y[0]; r.prepend(s);
+    });
+    /* a slab taller than the screen scrolls to its end before it holds still */
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--h', `${e.target.offsetHeight}px`)));
+      jobsList.forEach((r) => ro.observe(r));
+    }
+    /* keyboard: a slab may lie under the next one, so go to the place where the focused job is on top */
+    const list = jobsList[0].parentElement;
+    list.addEventListener('focusin', (e) => {
+      const r = e.target.closest('.role');
+      if (!r || !e.target.matches(':focus-visible') || getComputedStyle(r).position !== 'sticky') return;
+      const before = jobsList.slice(0, jobsList.indexOf(r)).reduce((a, x) => a + x.offsetHeight, 0);
+      const inside = e.target.getBoundingClientRect().top - r.getBoundingClientRect().top;
+      const deeper = Math.min(Math.max(0, inside - innerHeight * 0.55), Math.max(0, r.offsetHeight - innerHeight));  /* further down, the next job covers it again */
+      scrollTo({ top: list.getBoundingClientRect().top + scrollY + before + deeper, behavior: 'instant' });
+    });
+    if (!reduce) {
+      jobs.push((vh) => {
+        if (jobsList[0].getBoundingClientRect().top > vh || jobsList[jobsList.length - 1].getBoundingClientRect().bottom < 0) return;
+        jobsList.forEach((r, i) => {
+          const n = jobsList[i + 1];
+          if (!n) return;
+          const v = clamp(1 - n.getBoundingClientRect().top / vh).toFixed(2);
+          if (r.dataset.d !== v) { r.dataset.d = v; r.style.setProperty('--d', v); }
+        });
+      });
+    }
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.add('v-in'); } }), { threshold: 0.12 });
+    d.querySelectorAll('.timeline > .role, .v-teal .x-facts').forEach((e) => { e.classList.add('v-wait'); seen.observe(e); });
+  }
+
   /* ---------- Experience: long duty lists open on request (phones) ---------- */
   const tl = d.querySelector('.timeline[data-more]');
   if (tl) {
@@ -222,7 +273,7 @@
 
   /* ---------- Cards lean towards the pointer ---------- */
   if (fine && !reduce) {
-    d.querySelectorAll('.x-proj, .x-cap-col, .x-div, .learn-card').forEach((c) => {
+    d.querySelectorAll('.x-proj, .x-cap-col, .learn-card').forEach((c) => {
       c.classList.add('v-tilt');
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
