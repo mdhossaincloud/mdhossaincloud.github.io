@@ -51,7 +51,7 @@ LANGS = [
     ("zh", "中文", "zh-Hans", "zh/"),
     ("bn", "বাংলা", "bn", "bn/"),
 ]
-NAV = ["about", "experience", "expertise", "projects", "services", "career", "insights", "contact"]
+NAV = ["experience", "about", "expertise", "projects", "services", "career", "insights", "contact"]
 PAGE_NAV = {"career": "career/"}  # nav entries that are pages, not sections of the home page
 
 DICTS = {code: json.loads((I18N / f"{code}.json").read_text(encoding="utf-8")) for code, *_ in LANGS}
