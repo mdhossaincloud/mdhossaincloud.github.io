@@ -4,55 +4,60 @@
   "title_key": "meta.title",
   "desc_key": "meta.description",
   "ogtype": "profile",
-  "scripts": ["scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js", "exec.js"]
+  "scripts": ["v7.js", "story.js", "scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js", "exec.js"]
 } -->
 <main id="main" class="x-home">
 
-<!-- 1. Hero: executive introduction -->
-<section class="x-hero" aria-labelledby="hero-title">
-  <div class="wrap x-hero-grid">
-    <div class="x-hero-copy">
+<!-- 1 + 2. The story: portrait -> signal -> figures. story.js draws it; without WebGL or with
+     reduced motion this is a normal hero followed by a normal grid of figures. -->
+<div class="v-story" id="v-story">
+<canvas class="v-gl" id="v-gl" aria-hidden="true"></canvas>
+
+<section class="x-hero v-hero" aria-labelledby="hero-title">
+  <div class="v-ghost" aria-hidden="true"><span>HOSSAIN</span></div>
+  <div class="wrap v-hero-grid">
+    <figure class="v-portrait" id="v-portrait">
+      <img src="{{root}}assets/img/hossain-cutout.webp" srcset="{{root}}assets/img/hossain-cutout-480.webp 480w, {{root}}assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 88vw, 44vw" alt="{{t:about.portraitalt}}" width="720" height="960" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="v-copy">
       <p class="x-eyebrow"><b>Md Hossain</b><span>{{t:hero.role}}</span></p>
       <h1 id="hero-title">{{t:hero.h1a}} <span>{{t:hero.h1b}}</span></h1>
-      <p class="lead">{{t:hero.lead}}</p>
       <div class="btns">
         <a class="btn primary big" href="#experience">{{t:hero.cta1}} {{icon:arrow}}</a>
-        <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} {{t:hero.cta.cv}}</a>
+        <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} <span class="v-wide">{{t:hero.cta.cv}}</span><span class="v-narrow">{{t:ui.cv}}</span></a>
       </div>
+    </div>
+    <div class="v-more">
+      <p class="lead">{{t:hero.lead}}</p>
       <p class="x-hero-links"><a href="#projects">{{t:hero.cta.proj}} {{icon:arrow}}</a><a href="#contact">{{t:hero.cta2}} {{icon:arrow}}</a></p>
       <p class="x-avail"><i aria-hidden="true"></i>{{t:hero.avail}}</p>
     </div>
-    <aside class="x-profile" aria-label="Md Hossain">
-      <figure>
-        <img src="{{root}}assets/img/hossain-portrait.jpg" alt="{{t:about.portraitalt}}" width="720" height="960" fetchpriority="high" decoding="async">
-        <figcaption><b>Md Hossain</b><span>{{t:ui.place}}</span></figcaption>
-      </figure>
-      <dl>
-        <div><dt>{{t:hero.now.k}}</dt><dd>{{t:role.mkr}}</dd></div>
-        <div><dt>{{t:hero.also.k}}</dt><dd>{{t:role.fx}}, <span lang="en">Fixible IT</span></dd></div>
-        <div><dt>{{t:spec.exp.k}}</dt><dd>{{t:spec.exp.v}}</dd></div>
-        <div><dt>{{t:spec.focus.k}}</dt><dd>{{t:spec.focus.v}}</dd></div>
-      </dl>
-    </aside>
+    <dl class="v-facts">
+      <div><dt>{{t:hero.now.k}}</dt><dd>{{t:role.mkr}}</dd></div>
+      <div><dt>{{t:hero.also.k}}</dt><dd>{{t:role.fx}}, <span lang="en">Fixible IT</span></dd></div>
+      <div><dt>{{t:spec.exp.k}}</dt><dd>{{t:spec.exp.v}}</dd></div>
+      <div><dt>{{t:spec.focus.k}}</dt><dd>{{t:spec.focus.v}}</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- 2. Key achievements: dark band -->
 <section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
-  <div class="wrap">
+  <div class="wrap v-pin">
+    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <header class="x-head x-head-row">
       <h2 id="ac-title">{{t:ac.title}}</h2>
       <p class="x-sub">{{t:ac.sub}}</p>
     </header>
-    <dl class="figures x-figures">
-      <div><dt>{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> {{t:ac.f1.v}}</dd></div>
-      <div><dt>{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> {{t:ac.f2.v}}</dd></div>
-      <div><dt>{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> {{t:ac.f5.v}}</dd></div>
-      <div><dt>{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> {{t:ac.f3.v}}</dd></div>
-      <div><dt>{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> {{t:ac.f6.v}}</dd></div>
+    <dl class="figures x-figures" id="v-figures">
+      <div><dt>{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> <span>{{t:ac.f1.v}}</span></dd></div>
+      <div><dt>{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> <span>{{t:ac.f2.v}}</span></dd></div>
+      <div><dt>{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> <span>{{t:ac.f5.v}}</span></dd></div>
+      <div><dt>{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> <span>{{t:ac.f3.v}}</span></dd></div>
+      <div><dt>{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> <span>{{t:ac.f6.v}}</span></dd></div>
     </dl>
   </div>
 </section>
+</div>
 
 <!-- 3. About -->
 <section class="section x-sec" id="about" aria-labelledby="about-title">
@@ -154,7 +159,7 @@
       <h2 id="xp-title">{{t:xp.title}}</h2>
       <p class="x-sub">{{t:xp.sub}}</p>
     </header>
-    <ol class="timeline">
+    <ol class="timeline" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
       <li class="role current">
         <div class="when">{{t:xp.mkr.when}}</div>
         <div class="body">
@@ -209,8 +214,9 @@
       <h2 id="proj-title">{{t:pj.title}}</h2>
       <p class="x-sub">{{t:pj.sub}}</p>
     </header>
-    <div class="x-projects">
+    <div class="x-projects" data-deck>
       <a class="x-proj x-proj-lead" href="{{root}}projects/fixible-it/" data-rv>
+        <span class="v-cover"><img src="{{root}}assets/img/work/fixible-it.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <p class="x-proj-role">{{t:pj.fx.role}}</p><h3 lang="en">Fixible IT</h3>
         <p>{{t:pj.fx}}</p>
@@ -218,7 +224,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj x-proj-wide" href="{{root}}projects/fixible-os/" data-rv>
-        <img class="x-proj-shot" src="{{root}}assets/img/work/fixible-os-dashboard.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="v-cover"><img src="{{root}}assets/img/work/fixible-os-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible OS</h3>
         <p>{{t:pj.os}}</p>
@@ -226,6 +232,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/hossain-onedesk/" data-rv>
+        <span class="v-cover"><img src="{{root}}assets/img/work/onedesk-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk</h3>
         <p>{{t:pj.od}}</p>
@@ -233,6 +240,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/onedesk-business/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true">{{art:ledger}}</span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Business</h3>
         <p>{{t:pj.ob}}</p>
@@ -240,6 +248,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/fixible-intelligent-agent/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true">{{art:agent}}</span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Intelligent Agent</h3>
         <p>{{t:pj.ia}}</p>
@@ -247,6 +256,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/onedesk-cheque-writer/" data-rv>
+        <span class="v-cover"><img src="{{root}}assets/img/work/cheque-write.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Cheque Writer</h3>
         <p>{{t:pj.cw}}</p>
@@ -254,6 +264,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/fixible-web-engine/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true">{{art:engine}}</span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Web Engine</h3>
         <p>{{t:pj.we}}</p>
@@ -261,6 +272,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}concepts/kashful/" data-rv>
+        <span class="v-cover"><img src="{{root}}assets/img/work/kashful-concept.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Kashful Diagnostic Centre</h3>
         <p>{{t:cs.k1}}</p>
@@ -268,6 +280,7 @@
         <span class="go" aria-hidden="true">{{icon:arrow}}</span>
       </a>
       <a class="x-proj" href="{{root}}projects/it-command-center/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true">{{art:rack}}</span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Personal IT Command Center</h3>
         <p>{{t:pj.cc}}</p>
@@ -276,13 +289,14 @@
       </a>
     </div>
 
+    <div class="v-travel" id="v-travel"><div class="v-travel-pin">
     <header class="x-subhead" id="client-work">
       <h3>{{t:cw.title}}</h3>
       <p>{{t:cw.sub}}</p>
     </header>
-    <div class="x-works">
+    <div class="x-works" data-deck>
       <a class="x-work x-work-lead" href="{{root}}projects/client-work/#mns-int-clothing" data-rv>
-        <img src="{{root}}assets/img/work/mns-int-clothing.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/mns-int-clothing.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">MNS Int. Clothing Ltd.</h4>
           <p>{{t:cw.k3}}</p>
@@ -290,7 +304,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#salman-print-media" data-rv>
-        <img src="{{root}}assets/img/work/salman-print-media.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/salman-print-media.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Salman Print Media</h4>
           <p>{{t:cw.k2}}</p>
@@ -298,7 +312,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#krkm" data-rv>
-        <img src="{{root}}assets/img/work/krkm.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/krkm.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Khalilur Rahman Kamil Madrasah</h4>
           <p>{{t:cw.k1}}</p>
@@ -306,7 +320,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#alif-embroidery" data-rv>
-        <img src="{{root}}assets/img/work/alif-embroidery.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/alif-embroidery.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Alif Embroidery Village Ltd.</h4>
           <p>{{t:cw.k9}}</p>
@@ -314,7 +328,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#english-hero" data-rv>
-        <img src="{{root}}assets/img/work/english-hero.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/english-hero.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">English Hero</h4>
           <p>{{t:cw.k4}}</p>
@@ -322,7 +336,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#carnation" data-rv>
-        <img src="{{root}}assets/img/work/carnation.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/carnation.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Carnation</h4>
           <p>{{t:cw.k5}}</p>
@@ -330,7 +344,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#modina-design" data-rv>
-        <img src="{{root}}assets/img/work/modina-design.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/modina-design.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Modina Design &amp; Dry Process</h4>
           <p>{{t:cw.k6}}</p>
@@ -338,7 +352,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#sf-bike-shed" data-rv>
-        <img src="{{root}}assets/img/work/sf-bike-shed.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/sf-bike-shed.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">SF Bike Shed</h4>
           <p>{{t:cw.k10}}</p>
@@ -346,7 +360,7 @@
         </div>
       </a>
       <a class="x-work" href="{{root}}projects/client-work/#habib-telecom" data-rv>
-        <img src="{{root}}assets/img/work/habib-telecom.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="{{root}}assets/img/work/habib-telecom.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Habib Telecom</h4>
           <p>{{t:cw.k11}}</p>
@@ -354,6 +368,7 @@
         </div>
       </a>
     </div>
+    </div></div>
     <p class="x-works-more"><a class="btn" href="{{root}}projects/client-work/">{{t:cw.all}} {{icon:arrow}}</a></p>
     <p class="src-note">{{icon:code}}<span>{{t:pj.src}}</span></p>
   </div>
@@ -378,7 +393,7 @@
       <p class="x-pipe-err" data-step="5" aria-hidden="true"><i></i><small>{{t:we.n.err}}</small><b lang="en">n8n error workflow → Telegram</b></p>
       <figcaption id="pipe-cap" class="scene-note">{{t:we.note}}</figcaption>
     </figure>
-    <ul class="x-show-grid">
+    <ul class="x-show-grid" data-deck>
       <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:cloud}}</span><h3>{{t:we.c1.t}}</h3><p>{{t:we.c1.d}}</p><a href="{{root}}projects/fixible-intelligent-agent/" lang="en">Fixible Intelligent Agent {{icon:arrow}}</a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:code}}</span><h3>{{t:we.c2.t}}</h3><p>{{t:we.c2.d}}</p><a href="{{root}}projects/fixible-web-engine/" lang="en">Fixible Web Engine {{icon:arrow}}</a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true">{{icon:check}}</span><h3>{{t:we.c3.t}}</h3><p>{{t:we.c3.d}}</p><a href="{{root}}projects/it-command-center/" lang="en">Personal IT Command Center {{icon:arrow}}</a></li>
@@ -394,7 +409,7 @@
       <h2 id="sv-title">{{t:sv.title}}</h2>
       <p class="x-sub">{{t:sv.sub}}</p>
     </header>
-    <ol class="x-divs">
+    <ol class="x-divs" data-acc>
       <li class="x-div" data-rv>
         <span class="x-div-n" aria-hidden="true">01</span>
         <h3>{{t:fx.d1.t}}</h3>
@@ -508,7 +523,7 @@
     <div class="guides-row">
       <h3>{{t:in.guides}}</h3>
       <p class="en-note">{{t:in.guides.note}}</p>
-      <ul class="guide-cards">
+      <ul class="guide-cards" data-deck>
         <li><a href="{{root}}knowledge/microsoft-365-basics/" lang="en"><span>Microsoft 365</span><b>Microsoft 365 basics: what is inside and how it fits together</b></a></li>
         <li><a href="{{root}}knowledge/no-internet-troubleshooting/" lang="en"><span>IT troubleshooting</span><b>“The internet is down”: a step-by-step method</b></a></li>
         <li><a href="{{root}}knowledge/cctv-storage-planning/" lang="en"><span>IT infrastructure</span><b>How much storage does a CCTV system need? With a calculator</b></a></li>
@@ -628,7 +643,7 @@
       <p class="x-kicker">{{t:ui.hub}}</p>
       <h2 id="lr-title">{{t:lr.title}}</h2>
     </header>
-    <div class="learn-grid">
+    <div class="learn-grid" data-deck>
       <article class="learn-card">
         <span class="learn-ic" aria-hidden="true">{{icon:file}}</span>
         <p class="learn-k">{{t:lr.hub.k}}</p>

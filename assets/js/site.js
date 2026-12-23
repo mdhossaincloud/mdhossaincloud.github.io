@@ -26,10 +26,19 @@
   syncThemeBtn();
   themeBtn?.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try { localStorage.setItem('mh-theme', next); } catch (_) { /* storage unavailable */ }
-    syncThemeBtn();
-    window.dispatchEvent(new CustomEvent('themechange'));
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem('mh-theme', next); } catch (_) { /* storage unavailable */ }
+      syncThemeBtn();
+      window.dispatchEvent(new CustomEvent('themechange'));
+    };
+    if (!d.startViewTransition || reduce.matches) { apply(); return; }
+    /* the new theme opens as a circle from the button (v7.css) */
+    const r = themeBtn.getBoundingClientRect();
+    root.style.setProperty('--tx', `${r.left + r.width / 2}px`);
+    root.style.setProperty('--ty', `${r.top + r.height / 2}px`);
+    root.classList.add('v-theme');
+    d.startViewTransition(apply).finished.finally(() => root.classList.remove('v-theme'));
   });
 
   /* ---------- Mobile navigation ---------- */

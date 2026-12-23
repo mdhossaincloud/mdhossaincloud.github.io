@@ -16,6 +16,10 @@ Personal website of **Md Hossain**, IT Support & Operations Specialist in Dhaka,
 | `knowledge/index.html` | Knowledge Hub: learning paths, searchable library, IT glossary |
 | `knowledge/<slug>/` | Written guides, generated from `_build/articles/*.md` |
 | `404.html` | Not-found page (root-absolute paths) |
+| `assets/css/v7.css`, `assets/js/v7.js` | v7 layer: phone layout (bottom dock, sheets, swipe decks, stacked cards), pinned gallery on wide screens, headline reveal |
+| `assets/js/story.js` | Home page story in raw WebGL: the portrait turns into points that form the CV figures; plain type when WebGL will not start |
+| `_build/art.py` | Line-art covers for projects without a public screenshot |
+| `_build/DECISIONS.md` | Why the design is the way it is |
 | `assets/css/site.css` | Base design system and legacy components |
 | `assets/css/exec.css` | v6 layer: light executive theme by default, dark showcase bands (`.band-dark`), Newsreader display type, v6 components (`x-*`), Career Hub |
 | `assets/js/exec.js` | Scroll reveal and the automation pipeline walkthrough |

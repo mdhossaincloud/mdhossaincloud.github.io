@@ -1,4 +1,8 @@
 {
+  "ui.more": "显示全部",
+  "ui.less": "收起",
+  "ui.menu": "菜单",
+  "ui.quicknav": "快速导航",
   "meta.title": "Md Hossain | IT 支持与运维专员，孟加拉国达卡",
   "meta.description": "Md Hossain 是常驻达卡的 IT 支持与运维专员、Fixible IT 联合创始人，拥有 8 年以上企业 IT 经验，涵盖 Microsoft 365、Active Directory、MikroTik 网络和 IP 视频监控，并从事 Web 开发与 AI 自动化。",
   "ui.skip": "跳到正文",
@@ -134,7 +138,7 @@
   "pj.cw": "用于打印孟加拉国银行支票并管理办公室支票流程的 Windows 应用。",
   "pj.cw.s": "已上线",
   "pj.cc": "本网站：一个静态、轻量的 9 语言作品集，包含手工实现的 3D 网络视图、交互式实验室和 12 个免费 IT 工具。",
-  "pj.cc.s": "第 6 版，2026 年 12 月",
+  "pj.cc.s": "第 7 版，2026 年 12 月",
   "pj.ennote": "详细的案例研究以英文撰写。",
   "in.title": "知识：了解企业 IT 如何运作",
   "in.sub": "以交互方式讲解日常 IT 支持背后的网络与系统概念。选择一个主题，逐步浏览。讲解内容为英文。",

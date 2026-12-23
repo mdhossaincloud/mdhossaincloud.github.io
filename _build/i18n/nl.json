@@ -1,4 +1,8 @@
 {
+  "ui.more": "Alles tonen",
+  "ui.less": "Minder tonen",
+  "ui.menu": "Menu",
+  "ui.quicknav": "Snelle navigatie",
   "meta.title": "Md Hossain | Specialist IT-support en IT-operations, Dhaka, Bangladesh",
   "meta.description": "Md Hossain is specialist IT-support en IT-operations in Dhaka en medeoprichter van Fixible IT, met meer dan 8 jaar ervaring in zakelijke IT: Microsoft 365, Active Directory, MikroTik-netwerken en IP-camerabewaking, plus webontwikkeling en AI-automatisering.",
   "ui.skip": "Naar de inhoud",
@@ -134,7 +138,7 @@
   "pj.cw": "Windows-applicatie om cheques van Bengaalse banken te bedrukken en chequeprocessen op kantoor te beheren.",
   "pj.cw.s": "Live",
   "pj.cc": "Deze website: een statisch, lichtgewicht portfolio in 9 talen met een handgebouwde 3D-netwerkweergave, een interactief lab en 12 gratis IT-tools.",
-  "pj.cc.s": "Versie 6, december 2026",
+  "pj.cc.s": "Versie 7, december 2026",
   "pj.ennote": "Uitgebreide casestudy’s zijn in het Engels geschreven.",
   "in.title": "Kennis: zo werkt zakelijke IT",
   "in.sub": "Interactieve uitleg van de netwerk- en systeemconcepten achter dagelijkse IT-support. Kies een onderwerp en doorloop het stap voor stap. De uitleg is in het Engels.",

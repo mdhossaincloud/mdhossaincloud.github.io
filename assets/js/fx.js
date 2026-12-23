@@ -49,7 +49,7 @@
     const GROUPS = [
       ['.svc-grid > li', true], ['.skill-grid > .skill-group', true],
       ['.projects > .project', false], ['.engage-list > li', false],
-      ['.figures > div', false], ['.creds > .cred', false], ['.timeline > .role', false],
+      ['.creds > .cred', false], ['.timeline > .role', false],
     ];
     const reveal = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -97,7 +97,7 @@
         requestAnimationFrame(tick);
       }, delay);
     };
-    const figs = d.querySelector('.figures');
+    const figs = root.classList.contains('motion') && d.getElementById('v-gl') ? null : d.querySelector('.figures');  /* story.js draws them */
     if (figs) {
       const fio = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return;
@@ -111,12 +111,21 @@
     const tl = d.querySelector('.timeline');
     if (tl) {
       const roles = [...tl.querySelectorAll('.role')];
-      let ticking = false;
+      /* its own element and layer: moving it touches nothing else on the page */
+      const fill = d.createElement('li');
+      fill.className = 'v-fill'; fill.setAttribute('role', 'presentation'); fill.setAttribute('aria-hidden', 'true');
+      tl.append(fill);
+      let near = true;
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) update(); }, { rootMargin: '20% 0px' }).observe(tl);
+      let ticking = false, lastP = '';
       const update = () => {
         ticking = false;
+        if (!near) return;
         const vh = innerHeight, r = tl.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
-        tl.style.setProperty('--p', p.toFixed(3));
+        const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height)).toFixed(3);
+        if (p === lastP) return;
+        lastP = p;
+        fill.style.transform = `scaleY(${p})`;
         roles.forEach((ro) => ro.classList.toggle('passed', ro.getBoundingClientRect().top + 8 < vh * 0.62));
       };
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

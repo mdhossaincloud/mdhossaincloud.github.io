@@ -2,7 +2,7 @@
 <html lang="nl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md Hossain | Specialist IT-support en IT-operations, Dhaka, Bangladesh</title>
 <meta name="description" content="Md Hossain is specialist IT-support en IT-operations in Dhaka en medeoprichter van Fixible IT, met meer dan 8 jaar ervaring in zakelijke IT: Microsoft 365, Active Directory, MikroTik-netwerken en IP-camerabewaking, plus webontwikkeling en AI-automatisering.">
 <link rel="canonical" href="https://mdhossaincloud.github.io/nl/">
@@ -37,10 +37,11 @@
 <link rel="preload" href="../assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=6.0.0">
-<link rel="stylesheet" href="../assets/css/exec.css?v=6.0.0">
+<link rel="stylesheet" href="../assets/css/site.css?v=7.0.0">
+<link rel="stylesheet" href="../assets/css/exec.css?v=7.0.0">
+<link rel="stylesheet" href="../assets/css/v7.css?v=7.0.0">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
-(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+(function(){var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
 <script>window.I18N={"copied":"E-mailadres gekopieerd","copyfail":"Kopiëren mislukt. Het adres is ","step":"Stap {n} van {m}","prev":"Vorige stap","next":"Volgende stap","play":"Alle stappen afspelen","pause":"Pauze","mailsubject":"Vraag via de website","types":{"cloud":["Clouddiensten","Microsoft 365 en andere onlinediensten: e-mail, identiteit en bestanden, bereikbaar via internet."],"isp":["Internet / provider","Het openbare netwerk dat alle vestigingen verbindt. Hier draait het om verbindingskwaliteit en escalaties bij de provider."],"fw":["Firewall & edge-router","Filtert verkeer, doet NAT en beëindigt de site-to-site-VPN-tunnels."],"rt":["Filiaalrouter","Edge-router van MikroTik-klasse: internettoegang, routing en de VPN-tunnel naar het hoofdkantoor."],"sw":["Core-/accessswitch","Verbindt bekabelde apparaten en scheidt verkeer in VLAN’s."],"srv":["Server","Lokale diensten zoals bestandsshares, directory- of beheertools."],"ap":["Wifi-accesspoint","Draadloze dekking. Kanaalplanning en authenticatie bepalen hoe betrouwbaar het voelt."],"pc":["Werkplek","Waar de meeste support eindigt: inrichting, toegang, updates en probleemoplossing."],"cam":["IP-camera","Gevoed via Ethernet (PoE), stuurt beeld naar de NVR via een eigen VLAN."],"nvr":["NVR","Netwerkvideorecorder: neemt de camera’s op en bewaart beelden voor de vastgestelde periode."]},"sites":["Hoofdkantoor","Filiaal A","Filiaal B"],"vpn":"site-to-site-VPN","exTabs":"Kies een apparaat","exAssembled":"In elkaar","exExploded":"Uit elkaar","exBar":"Sleep om het apparaat uit elkaar te halen","exHint":"Sleep de balk om het apparaat uit elkaar te halen en beweeg over een onderdeel of tik erop om te zien wat het doet.","exWhat":"Wat het doet","exCheck":"Wat ik controleer","dx":{"router":{"name":"Router","short":"MikroTik-klasse","parts":{"base":{"n":"Behuizing en basisplaat","w":"De behuizing houdt alle printplaten op hun plek en voert warmte af. Veel routers gebruiken het metalen lichaam als passieve koellichaam.","k":"Ventilatie en montage. In een warme kast kijk ik eerst naar de temperatuur voordat ik de router de schuld geef."},"psu":{"n":"Voedingsingang en regelaars","w":"Zet de voeding (DC-adapter of PoE-in) om in de verschillende stabiele spanningen die CPU, geheugen en poorten nodig hebben.","k":"Ingangsspanning en adapter. Een falende voeding uit zich in willekeurige herstarts en meldingen als “power failure” in het log."},"pcb":{"n":"Moederbord (PCB)","w":"Het groene bord waarop alle chips zitten. Koperen banen vervoeren data tussen CPU, geheugen, switchchip en poorten.","k":"Wordt zelden ter plaatse aangepakt: een defect bord betekent meestal vervanging, dus houd ik een geteste configuratiebackup klaar."},"cpu":{"n":"CPU en koellichaam","w":"Draait het besturingssysteem en doet het rekenwerk: routing, NAT, firewallregels en VPN-versleuteling.","k":"De CPU-belasting. Op RouterOS: /system resource print. Hoge belasting komt vaak door firewallregels die het fast path overslaan."},"ram":{"n":"RAM en flashgeheugen","w":"RAM bevat de actieve verbindingstabel en de routes. Flash bewaart de firmware en de opgeslagen configuratie.","k":"Vrij geheugen en een recente export van de configuratie. Flash overleeft een stroomuitval, RAM niet."},"sw":{"n":"Switchchip","w":"Verplaatst frames tussen de LAN-poorten in hardware, zodat gewoon lokaal verkeer de CPU niet belast.","k":"VLAN- en bridge-instellingen. Staat hardware-offload uit, dan valt lokaal verkeer terug op de CPU en wordt het langzamer."},"eth":{"n":"Ethernetpoorten en magnetics","w":"RJ45-aansluitingen met scheidingstransformatoren. Ze onderhandelen over snelheid en duplex met wat er is aangesloten.","k":"Linkledjes, kabeltest en onderhandelde snelheid. Een verbinding die op 100 Mbps blijft hangen wijst meestal op een slechte kabel of krimp."},"cover":{"n":"Bovenkap en statusleds","w":"Sluit de behuizing af en toont voeding, link en activiteit met leds: de snelste gezondheidscheck die er is.","k":"Eerst het ledpatroon, vóór ik inlog. Constante link, knipperende activiteit, geen oranje waarschuwing."}}},"switch":{"name":"Beheerde PoE-switch","short":"LAN-kern","parts":{"base":{"n":"Rackbehuizing","w":"Een metalen behuizing van 19 inch die in het rack wordt geschroefd en de luchtstroom van voor naar achter leidt.","k":"Rackschroeven, vrije ventilatieopeningen en kabelontlasting. Geblokkeerde luchtstroom verkort de levensduur van een switch."},"psu":{"n":"Voeding en PoE-budget","w":"Zet netspanning om voor de elektronica en levert het PoE-budget dat alle gevoede poorten delen (camera's, telefoons, access points).","k":"Het PoE-budget. Eén camera meer dan het budget toelaat, zorgt dat poorten uitvallen of donker blijven."},"pcb":{"n":"Moederbord (PCB)","w":"Verbindt de switchchip, beheer-CPU, geheugen en alle poortschakelingen.","k":"Bordstoringen los je op met vervanging; de configuratiebackup is wat tijd bespaart."},"asic":{"n":"Switch-ASIC en koellichaam","w":"Stuurt frames door op lijnsnelheid en houdt de MAC-adrestabel bij, de lijst van welk apparaat achter welke poort zit.","k":"De MAC-tabel als een apparaat “verdwijnt”: tonen, de poort zoeken en dan kabel en VLAN controleren."},"cpu":{"n":"Beheer-CPU en flash","w":"Een kleine processor die de web- en opdrachtregelinterface, VLAN- en spanning-tree-logica draait. Hij stuurt zelf geen verkeer door.","k":"Configuratiebackup en firmwareversie. Een drukke beheer-CPU vertraagt de beheerpagina, niet het netwerk."},"sfp":{"n":"SFP+-uplinkpoorten","w":"Slots voor glasvezel- of direct-attach-modules, gebruikt voor snelle uplinks tussen switches of naar de router.","k":"Moduletype en lichtniveaus. Gemengde of niet-ondersteunde modules zijn een veelvoorkomende oorzaak van “no link”."},"ports":{"n":"RJ45 PoE-poorten","w":"Koperen poorten die data voeren en, op PoE-poorten, ook stroom voor gevoede apparaten via dezelfde kabel.","k":"Poortstatus, snelheid, PoE-verbruik en fouten. Oplopende CRC-fouten wijzen op een slechte kabel."},"cover":{"n":"Bovenkap en ventilatieopeningen","w":"Beschermt het bord en stuurt de luchtstroom; de leds op het voorpaneel geven de poortstatus weer.","k":"Oranje leds op een poort, of een hele rij donker, vertellen me waar ik moet beginnen voordat ik de webpagina open."}}},"ap":{"name":"Wi-Fi-access point","short":"Draadloos","parts":{"mount":{"n":"Montageplaat","w":"Bevestigt het toestel aan plafond of muur en bepaalt de hoogte, wat voor het bereik net zo belangrijk is als de instellingen.","k":"Hoog en centraal monteren, uit de buurt van metaal. Bereikproblemen zijn vaak plaatsingsproblemen."},"pd":{"n":"PoE-ingang en voedingsregeling","w":"Ontvangt stroom en data via één netwerkkabel en zet die om voor de radio's en de processor.","k":"De PoE-klasse van de switchpoort en de kabellengte. Zwakke PoE zorgt dat radio's terugschakelen of herstarten."},"pcb":{"n":"Moederbord (PCB)","w":"Draagt de processor, de radio's en de bekabelde Ethernetverbinding.","k":"Firmwareversie en uptime; frequente herstarts zijn meestal terug te voeren op voeding of firmware."},"soc":{"n":"SoC (controller-CPU)","w":"Draait de software van het access point: clientassociatie, roaming, VLAN-tagging en beveiliging.","k":"Het aantal verbonden clients. Te veel clients op één AP is een capaciteitsprobleem, geen signaalprobleem."},"radio":{"n":"Wi-Fi-radio's (2,4 en 5 GHz)","w":"Twee radio's: 2,4 GHz reikt verder door muren, 5 GHz is sneller op kortere afstand.","k":"Kanaal en signaalsterkte. Naburige netwerken op hetzelfde kanaal zijn de gebruikelijke oorzaak van traag Wi-Fi."},"ant":{"n":"Antennegroep","w":"Geprinte of interne antennes die bepalen waarheen het signaal gaat; een plafondtoestel straalt naar beneden.","k":"Oriëntatie en obstakels. Verberg het niet boven een metalen plafondplaat of in een kast."},"dome":{"n":"Kap en statusled","w":"De kunststof kap is doorlaatbaar voor radiogolven; de led toont de status opstarten, gereed en storing.","k":"De ledstatus, daarna hoe de controller het apparaat ziet."}}},"camera":{"name":"IP-camera","short":"Camerabewaking","parts":{"base":{"n":"Montagevoet en kabelingang","w":"Wordt aan plafond of muur bevestigd en voert de netwerkkabel naar binnen. Een afdichting houdt vocht tegen.","k":"Afdichting en kabelwartel. Water in de behuizing doodt meer buitencamera's dan wat dan ook."},"pcb":{"n":"Hoofdbord (SoC en geheugen)","w":"De processor comprimeert video (H.264 / H.265), draait de webserver en spreekt de netwerkprotocollen.","k":"De streaminstellingen. Bitrate en framerate bepalen zowel de beeldkwaliteit als hoeveel opslag je nodig hebt."},"sd":{"n":"microSD-slot","w":"Optionele lokale opname, een vangnet als het netwerk naar de recorder wegvalt.","k":"Staat van de kaart en schrijfduurzaamheid. Gebruik kaarten die geschikt zijn voor continu opnemen."},"sensor":{"n":"Beeldsensorbord","w":"Zet licht om in een digitaal beeld. Een grotere sensor vangt meer licht, wat 's nachts helpt.","k":"Beeldkwaliteit 's nachts en tegen heldere ramen (wide dynamic range)."},"lens":{"n":"Lenssamenstel","w":"Focust het beeld op de sensor. De brandpuntsafstand bepaalt het gezichtsveld: kort is wijd, lang is ingezoomd.","k":"Scherpte en gezichtsveld bij de installatie. Een vuile of beslagen lens lijkt op een camerastoring."},"ir":{"n":"Infrarood-leds","w":"Onzichtbaar licht waarmee de camera in het donker kan zien. De zwart-witte nachtmodus wordt geschakeld door een lichtsensor.","k":"Weerkaatsing van nabije muren of schittering in de koepel. Monteer uit de buurt van oppervlakken die IR terugkaatsen."},"dome":{"n":"Koepelkap","w":"Een heldere, slagvaste koepel die de lens beschermt en verbergt waarheen de camera kijkt.","k":"Krassen en condens. Schoonmaken hoort bij preventief onderhoud."}}},"pc":{"name":"Desktop-pc","short":"Werkstation","parts":{"case":{"n":"Behuizing en chassis","w":"Het stalen frame dat alle onderdelen draagt, de elektronica afschermt en de luchtstroom van de voorste ventilatoren naar achteren leidt.","k":"Stof. Een verstopt filter of een vuile ventilator is de meest voorkomende reden dat een kantoor-pc heet wordt en vertraagt."},"psu":{"n":"Voeding (PSU)","w":"Zet netspanning (AC) om in de lage gelijkspanningen die moederbord, schijven en videokaart gebruiken, en beschermt ze tegen pieken.","k":"Vermogensreserve en leeftijd. Een verouderende voeding veroorzaakt willekeurige uitval onder belasting."},"drive":{"n":"SSD / harde schijf","w":"Permanente opslag voor het besturingssysteem en bestanden. Een SSD heeft geen bewegende delen en start in seconden op.","k":"SMART-status en vrije ruimte. Een falende schijf waarschuwt eerst: trage starts, vastlopers, geklik."},"mobo":{"n":"Moederbord","w":"Het hoofdbord dat CPU, geheugen, opslag, grafische kaart en alle poorten verbindt.","k":"BIOS-versie en of het bord al het RAM en alle schijven ziet."},"cpu":{"n":"CPU en koeler","w":"De processor die elk programma uitvoert, met een koellichaam en ventilator die de warmte afvoeren.","k":"Temperatuur en koelpasta. Hoge temperaturen in rust betekenen meestal een losse koeler of uitgedroogde pasta."},"ram":{"n":"Geheugenmodules (RAM)","w":"Snel werkgeheugen voor geopende programma's. Meer RAM betekent meer tegelijk open voordat de pc vertraagt.","k":"Eerst de modules opnieuw plaatsen als de pc piept of niet start."},"gpu":{"n":"Grafische kaart","w":"Tekent het beeld op het scherm. Kantoor-pc's gebruiken vaak de in de CPU ingebouwde graphics in plaats van een aparte kaart.","k":"Beeldkabel en driver. Een zwart scherm terwijl de ventilatoren draaien wijst vaak op een loszittende kaart of monitoringang."},"lid":{"n":"Zijpaneel en ventilatoren","w":"Het afneembare paneel geeft toegang; ventilatoren zuigen koele lucht aan de voorkant naar binnen en blazen warme lucht achter uit.","k":"Vrije ruimte rond de behuizing. Een pc die tegen een muur of in een kast staat, oververhit."}}},"laptop":{"name":"Laptop","short":"Mobiel","parts":{"base":{"n":"Onderkant","w":"De onderkant bevat de rubberen voetjes en ventilatieroosters, en heeft op veel zakelijke modellen onderhoudsluikjes.","k":"Roosters op een zacht oppervlak veroorzaken oververhitting. Een hard bureau of een koelstandaard helpt."},"batt":{"n":"Accu","w":"Een lithium-ionpakket dat de laptop van stroom voorziet zonder stopcontact. Hij slijt door laadcycli.","k":"Het accugezondheidsrapport (powercfg /batteryreport). Een opgezwollen accu wordt direct vervangen."},"mobo":{"n":"Moederbord","w":"Eén compact bord draagt CPU, geheugen, poorten en draadloze onderdelen. Het is het duurste onderdeel om te vervangen.","k":"Testen met alleen de lader (accu verwijderd) om bordstoringen van accustoringen te onderscheiden."},"cpu":{"n":"CPU en koelventilator","w":"De processor en een kleine ventilator met een heatpipe die de warmte naar de roosters brengt.","k":"Ventilatorgeluid en temperatuur. Het schoonmaken van de ventilator herstelt de prestaties van veel oude laptops."},"ssd":{"n":"SSD en Wi-Fi-kaart","w":"De SSD slaat alles op; de kleine Wi-Fi-kaart maakt verbinding met draadloze netwerken.","k":"Schijfstatus, en het Wi-Fi-stuurprogramma als de laptop geen netwerken ziet."},"deck":{"n":"Toetsenbord en touchpad","w":"Het bovendek met toetsen, touchpad en polssteunen, met dunne lintkabels op het bord aangesloten.","k":"Gemorste drank. Meteen uitzetten, dan schoonmaken en laten drogen voordat je hem aanzet."},"lid":{"n":"Schermdeksel en scherm","w":"Het LCD-paneel met een webcam en antennes in de rand. Het scharnier voert de beeldkabel.","k":"Een gebarsten paneel of flikkering komt meestal door de schermkabel bij het scharnier, niet door het bord."}}},"phone":{"name":"Mobiele telefoon","short":"Smartphone","parts":{"back":{"n":"Achterkant","w":"Een achterkant van glas of kunststof. Bij veel telefoons zitten hier de NFC- en draadloze oplaadspoelen.","k":"Scheuren laten water door. Een hoesje en een schermbeschermer zijn het goedkoopste reparatieplan."},"batt":{"n":"Accu","w":"Een platte lithium-polymeercel die ongeveer de helft van het volume van de telefoon inneemt.","k":"De accustatus in de instellingen. Hitte en volledige ontlaadcycli laten hem het snelst slijten."},"pcb":{"n":"Moederbord","w":"Een piepklein bord, om de accu heen gevouwen, met de processor, het geheugen en de radio's.","k":"Vochtschade is zichtbaar aan een kleine indicator in de simlade."},"soc":{"n":"Chip (SoC) en modem","w":"Eén chip die CPU, graphics, AI-engine, het mobiele modem en de Wi-Fi-radio's combineert.","k":"Updates. Systeemupdates lossen de meeste klachten over snelheid en accuduur op."},"cam":{"n":"Cameramodule","w":"Lenzen, een kleine beeldsensor en een stabilisator. Telefooncamera's leunen sterk op softwareverwerking.","k":"Maak eerst de lens schoon; de meeste “wazige camera”-storingen zijn een vlek."},"disp":{"n":"Displaypaneel","w":"De OLED- of LCD-laag plus de aanraaksensor die je vinger leest.","k":"Spooktikken wijzen meestal op een beschadigde digitizer of een slechte schermbeschermer."},"glass":{"n":"Dekglas","w":"Gehard glas dat het scherm beschermt en de voorkant van de telefoon vormt.","k":"Gebruik een screenprotector van gehard glas en bewaar geen sleutels in dezelfde zak."}}},"server":{"name":"Rackserver","short":"Rekenkracht","parts":{"base":{"n":"Behuizing","w":"Een stalen 1U-behuizing die in het rack wordt geschroefd en koele lucht van de voorste ventilatoren naar achteren leidt.","k":"Pasvorm van de rails en vrije luchtstroom voor en achter. Geblokkeerde lucht verkort de levensduur van een server."},"psu":{"n":"Redundante voeding","w":"Zet netspanning om voor het bord. Servers hebben meestal twee voedingen, zodat er één kan uitvallen zonder downtime.","k":"Beide voedingen aan en op aparte stroomvoorzieningen (of een UPS)."},"drives":{"n":"Schijfbays","w":"Hot-swap-slots voor SSD's of harde schijven, meestal gegroepeerd in een RAID-set.","k":"Schijfledjes en RAID-status. Vervang een defecte schijf voordat er een tweede uitvalt."},"pcb":{"n":"Moederbord","w":"Draagt de CPU-sockets, geheugenslots, opslagcontroller en netwerkpoorten.","k":"Firmware- en BIOS-versie, en of al het geheugen en alle schijven worden gedetecteerd."},"cpu":{"n":"CPU en koellichaam","w":"De processor die elke dienst draait, met een gelamelleerd koellichaam dat de warmte aan de luchtstroom afgeeft.","k":"Temperatuur en belasting. Een hoge temperatuur in rust wijst op stof of uitgedroogde koelpasta."},"ram":{"n":"Geheugenmodules","w":"Snel werkgeheugen. Servers gebruiken foutcorrigerend (ECC) geheugen dat enkelbitsfouten herstelt.","k":"Geheugenfouten in het log. Een terugkerende fout wijst op één slechte module."},"cover":{"n":"Bovenkap en ventilatoren","w":"Sluit de behuizing af en draagt de ventilatorwand die lucht langs de hete onderdelen trekt.","k":"Ventilatorsnelheid en geluid. Een ventilator die stopt veroorzaakt binnen enkele minuten een thermische uitschakeling."}}},"nvr":{"name":"NVR-recorder","short":"Camera-opslag","parts":{"base":{"n":"Behuizing","w":"Een compacte metalen behuizing die de schijven en het bord bevat en tegen stof beschermt.","k":"Ventilatie. Een NVR in een gesloten kast oververhit en mist opnames."},"psu":{"n":"Voeding","w":"Voedt de schijven en het bord. Vaak een interne adapter met een kleine ventilator.","k":"Stabiele stroom of een UPS. Stroomuitval is de belangrijkste oorzaak van beschadigde opnames."},"disks":{"n":"Bewakingsschijven","w":"Harde schijven gemaakt voor constant schrijven, die de video van elke camera bewaren gedurende de bewaartermijn.","k":"Schijfstatus en vrije ruimte. Bewaardagen = schijfruimte ÷ dagelijkse opnamegrootte."},"pcb":{"n":"Moederbord","w":"Verbindt de videoprocessor, het geheugen en de PoE- of netwerkpoorten voor de camera's.","k":"De firmwareversie. Updates lossen veel afspeel- en cameracompatibiliteitsproblemen op."},"soc":{"n":"Videoprocessor","w":"Decodeert en neemt veel camerastreams tegelijk op en levert live beeld aan apps.","k":"CPU-belasting en de streaminstellingen. Te veel camera's met hoge bitrate overbelasten hem."},"cover":{"n":"Bovenkap en leds","w":"De leds aan de voorkant tonen voeding, netwerk en schijfactiviteit.","k":"Een knipperende schijfled betekent dat hij opneemt. Constant of uit is een reden om te onderzoeken."}}},"ups":{"name":"UPS","short":"Noodstroom","parts":{"base":{"n":"Behuizingsbasis","w":"De stevige basis die de zware accu's draagt.","k":"Plaats hem op een hard, vlak oppervlak met ruimte voor lucht eromheen."},"batt":{"n":"Accupakket","w":"Gesloten loodzuur- of lithiumcellen die apparaten draaiende houden tijdens een stroomstoring.","k":"De leeftijd van de accu's. Ze gaan drie tot vijf jaar mee; test de overbruggingstijd jaarlijks."},"inv":{"n":"Omvormerbord","w":"Zet de gelijkspanning van de accu weer om in schone wisselspanning en schakelt over in milliseconden.","k":"Het resultaat van de zelftest en eventuele overbelastingsalarmen."},"trans":{"n":"Transformator","w":"Verhoogt of verlaagt de spanning en egaliseert dalen en pieken in de voeding.","k":"Hitte en gezoem. Een hete, luide transformator betekent overbelasting."},"panel":{"n":"Displaypaneel","w":"Toont belasting, accuniveau en alarmen.","k":"Het belastingspercentage. Blijf onder ongeveer 80 procent voor reserve."},"cover":{"n":"Bovenkap","w":"Sluit alles in en voert warmte af.","k":"Houd de ventilatieopeningen vrij."}}},"printer":{"name":"Kantoorprinter","short":"Printen en scannen","parts":{"tray":{"n":"Papierlade en basis","w":"Bevat de stapel papier en voert één vel tegelijk in.","k":"Papiersoort en ladegeleiders. De meeste papierstoringen komen door verkeerd papier of een losse geleider."},"toner":{"n":"Tonercartridge","w":"Bevat het poeder dat op de pagina wordt gesmolten om de afdruk te maken.","k":"Het tonerniveau, en gebruik passende cartridges om strepen te voorkomen."},"fuser":{"n":"Fuser-eenheid","w":"Verwarmde rollen die de toner in het papier smelten.","k":"Uitgesmeerde afdrukken of kreuken wijzen op een versleten fuser. Laat hem afkoelen voordat je hem aanraakt."},"feed":{"n":"Invoerrollen","w":"Rubberen rollen die het papier uit de lade de machine in trekken.","k":"Maak verglaasde rollen schoon of vervang ze als hij twee vellen of geen enkel vel pakt."},"scan":{"n":"Scannerglas en documentinvoer","w":"Een glazen scannerplaat met automatische documentinvoer waarmee documenten worden gekopieerd en gescand.","k":"Maak het glas schoon. Strepen op elke kopie komen meestal door een vuil strookje."}}},"onu":{"name":"Glasvezelmodem (ONU)","short":"Provider-verbinding","parts":{"base":{"n":"Basis","w":"Draagt het bord en laat het toestel staan of aan de muur hangen.","k":"Houd hem koel en uit de buurt van de Wi-Fi van de router."},"pcb":{"n":"Moederbord","w":"Verbindt de optische module, de processor en de Ethernetpoorten.","k":"Herstart pas na het controleren van de lampjes; veel providers vergrendelen de configuratie."},"optic":{"n":"Optische module","w":"Zet lichtpulsen op de glasvezel om in elektrische data en weer terug.","k":"De PON- en LOS-lampjes. Een rood LOS-lampje betekent geen licht vanaf de straat: controleer de glasvezel."},"soc":{"n":"Processor","w":"Verzorgt de verbinding met de provider en geeft het verkeer door aan je router.","k":"De firmware wordt door de provider beheerd; meld aanhoudende storingen bij hen."},"cover":{"n":"Kap en leds","w":"De behuizing met leds voor voeding, PON, LOS en LAN.","k":"Lees eerst de leds: PON constant, LOS uit, LAN knipperend."}}}}};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mdhossaincloud.github.io/#person","name":"Md Hossain","alternateName":"Md. Hossain","url":"https://mdhossaincloud.github.io/","email":"mailto:mdhossain.cloud@gmail.com","jobTitle":"Senior IT Officer","worksFor":{"@type":"Organization","name":"MKR Group"},"affiliation":{"@type":"Organization","name":"Fixible IT","url":"https://fixibleit.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsLanguage":["bn","en"],"knowsAbout":["IT support","Systems administration","Network administration","Microsoft 365 administration","Active Directory","Group Policy","MikroTik","Site-to-site VPN","VLAN","IP CCTV and NVR","IT asset management","PowerShell","WordPress","WooCommerce"],"sameAs":["https://www.linkedin.com/in/mdhossain-cloud","https://github.com/mdhossaincloud"]},{"@type":"WebSite","@id":"https://mdhossaincloud.github.io/#website","url":"https://mdhossaincloud.github.io/","name":"Md Hossain","inLanguage":["en","de","fr","es","it","pt","nl","zh-Hans","bn"],"publisher":{"@id":"https://mdhossaincloud.github.io/#person"}},{"@type":"ProfilePage","url":"https://mdhossaincloud.github.io/nl/","inLanguage":"nl","mainEntity":{"@id":"https://mdhossaincloud.github.io/#person"}}]}</script>
 </head>
@@ -65,51 +66,56 @@
 </header>
 <main id="main" class="x-home">
 
-<!-- 1. Hero: executive introduction -->
-<section class="x-hero" aria-labelledby="hero-title">
-  <div class="wrap x-hero-grid">
-    <div class="x-hero-copy">
+<!-- 1 + 2. The story: portrait -> signal -> figures. story.js draws it; without WebGL or with
+     reduced motion this is a normal hero followed by a normal grid of figures. -->
+<div class="v-story" id="v-story">
+<canvas class="v-gl" id="v-gl" aria-hidden="true"></canvas>
+
+<section class="x-hero v-hero" aria-labelledby="hero-title">
+  <div class="v-ghost" aria-hidden="true"><span>HOSSAIN</span></div>
+  <div class="wrap v-hero-grid">
+    <figure class="v-portrait" id="v-portrait">
+      <img src="../assets/img/hossain-cutout.webp" srcset="../assets/img/hossain-cutout-480.webp 480w, ../assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 88vw, 44vw" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="v-copy">
       <p class="x-eyebrow"><b>Md Hossain</b><span>Specialist IT-support en IT-operations</span></p>
       <h1 id="hero-title">Betrouwbare IT bouwen. <span>Slimme digitale oplossingen maken.</span></h1>
-      <p class="lead">Specialist IT-support en IT-operations met meer dan 8 jaar ervaring in zakelijk IT-beheer, infrastructuur over meerdere vestigingen, Microsoft 365 en netwerken. Als medeoprichter en technisch leider van Fixible IT bouw ik daarnaast websites, bedrijfssoftware en AI-gestuurde automatisering.</p>
       <div class="btns">
         <a class="btn primary big" href="#experience">Bekijk mijn ervaring <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download mijn cv</a>
+        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span class="v-wide">Download mijn cv</span><span class="v-narrow">Cv (PDF)</span></a>
       </div>
+    </div>
+    <div class="v-more">
+      <p class="lead">Specialist IT-support en IT-operations met meer dan 8 jaar ervaring in zakelijk IT-beheer, infrastructuur over meerdere vestigingen, Microsoft 365 en netwerken. Als medeoprichter en technisch leider van Fixible IT bouw ik daarnaast websites, bedrijfssoftware en AI-gestuurde automatisering.</p>
       <p class="x-hero-links"><a href="#projects">Bekijk technische projecten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contact">Neem contact op <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <p class="x-avail"><i aria-hidden="true"></i>Bereid om binnen Europa te verhuizen. Sponsoring van een werkvergunning is nodig.</p>
     </div>
-    <aside class="x-profile" aria-label="Md Hossain">
-      <figure>
-        <img src="../assets/img/hossain-portrait.jpg" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
-        <figcaption><b>Md Hossain</b><span>Dhaka, Bangladesh</span></figcaption>
-      </figure>
-      <dl>
-        <div><dt>Huidige functie</dt><dd>Senior IT Officer, MKR Group</dd></div>
-        <div><dt>Daarnaast</dt><dd>Medeoprichter en technisch leider, <span lang="en">Fixible IT</span></dd></div>
-        <div><dt>Ervaring</dt><dd>8+ jaar in zakelijke IT</dd></div>
-        <div><dt>Focus</dt><dd>Microsoft 365, netwerken, automatisering</dd></div>
-      </dl>
-    </aside>
+    <dl class="v-facts">
+      <div><dt>Huidige functie</dt><dd>Senior IT Officer, MKR Group</dd></div>
+      <div><dt>Daarnaast</dt><dd>Medeoprichter en technisch leider, <span lang="en">Fixible IT</span></dd></div>
+      <div><dt>Ervaring</dt><dd>8+ jaar in zakelijke IT</dd></div>
+      <div><dt>Focus</dt><dd>Microsoft 365, netwerken, automatisering</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- 2. Key achievements: dark band -->
 <section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
-  <div class="wrap">
+  <div class="wrap v-pin">
+    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <header class="x-head x-head-row">
       <h2 id="ac-title">Belangrijkste resultaten</h2>
       <p class="x-sub">Cijfers uit mijn werk.</p>
     </header>
-    <dl class="figures x-figures">
-      <div><dt>Ervaring</dt><dd><b>8+</b> jaar in zakelijke IT</dd></div>
-      <div><dt>Ondersteunde gebruikers</dt><dd><b>150+</b> gebruikers op 4 regionale vestigingen</dd></div>
-      <div><dt>Betrouwbaarheid</dt><dd><b>99.9%</b> netwerkbeschikbaarheid over alle vestigingen</dd></div>
-      <div><dt>Camerabewaking</dt><dd><b>256</b> IP-camera’s op 6 locaties</dd></div>
-      <div><dt>Automatisering</dt><dd><b>10</b> workflows gebouwd op zelf gehoste n8n</dd></div>
+    <dl class="figures x-figures" id="v-figures">
+      <div><dt>Ervaring</dt><dd><b>8+</b> <span>jaar in zakelijke IT</span></dd></div>
+      <div><dt>Ondersteunde gebruikers</dt><dd><b>150+</b> <span>gebruikers op 4 regionale vestigingen</span></dd></div>
+      <div><dt>Betrouwbaarheid</dt><dd><b>99.9%</b> <span>netwerkbeschikbaarheid over alle vestigingen</span></dd></div>
+      <div><dt>Camerabewaking</dt><dd><b>256</b> <span>IP-camera’s op 6 locaties</span></dd></div>
+      <div><dt>Automatisering</dt><dd><b>10</b> <span>workflows gebouwd op zelf gehoste n8n</span></dd></div>
     </dl>
   </div>
 </section>
+</div>
 
 <!-- 3. About -->
 <section class="section x-sec" id="about" aria-labelledby="about-title">
@@ -211,7 +217,7 @@
       <h2 id="xp-title">Acht jaar praktisch IT-werk</h2>
       <p class="x-sub">Productie- en concernomgevingen in Bangladesh, van eerstelijnssupport tot infrastructuur voor meerdere vestigingen.</p>
     </header>
-    <ol class="timeline">
+    <ol class="timeline" data-more="Alles tonen" data-less="Minder tonen">
       <li class="role current">
         <div class="when">Feb. 2020 – heden</div>
         <div class="body">
@@ -266,8 +272,9 @@
       <h2 id="proj-title">Uitgelichte projecten</h2>
       <p class="x-sub">Producten en platforms die ik via Fixible IT en in mijn eigen tijd bouw, los van mijn dienstverband.</p>
     </header>
-    <div class="x-projects">
+    <div class="x-projects" data-deck>
       <a class="x-proj x-proj-lead" href="../projects/fixible-it/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/fixible-it.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <p class="x-proj-role">Medeoprichter, technisch leider</p><h3 lang="en">Fixible IT</h3>
         <p>Bedrijfswebsite en digitaal ecosysteem van een bureau voor digitale oplossingen met zes divisies.</p>
@@ -275,7 +282,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj x-proj-wide" href="../projects/fixible-os/" data-rv>
-        <img class="x-proj-shot" src="../assets/img/work/fixible-os-dashboard.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="v-cover"><img src="../assets/img/work/fixible-os-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible OS</h3>
         <p>Bedrijfsbesturingssysteem voor Fixible IT: CRM, offertes, facturatie, projecten, klantenportaal en een AI-commandocentrum. 79 datamodellen en ruim 660 geautomatiseerde tests.</p>
@@ -283,6 +290,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/hossain-onedesk/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/onedesk-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk</h3>
         <p>Windows-desktopapp voor IT-beheer: apparatenregister, helpdesk, netwerkinventaris en persoonlijke taken. Werkt offline.</p>
@@ -290,6 +298,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/onedesk-business/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path d="M10 0v200" opacity=".14"/><path d="M40 0v200" opacity=".14"/><path d="M70 0v200" opacity=".14"/><path d="M100 0v200" opacity=".14"/><path d="M130 0v200" opacity=".14"/><path d="M160 0v200" opacity=".14"/><path d="M190 0v200" opacity=".14"/><path d="M220 0v200" opacity=".14"/><path d="M250 0v200" opacity=".14"/><path d="M280 0v200" opacity=".14"/><path d="M310 0v200" opacity=".14"/><rect x="114" y="18" width="92" height="172" rx="14" class="a-fill"/><path d="M148 27h24"/><rect class="a-bar" style="--i:0" x="130" y="66" width="8" height="10"/><rect class="a-bar" style="--i:1" x="143" y="58" width="8" height="18"/><rect class="a-bar" style="--i:2" x="156" y="62" width="8" height="14"/><rect class="a-bar" style="--i:3" x="169" y="51" width="8" height="25"/><rect class="a-bar" style="--i:4" x="182" y="45" width="8" height="31"/><path d="M132 92h30M172 92h16" opacity="0.90"/><path d="M132 104h30M172 104h16" opacity="0.77"/><path d="M132 116h30M172 116h16" opacity="0.64"/><path d="M132 128h30M172 128h16" opacity="0.51"/><path d="M132 140h30M172 140h16" opacity="0.38"/><rect x="130" y="158" width="60" height="18" rx="9" class="a-live"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Business</h3>
         <p>Offline-first Android-app voor voorraadbeheer en dubbel boekhouden voor winkels, in het Bengaals en Engels.</p>
@@ -297,6 +306,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/fixible-intelligent-agent/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><circle cx="160" cy="100" r="30" opacity="1"/><circle cx="160" cy="100" r="48" opacity="0.5"/><circle cx="160" cy="100" r="70" opacity="0.28"/><circle cx="160" cy="100" r="96" opacity="0.16"/><path class="a-flow" d="M-10 150C50 150 60 100 130 100M190 100c70 0 70-55 140-55"/><rect x="38" y="120" width="46" height="30" rx="8" class="a-fill"/><path d="M48 131h26M48 139h16"/><rect x="236" y="48" width="52" height="30" rx="8" class="a-fill"/><path d="M246 59h32M246 67h20"/><circle cx="160" cy="100" r="19" class="a-fill"/><path class="a-live" d="M151 100l6 6 12-13"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Intelligent Agent</h3>
         <p>AI-assistent in Telegram op zelf gehoste n8n en Claude, met gespreksgeheugen en koppelingen met Google Agenda en Sheets.</p>
@@ -304,6 +314,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/onedesk-cheque-writer/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/cheque-write.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Cheque Writer</h3>
         <p>Windows-applicatie om cheques van Bengaalse banken te bedrukken en chequeprocessen op kantoor te beheren.</p>
@@ -311,6 +322,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/fixible-web-engine/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path d="M20 0v200" opacity=".14"/><path d="M40 0v200" opacity=".14"/><path d="M60 0v200" opacity=".14"/><path d="M80 0v200" opacity=".14"/><path d="M100 0v200" opacity=".14"/><path d="M120 0v200" opacity=".14"/><path d="M140 0v200" opacity=".14"/><path d="M160 0v200" opacity=".14"/><path d="M180 0v200" opacity=".14"/><path d="M200 0v200" opacity=".14"/><path d="M220 0v200" opacity=".14"/><path d="M240 0v200" opacity=".14"/><path d="M260 0v200" opacity=".14"/><path d="M280 0v200" opacity=".14"/><path d="M300 0v200" opacity=".14"/><path d="M0 20h320" opacity=".14"/><path d="M0 40h320" opacity=".14"/><path d="M0 60h320" opacity=".14"/><path d="M0 80h320" opacity=".14"/><path d="M0 100h320" opacity=".14"/><path d="M0 120h320" opacity=".14"/><path d="M0 140h320" opacity=".14"/><path d="M0 160h320" opacity=".14"/><path d="M0 180h320" opacity=".14"/><rect class="a-block" style="--i:0" x="70" y="34" width="180" height="44" rx="4"/><rect class="a-block" style="--i:1" x="70" y="86" width="84" height="62" rx="4"/><rect class="a-block" style="--i:2" x="162" y="86" width="88" height="28" rx="4"/><rect class="a-block" style="--i:3" x="162" y="122" width="40" height="26" rx="4"/><rect class="a-block" style="--i:4" x="210" y="122" width="40" height="26" rx="4"/><rect class="a-block" style="--i:5" x="70" y="156" width="180" height="16" rx="4"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Web Engine</h3>
         <p>Herbruikbare engine in Next.js, React en TypeScript voor klantensites, met geautomatiseerde visuele en prestatiecontroles.</p>
@@ -318,6 +330,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../concepts/kashful/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/kashful-concept.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Kashful Diagnostic Centre</h3>
         <p>Website van een diagnostisch centrum in het Engels en Bengaals: diensten, stappen van het bezoek, spreekuren en een formulier voor afspraakverzoeken.</p>
@@ -325,21 +338,23 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/it-command-center/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path class="a-fill" d="M160 14l68 26-68 26-68-26z"/><path class="a-fill" d="M92 44l68 26v14l-68-26z"/><path class="a-fill" d="M160 70l68-26v14l-68 26z"/><path class="a-led" style="--i:0" d="M102 55l10 4M172 71l26-10"/><path class="a-fill" d="M92 64l68 26v14l-68-26z"/><path class="a-fill" d="M160 90l68-26v14l-68 26z"/><path class="a-led" style="--i:1" d="M102 75l10 4M172 91l26-10"/><path class="a-fill" d="M92 84l68 26v24l-68-26z"/><path class="a-fill" d="M160 110l68-26v24l-68 26z"/><path class="a-led" style="--i:2" d="M102 95l10 4M172 111l26-10"/><path class="a-fill" d="M92 114l68 26v24l-68-26z"/><path class="a-fill" d="M160 140l68-26v24l-68 26z"/><path class="a-led" style="--i:3" d="M102 125l10 4M172 141l26-10"/><path class="a-fill" d="M92 144l68 26v14l-68-26z"/><path class="a-fill" d="M160 170l68-26v14l-68 26z"/><path class="a-led" style="--i:4" d="M102 155l10 4M172 171l26-10"/><path class="a-flow" d="M228 60c50 0 40 60 100 60M92 90C40 90 50 40-8 40"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Personal IT Command Center</h3>
         <p>Deze website: een statisch, lichtgewicht portfolio in 9 talen met een handgebouwde 3D-netwerkweergave, een interactief lab en 12 gratis IT-tools.</p>
-        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Versie 6, december 2026</span></div>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Versie 7, december 2026</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
 
+    <div class="v-travel" id="v-travel"><div class="v-travel-pin">
     <header class="x-subhead" id="client-work">
       <h3>Werk voor klanten en merken</h3>
       <p>Websites en merkidentiteiten die ik via Fixible IT voor bedrijven heb gemaakt. Elke kaart toont de werkelijke status.</p>
     </header>
-    <div class="x-works">
+    <div class="x-works" data-deck>
       <a class="x-work x-work-lead" href="../projects/client-work/#mns-int-clothing" data-rv>
-        <img src="../assets/img/work/mns-int-clothing.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/mns-int-clothing.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">MNS Int. Clothing Ltd.</h4>
           <p>Merkidentiteit, website van 30 pagina’s en bedrijfsprofiel voor een inkoophuis voor kleding.</p>
@@ -347,7 +362,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#salman-print-media" data-rv>
-        <img src="../assets/img/work/salman-print-media.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/salman-print-media.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Salman Print Media</h4>
           <p>Website, logowerk en een socialmediapakket voor een drukkerij en verpakkingsbedrijf in Dhaka.</p>
@@ -355,7 +370,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#krkm" data-rv>
-        <img src="../assets/img/work/krkm.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/krkm.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Khalilur Rahman Kamil Madrasah</h4>
           <p>Tweetalige website voor een madrassa uit 1942, gebouwd naar het ontwerp van de klant en met SSL online gezet.</p>
@@ -363,7 +378,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#alif-embroidery" data-rv>
-        <img src="../assets/img/work/alif-embroidery.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/alif-embroidery.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Alif Embroidery Village Ltd.</h4>
           <p>Nieuwe homepage voor een exportgerichte borduur- en kledingfabrikant, gebouwd in Next.js op de Fixible Web Engine.</p>
@@ -371,7 +386,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#english-hero" data-rv>
-        <img src="../assets/img/work/english-hero.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/english-hero.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">English Hero</h4>
           <p>Marketingsite met 3D-lettertegels voor een Engelse leescursus voor kinderen.</p>
@@ -379,7 +394,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#carnation" data-rv>
-        <img src="../assets/img/work/carnation.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/carnation.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Carnation</h4>
           <p>Merkwebsite met meerdere pagina’s voor een bedrijf in de aan- en verkoop van auto’s.</p>
@@ -387,7 +402,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#modina-design" data-rv>
-        <img src="../assets/img/work/modina-design.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/modina-design.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Modina Design &amp; Dry Process</h4>
           <p>Logopakket, bedrijfsprofiel en onepager voor een kledingwasserij.</p>
@@ -395,7 +410,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#sf-bike-shed" data-rv>
-        <img src="../assets/img/work/sf-bike-shed.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/sf-bike-shed.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">SF Bike Shed</h4>
           <p>Voorbeeldwebsite voor een motorwerkplaats: afspraak maken, onderdelen zoeken en een motor in 3D.</p>
@@ -403,7 +418,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#habib-telecom" data-rv>
-        <img src="../assets/img/work/habib-telecom.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/habib-telecom.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Habib Telecom</h4>
           <p>Voorbeeldwebshop in het Bengaals en Engels voor een telefoonwinkel, met bestellen via WhatsApp.</p>
@@ -411,6 +426,7 @@
         </div>
       </a>
     </div>
+    </div></div>
     <p class="x-works-more"><a class="btn" href="../projects/client-work/">Bekijk al het klantwerk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     <p class="src-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>De broncode is privé. De mapstructuur staat op elke projectpagina.</span></p>
   </div>
@@ -435,7 +451,7 @@
       <p class="x-pipe-err" data-step="5" aria-hidden="true"><i></i><small>Foutmelding</small><b lang="en">n8n error workflow → Telegram</b></p>
       <figcaption id="pipe-cap" class="scene-note">Illustratief diagram van mijn eigen automatiseringsomgeving. Er worden geen systemen van klanten of werkgevers getoond.</figcaption>
     </figure>
-    <ul class="x-show-grid">
+    <ul class="x-show-grid" data-deck>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><h3>AI-agents en workflowautomatisering</h3><p>10 workflows gebouwd op zelf gehoste n8n (Ubuntu, achter een Cloudflare Tunnel), met een melding bij mislukte runs.</p><a href="../projects/fixible-intelligent-agent/" lang="en">Fixible Intelligent Agent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3>Web-engineering</h3><p>WordPress en WooCommerce voor sites die een team zelf kan bijwerken; Next.js, React en TypeScript waar snelheid en maatwerk tellen.</p><a href="../projects/fixible-web-engine/" lang="en">Fixible Web Engine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>AI-ondersteunde engineering</h3><p>Claude Code voor planning, wijzigingen over meerdere bestanden, builds en verificatie; elke wijziging wordt vóór release nagekeken.</p><a href="../projects/it-command-center/" lang="en">Personal IT Command Center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -451,7 +467,7 @@
       <h2 id="sv-title">Digitale oplossingen bouwen bij Fixible IT</h2>
       <p class="x-sub">Ik ben medeoprichter van Fixible IT en leid het technische werk. Dit zijn de zes dienstendivisies van het bedrijf en mijn bijdrage aan elk daarvan. De diensten van het bedrijf staan los van mijn dienstverband bij MKR Group.</p>
     </header>
-    <ol class="x-divs">
+    <ol class="x-divs" data-acc>
       <li class="x-div" data-rv>
         <span class="x-div-n" aria-hidden="true">01</span>
         <h3>Webdesign en webontwikkeling</h3>
@@ -565,7 +581,7 @@
     <div class="guides-row">
       <h3>Begin met een gids</h3>
       <p class="en-note">De gidsen zijn in het Engels.</p>
-      <ul class="guide-cards">
+      <ul class="guide-cards" data-deck>
         <li><a href="../knowledge/microsoft-365-basics/" lang="en"><span>Microsoft 365</span><b>Microsoft 365 basics: what is inside and how it fits together</b></a></li>
         <li><a href="../knowledge/no-internet-troubleshooting/" lang="en"><span>IT troubleshooting</span><b>“The internet is down”: a step-by-step method</b></a></li>
         <li><a href="../knowledge/cctv-storage-planning/" lang="en"><span>IT infrastructure</span><b>How much storage does a CCTV system need? With a calculator</b></a></li>
@@ -685,7 +701,7 @@
       <p class="x-kicker">Kenniscentrum</p>
       <h2 id="lr-title">Kenniscentrum en gratis IT-tools</h2>
     </header>
-    <div class="learn-grid">
+    <div class="learn-grid" data-deck>
       <article class="learn-card">
         <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
         <p class="learn-k">Kenniscentrum</p>
@@ -800,14 +816,17 @@
     <a class="foot-top" href="#top">Naar boven <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
+<nav class="v-dock" id="v-dock" aria-label="Snelle navigatie"><ul><li><a href="#experience" data-dock="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Ervaring</span></a></li><li><a href="#projects" data-dock="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>Projecten</span></a></li><li><a href="#contact" data-dock="contact" class="v-dock-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a></li><li><a href="#insights" data-dock="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg><span>Kennis</span></a></li><li><button type="button" id="v-dock-menu" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button></li></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/site.js?v=6.0.0" defer></script>
-<script src="../assets/js/scene.js?v=6.0.0" defer></script>
-<script src="../assets/js/lab-data.js?v=6.0.0" defer></script>
-<script src="../assets/js/lab.js?v=6.0.0" defer></script>
-<script src="../assets/js/explorer.js?v=6.0.0" defer></script>
-<script src="../assets/js/rack.js?v=6.0.0" defer></script>
-<script src="../assets/js/fx.js?v=6.0.0" defer></script>
-<script src="../assets/js/exec.js?v=6.0.0" defer></script>
+<script src="../assets/js/site.js?v=7.0.0" defer></script>
+<script src="../assets/js/v7.js?v=7.0.0" defer></script>
+<script src="../assets/js/story.js?v=7.0.0" defer></script>
+<script src="../assets/js/scene.js?v=7.0.0" defer></script>
+<script src="../assets/js/lab-data.js?v=7.0.0" defer></script>
+<script src="../assets/js/lab.js?v=7.0.0" defer></script>
+<script src="../assets/js/explorer.js?v=7.0.0" defer></script>
+<script src="../assets/js/rack.js?v=7.0.0" defer></script>
+<script src="../assets/js/fx.js?v=7.0.0" defer></script>
+<script src="../assets/js/exec.js?v=7.0.0" defer></script>
 </body>
 </html>

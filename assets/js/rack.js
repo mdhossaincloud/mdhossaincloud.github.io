@@ -296,10 +296,10 @@
   readScroll();
   frame(performance.now());
   addEventListener('resize', () => { resize(); readScroll(); frame(performance.now()); }, { passive: true });
-  addEventListener('scroll', () => { readScroll(); if (reduce.matches) frame(performance.now()); }, { passive: true });
+  addEventListener('scroll', () => { if (!onScreen) return; readScroll(); if (reduce.matches) frame(performance.now()); }, { passive: true });
   addEventListener('themechange', () => { readColors(); frame(performance.now()); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; if (onScreen && !reduce.matches) kick(); }, { rootMargin: '100px' }).observe(story);
+    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; if (onScreen) readScroll(); if (onScreen && !reduce.matches) kick(); }, { rootMargin: '100px' }).observe(story);
   } else { onScreen = true; kick(); }
   reduce.addEventListener?.('change', () => { frame(performance.now()); kick(); });
 })();

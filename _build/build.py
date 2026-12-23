@@ -27,6 +27,7 @@ import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from icons import ICON, MONOGRAM  # noqa: E402
+from art import ART  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_build" / "pages"
@@ -36,7 +37,7 @@ NAME = "Md Hossain"
 EMAIL = "mdhossain.cloud@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mdhossain-cloud"
 GITHUB = "https://github.com/mdhossaincloud"
-VERSION = "6.0.0"
+VERSION = "7.0.0"
 
 # code, label in its own language, BCP 47 tag, URL prefix ("" = default)
 LANGS = [
@@ -88,13 +89,15 @@ def head(meta, depth, lang, alternates):
     if meta.get("i18n") and lang != "en":
         js_dict = "<script>window.I18N=" + json.dumps(DICTS[lang].get("js", {}), ensure_ascii=False, separators=(",", ":")) + ";</script>\n"
     og_locale = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "nl": "nl_NL", "zh": "zh_CN", "bn": "bn_BD"}[lang]
-    bn_preload = ("".join(f'<link rel="preload" href="{r}assets/fonts/hind-siliguri-bn-{w}.woff2" as="font" type="font/woff2" crossorigin>\n' for w in (400, 600))
+    bn_preload = ("".join(f'<link rel="preload" href="{r}assets/fonts/hind-siliguri-bn-{w}.woff2" as="font" type="font/woff2" crossorigin>\n' for w in (600,))
                   if lang == "bn" else "")
+    # Bengali pages read in Hind Siliguri: the Latin text face can wait there, so the photo and headline come first
+    latin_preload = "" if lang == "bn" else f'<link rel="preload" href="{r}assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>\n'
     return f"""<!DOCTYPE html>
 <html lang="{tag}" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{url}">
@@ -118,11 +121,11 @@ def head(meta, depth, lang, alternates):
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preload" href="{r}assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{r}assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-{bn_preload}<link rel="stylesheet" href="{r}assets/css/site.css?v={VERSION}">
+{latin_preload}{bn_preload}<link rel="stylesheet" href="{r}assets/css/site.css?v={VERSION}">
 <link rel="stylesheet" href="{r}assets/css/exec.css?v={VERSION}">
+<link rel="stylesheet" href="{r}assets/css/v7.css?v={VERSION}">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
-(function(){{var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
+(function(){{var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
 {js_dict}{ld_html}</head>
 <body>
 <a class="skip" href="#main">{html.escape(t(lang, 'ui.skip'))}</a>
@@ -176,9 +179,12 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     e = lambda k: html.escape(t(lang, k))
     home = "" if home_page else (r or "./")
     year = datetime.date.today().year
-    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer></script>' for s in ["site.js"] + scripts)
+    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer></script>' for s in ["site.js"] + ([] if "v7.js" in scripts else ["v7.js"]) + scripts)
     explore = "".join(f'<li><a href="{home}#{k}">{e("nav." + k)}</a></li>' for k in ["about", "experience", "services", "projects"])
     explore += f'<li><a href="{sr}career/">{e("nav.career")}</a></li>'
+    dock = "".join(
+        f'<li><a href="{home}#{k}" data-dock="{k}"{" class=" + chr(34) + "v-dock-main" + chr(34) if k == "contact" else ""}>{ICON[i]}<span>{e("nav." + k)}</span></a></li>'
+        for k, i in (("experience", "briefcase"), ("projects", "code"), ("contact", "mail"), ("insights", "network")))
     binary = " ".join(format(ord(c), "08b") for c in "RELIABLE IT, QUIETLY RUNNING ")
     return f"""<footer class="site-footer band-dark">
   <div class="foot-signal" aria-hidden="true"><span data-t="{binary} {binary}"></span></div>
@@ -227,6 +233,7 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     <a class="foot-top" href="#top">{e('foot.top')} <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
+<nav class="v-dock" id="v-dock" aria-label="{e('ui.quicknav')}"><ul>{dock}<li><button type="button" id="v-dock-menu" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>{e('ui.menu')}</span></button></li></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 {tags}
 </body>
@@ -304,6 +311,7 @@ def tree_html(name):
 
 def render(body, lang, r):
     body = re.sub(r"\{\{tree:([a-z\-]+)\}\}", lambda m: tree_html(m.group(1)), body)
+    body = re.sub(r"\{\{art:([a-z]+)\}\}", lambda m: ART[m.group(1)], body)
     body = re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: ICON[m.group(1)], body)
     body = re.sub(r"\{\{t:([a-zA-Z0-9_.\-]+)\}\}", lambda m: t(lang, m.group(1)), body)
     return body.replace("{{root}}", r)

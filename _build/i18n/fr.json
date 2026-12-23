@@ -1,4 +1,8 @@
 {
+  "ui.more": "Tout afficher",
+  "ui.less": "Afficher moins",
+  "ui.menu": "Menu",
+  "ui.quicknav": "Navigation rapide",
   "meta.title": "Md Hossain | Spécialiste support et opérations informatiques, Dhaka, Bangladesh",
   "meta.description": "Md Hossain est spécialiste support et opérations informatiques à Dhaka et cofondateur de Fixible IT, avec plus de 8 ans d’expérience en informatique d’entreprise : Microsoft 365, Active Directory, réseaux MikroTik et vidéosurveillance IP, ainsi que développement web et automatisation par IA.",
   "ui.skip": "Aller au contenu",
@@ -134,7 +138,7 @@
   "pj.cw": "Application Windows pour imprimer les chèques des banques bangladaises et gérer les chèques au bureau.",
   "pj.cw.s": "En ligne",
   "pj.cc": "Ce site : un portfolio statique et léger en 9 langues, avec une vue réseau 3D faite main, un laboratoire interactif et 12 outils informatiques gratuits.",
-  "pj.cc.s": "Version 6, décembre 2026",
+  "pj.cc.s": "Version 7, décembre 2026",
   "pj.ennote": "Les études de cas détaillées sont rédigées en anglais.",
   "in.title": "Ressources : comprendre l’informatique d’entreprise",
   "in.sub": "Explications interactives des notions réseau et systèmes derrière le support au quotidien. Choisissez un sujet et avancez pas à pas. Les explications sont en anglais.",

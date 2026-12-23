@@ -2,7 +2,7 @@
 <html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md Hossain | Specialista di supporto e operazioni IT, Dacca, Bangladesh</title>
 <meta name="description" content="Md Hossain è specialista di supporto e operazioni IT a Dhaka e cofondatore di Fixible IT, con oltre 8 anni di esperienza nell’IT aziendale: Microsoft 365, Active Directory, reti MikroTik e videosorveglianza IP, oltre a sviluppo web e automazione con IA.">
 <link rel="canonical" href="https://mdhossaincloud.github.io/it/">
@@ -37,10 +37,11 @@
 <link rel="preload" href="../assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=6.0.0">
-<link rel="stylesheet" href="../assets/css/exec.css?v=6.0.0">
+<link rel="stylesheet" href="../assets/css/site.css?v=7.0.0">
+<link rel="stylesheet" href="../assets/css/exec.css?v=7.0.0">
+<link rel="stylesheet" href="../assets/css/v7.css?v=7.0.0">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
-(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+(function(){var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
 <script>window.I18N={"copied":"Indirizzo e-mail copiato","copyfail":"Copia non riuscita. L’indirizzo è ","step":"Passo {n} di {m}","prev":"Passo precedente","next":"Passo successivo","play":"Riproduci tutti i passi","pause":"Pausa","mailsubject":"Richiesta dal sito web","types":{"cloud":["Servizi cloud","Microsoft 365 e altri servizi online: posta, identità e file, raggiunti tramite internet."],"isp":["Internet / provider","La rete pubblica che collega tutte le sedi. Qui si controllano i collegamenti e le segnalazioni al provider."],"fw":["Firewall e router perimetrale","Filtra il traffico, esegue il NAT e termina i tunnel VPN site-to-site."],"rt":["Router di filiale","Router perimetrale di classe MikroTik: accesso a internet, routing e tunnel VPN verso la sede centrale."],"sw":["Switch core / di accesso","Collega i dispositivi cablati e separa il traffico in VLAN."],"srv":["Server","Servizi locali come condivisioni di file, directory o strumenti di gestione."],"ap":["Access point Wi-Fi","Copertura wireless. Pianificazione dei canali e autenticazione ne determinano l’affidabilità."],"pc":["Postazione di lavoro","Dove si conclude gran parte del supporto: configurazione, accessi, aggiornamenti e risoluzione dei problemi."],"cam":["Telecamera IP","Alimentata tramite Ethernet (PoE), invia il video all’NVR sulla propria VLAN."],"nvr":["NVR","Videoregistratore di rete: registra le telecamere e conserva le immagini per il periodo previsto."]},"sites":["Sede centrale","Filiale A","Filiale B"],"vpn":"VPN site-to-site","exTabs":"Scegli un dispositivo","exAssembled":"Assemblato","exExploded":"Esploso","exBar":"Trascina per smontare il dispositivo","exHint":"Trascina la barra per smontare il dispositivo, poi passa il cursore o tocca un componente per vedere che cosa fa.","exWhat":"Che cosa fa","exCheck":"Che cosa controllo","dx":{"router":{"name":"Router","short":"Classe MikroTik","parts":{"base":{"n":"Chassis e base","w":"Il contenitore tiene fissate tutte le schede e smaltisce il calore. Molti router usano il corpo metallico come dissipatore passivo.","k":"Ventilazione e fissaggio. In un armadio caldo guardo prima la temperatura, prima di dare la colpa al router."},"psu":{"n":"Ingresso di alimentazione e regolatori","w":"Trasforma l'alimentazione (adattatore DC o PoE-in) nelle diverse tensioni stabili necessarie a CPU, memoria e porte.","k":"Tensione in ingresso e alimentatore. Un alimentatore in avaria si manifesta con riavvii casuali e voci di «power failure» nel log."},"pcb":{"n":"Scheda madre (PCB)","w":"La scheda verde su cui sono montati tutti i chip. Le piste in rame trasportano i dati tra CPU, memoria, chip switch e porte.","k":"Raramente si interviene sul posto: un guasto alla scheda di solito significa sostituzione, quindi tengo pronto un backup della configurazione testato."},"cpu":{"n":"CPU e dissipatore","w":"Esegue il sistema operativo e fa il lavoro di calcolo: routing, NAT, regole firewall e cifratura VPN.","k":"Il carico della CPU. Su RouterOS: /system resource print. Un carico alto spesso deriva da regole firewall che escludono il fast path."},"ram":{"n":"RAM e memoria flash","w":"La RAM contiene la tabella delle connessioni attive e le rotte. La flash conserva il firmware e la configurazione salvata.","k":"La memoria libera e un export recente della configurazione. La flash sopravvive a un'interruzione di corrente, la RAM no."},"sw":{"n":"Chip switch","w":"Sposta i frame tra le porte LAN in hardware, così il normale traffico locale non pesa sulla CPU.","k":"Le impostazioni di VLAN e bridge. Se l'offload hardware è disattivato, il traffico locale ricade sulla CPU e rallenta."},"eth":{"n":"Porte Ethernet e magnetics","w":"Prese RJ45 con trasformatori di isolamento. Negoziano velocità e duplex con ciò che è collegato.","k":"Led di link, test del cavo e velocità negoziata. Un collegamento fermo a 100 Mbps di solito indica un cavo o un crimpaggio difettoso."},"cover":{"n":"Coperchio superiore e LED di stato","w":"Chiude il contenitore e mostra con i LED alimentazione, link e attività: il controllo di salute più rapido che esista.","k":"Prima di qualsiasi login guardo lo schema dei LED. Link fisso, attività lampeggiante, nessun avviso ambra."}}},"switch":{"name":"Switch PoE gestito","short":"Cuore della LAN","parts":{"base":{"n":"Chassis per rack","w":"Un contenitore metallico da 19 pollici che si fissa al rack e convoglia il flusso d'aria dal fronte al retro.","k":"Viti del rack, bocchette libere e fermacavi. Un flusso d'aria ostruito riduce la vita di uno switch."},"psu":{"n":"Alimentatore e budget PoE","w":"Converte la tensione di rete per l'elettronica e fornisce il budget PoE condiviso da tutte le porte alimentate (telecamere, telefoni, access point).","k":"Il budget PoE. Aggiungere una telecamera oltre il budget fa cadere le porte o le lascia spente."},"pcb":{"n":"Scheda madre (PCB)","w":"Collega il chip di switching, la CPU di gestione, la memoria e i circuiti di ogni porta.","k":"I guasti alla scheda si risolvono con la sostituzione; è il backup della configurazione a far risparmiare tempo."},"asic":{"n":"ASIC di switching e dissipatore","w":"Inoltra i frame a velocità di linea e mantiene la tabella degli indirizzi MAC, l'elenco di quale dispositivo si trova dietro quale porta.","k":"La tabella MAC quando un dispositivo «scompare»: la mostro, trovo la porta, poi controllo cavo e VLAN."},"cpu":{"n":"CPU di gestione e flash","w":"Un piccolo processore che esegue l'interfaccia web e a riga di comando, la logica di VLAN e spanning-tree. Non inoltra il traffico.","k":"Backup della configurazione e versione del firmware. Una CPU di gestione occupata rallenta la pagina di amministrazione, non la rete."},"sfp":{"n":"Alloggiamenti uplink SFP+","w":"Slot per moduli in fibra o direct-attach, usati per uplink veloci tra switch o verso il router.","k":"Tipo di modulo e livelli di luce. Moduli misti o non supportati sono una causa frequente di «no link»."},"ports":{"n":"Porte RJ45 PoE","w":"Porte in rame che trasportano i dati e, sulle porte PoE, anche l'alimentazione elettrica per i dispositivi alimentati, sullo stesso cavo.","k":"Stato della porta, velocità, assorbimento PoE ed errori. Errori CRC in aumento indicano un cavo difettoso."},"cover":{"n":"Coperchio superiore e prese d'aria","w":"Protegge la scheda e guida il flusso d'aria; i LED del pannello frontale riflettono lo stato delle porte.","k":"LED ambra su una porta, o un'intera fila spenta, mi dicono da dove cominciare prima di aprire la pagina web."}}},"ap":{"name":"Access point Wi-Fi","short":"Rete wireless","parts":{"mount":{"n":"Piastra di montaggio","w":"Fissa l'unità a soffitto o a parete e ne determina l'altezza, che per la copertura conta quanto le impostazioni.","k":"Montaggio in alto e in posizione centrale, lontano dal metallo. I problemi di copertura sono spesso problemi di posizionamento."},"pd":{"n":"Ingresso PoE e regolazione dell'alimentazione","w":"Riceve alimentazione e dati su un solo cavo di rete e li converte per le radio e il processore.","k":"La classe PoE della porta dello switch e la lunghezza del cavo. Un PoE debole fa abbassare la velocità delle radio o riavviare il dispositivo."},"pcb":{"n":"Scheda madre (PCB)","w":"Ospita il processore, le radio e la connessione Ethernet cablata.","k":"Versione del firmware e uptime; riavvii frequenti di solito dipendono dall'alimentazione o dal firmware."},"soc":{"n":"SoC (CPU di controllo)","w":"Esegue il software dell'access point: associazione dei client, roaming, tagging VLAN e sicurezza.","k":"Il numero di client connessi. Troppi client su un solo AP sono un problema di capacità, non di segnale."},"radio":{"n":"Radio Wi-Fi (2,4 e 5 GHz)","w":"Due radio: i 2,4 GHz arrivano più lontano attraverso i muri, i 5 GHz sono più veloci a distanza ridotta.","k":"Canale e livello del segnale. Le reti vicine sullo stesso canale sono la solita causa di un Wi-Fi lento."},"ant":{"n":"Insieme di antenne","w":"Antenne stampate o interne che modellano la direzione del segnale; un'unità a soffitto irradia verso il basso.","k":"Orientamento e ostacoli. Non nasconderlo sopra un pannello metallico del controsoffitto né dentro un armadio."},"dome":{"n":"Copertura e LED di stato","w":"La copertura in plastica è trasparente alle onde radio; il LED mostra gli stati di avvio, pronto e guasto.","k":"Lo stato del LED, poi come il controller vede il dispositivo."}}},"camera":{"name":"Telecamera IP","short":"TVCC","parts":{"base":{"n":"Base di montaggio e ingresso cavo","w":"Si fissa a soffitto o a parete e alloggia il cavo di rete. Una guarnizione protegge dall'umidità.","k":"Guarnizione e pressacavo. L'acqua nell'involucro uccide più telecamere da esterno di qualsiasi altra cosa."},"pcb":{"n":"Scheda principale (SoC e memoria)","w":"Il processore comprime il video (H.264 / H.265), esegue il web server e gestisce i protocolli di rete.","k":"Le impostazioni dello stream. Bitrate e frame rate decidono sia la qualità dell'immagine sia lo spazio di archiviazione necessario."},"sd":{"n":"Slot microSD","w":"Registrazione locale facoltativa, una rete di sicurezza quando la rete verso il registratore cade.","k":"Stato della scheda e resistenza alle scritture. Usare schede adatte alla registrazione continua."},"sensor":{"n":"Scheda del sensore d'immagine","w":"Trasforma la luce in un'immagine digitale. Un sensore più grande raccoglie più luce, il che aiuta di notte.","k":"La qualità dell'immagine di notte e contro finestre luminose (wide dynamic range)."},"lens":{"n":"Gruppo ottico","w":"Mette a fuoco la scena sul sensore. La lunghezza focale determina il campo visivo: corta è grandangolare, lunga è zoomata.","k":"Messa a fuoco e campo visivo in fase di installazione. Un'ottica sporca o appannata sembra un guasto della telecamera."},"ir":{"n":"LED infrarossi","w":"Luce invisibile che permette alla telecamera di vedere al buio. La modalità notturna in bianco e nero viene attivata da un sensore di luce.","k":"Riflessi da pareti vicine o abbagliamento della cupola. Montare lontano da superfici che rimandano indietro l'IR."},"dome":{"n":"Cupola di copertura","w":"Una cupola trasparente e resistente agli urti che protegge l'ottica e nasconde la direzione in cui punta la telecamera.","k":"Graffi e condensa. Pulirla fa parte della manutenzione preventiva."}}},"pc":{"name":"PC desktop","short":"Postazione di lavoro","parts":{"case":{"n":"Case e telaio","w":"Il telaio in acciaio che sostiene tutti i componenti, scherma l'elettronica e guida il flusso d'aria dalle ventole anteriori verso il retro.","k":"La polvere. Un filtro o una ventola intasati sono la causa più comune per cui un PC da ufficio si scalda e rallenta."},"psu":{"n":"Alimentatore (PSU)","w":"Converte la corrente alternata di rete nelle basse tensioni continue usate da scheda, unità e scheda grafica, e li protegge dalle sovratensioni.","k":"Margine di potenza ed età. Un alimentatore vecchio causa spegnimenti casuali sotto carico."},"drive":{"n":"SSD / disco rigido","w":"Archiviazione permanente per sistema operativo e file. Un SSD non ha parti in movimento e si avvia in pochi secondi.","k":"Stato SMART e spazio libero. Un disco in avaria avvisa prima: avvii lenti, blocchi, click."},"mobo":{"n":"Scheda madre","w":"La scheda principale che collega CPU, memoria, archiviazione, grafica e ogni porta.","k":"Versione del BIOS e verifica che la scheda veda tutta la RAM e tutti i dischi."},"cpu":{"n":"CPU e dissipatore","w":"Il processore che esegue ogni programma, sormontato da un dissipatore e una ventola che smaltiscono il calore.","k":"Temperatura e pasta termica. Temperature alte a riposo di solito significano dissipatore allentato o pasta seccata."},"ram":{"n":"Moduli di memoria (RAM)","w":"Memoria di lavoro veloce per i programmi aperti. Più RAM significa più cose aperte contemporaneamente prima che il PC rallenti.","k":"Se il PC emette beep o non si avvia, per prima cosa riposiziono i moduli."},"gpu":{"n":"Scheda grafica","w":"Disegna l'immagine sullo schermo. I PC da ufficio spesso usano la grafica integrata nella CPU invece di una scheda separata.","k":"Cavo video e driver. Schermo nero con le ventole in funzione spesso indica una scheda o un ingresso del monitor non ben collegati."},"lid":{"n":"Pannello laterale e ventole","w":"Il pannello rimovibile permette l'accesso; le ventole aspirano aria fresca dal fronte e spingono l'aria calda fuori dal retro.","k":"Spazio libero attorno al case. Un PC spinto contro un muro o chiuso in un armadio si surriscalda."}}},"laptop":{"name":"Portatile","short":"Mobile","parts":{"base":{"n":"Scocca inferiore","w":"La parte inferiore ospita i piedini in gomma e le prese d'aria, e su molti modelli business ha sportelli di servizio.","k":"Le prese d'aria su una superficie morbida causano surriscaldamento. Aiutano una scrivania rigida o una base di raffreddamento."},"batt":{"n":"Batteria","w":"Un pacco agli ioni di litio che alimenta il portatile lontano da una presa. Si consuma con i cicli di carica.","k":"Il report sullo stato della batteria (powercfg /batteryreport). Una batteria gonfia va sostituita subito."},"mobo":{"n":"Scheda madre","w":"Una sola scheda compatta ospita CPU, memoria, porte e wireless. È il componente più costoso da sostituire.","k":"Provo solo con il caricabatterie (batteria rimossa) per distinguere i guasti della scheda da quelli della batteria."},"cpu":{"n":"CPU e ventola di raffreddamento","w":"Il processore e una piccola ventola con un heat pipe che porta il calore verso le prese d'aria.","k":"Rumore della ventola e temperatura. Pulire la ventola ridà prestazioni a molti portatili datati."},"ssd":{"n":"SSD e scheda Wi-Fi","w":"L'SSD conserva tutto; la piccola scheda Wi-Fi collega alle reti wireless.","k":"Stato del disco e driver Wi-Fi quando il portatile non vede le reti."},"deck":{"n":"Tastiera e touchpad","w":"La parte superiore con tasti, touchpad e poggiapolsi, collegata alla scheda da sottili cavi flat.","k":"Bevande versate. Spegnere subito, poi pulire e asciugare prima di riaccendere."},"lid":{"n":"Coperchio e schermo","w":"Il pannello LCD con webcam e antenne nella cornice. La cerniera ospita il cavo del display.","k":"Pannello rotto o sfarfallio di solito dipendono dal cavo dello schermo alla cerniera, non dalla scheda."}}},"phone":{"name":"Telefono cellulare","short":"Smartphone","parts":{"back":{"n":"Cover posteriore","w":"Retro in vetro o polimero. Su molti telefoni ospita le bobine NFC e di ricarica wireless.","k":"Le crepe lasciano entrare l'acqua. Una custodia e una pellicola protettiva sono il piano di riparazione più economico."},"batt":{"n":"Batteria","w":"Una cella piatta ai polimeri di litio che occupa circa metà del volume del telefono.","k":"Lo stato della batteria nelle impostazioni. Calore e cicli di scarica completa la consumano più in fretta."},"pcb":{"n":"Scheda madre","w":"Una piccola scheda ripiegata attorno alla batteria, con processore, memoria e radio.","k":"I danni da liquidi si vedono da un piccolo indicatore dentro il carrello SIM."},"soc":{"n":"Chip (SoC) e modem","w":"Un solo chip che riunisce CPU, grafica, motore AI, modem cellulare e radio Wi-Fi.","k":"Gli aggiornamenti. Gli aggiornamenti di sistema risolvono la maggior parte dei problemi di velocità e batteria."},"cam":{"n":"Modulo fotocamera","w":"Lenti, un piccolo sensore d'immagine e lo stabilizzatore. Le fotocamere dei telefoni dipendono molto dall'elaborazione software.","k":"Prima pulisco la lente; la maggior parte dei problemi di «fotocamera sfocata» è una macchia."},"disp":{"n":"Pannello display","w":"Lo strato OLED o LCD più il sensore touch che legge il dito.","k":"I tocchi fantasma di solito indicano un digitizer danneggiato o una pellicola protettiva scadente."},"glass":{"n":"Vetro di copertura","w":"Vetro temprato che protegge il display e forma il fronte del telefono.","k":"Usare una pellicola in vetro temperato ed evitare di tenere le chiavi nella stessa tasca."}}},"server":{"name":"Server rack","short":"Calcolo","parts":{"base":{"n":"Chassis","w":"Un contenitore in acciaio da 1U che si fissa al rack e guida l'aria fresca dalle ventole anteriori verso il retro.","k":"Montaggio sulle guide e flusso d'aria libero davanti e dietro. L'aria bloccata riduce la vita di un server."},"psu":{"n":"Alimentatore ridondante","w":"Converte la tensione di rete per la scheda. I server ne hanno di solito due, così uno può guastarsi senza fermo.","k":"Entrambi gli alimentatori accesi e collegati a linee elettriche separate (o a un UPS)."},"drives":{"n":"Alloggiamenti dischi","w":"Slot hot-swap per SSD o dischi rigidi, di solito raggruppati in un set RAID.","k":"Spie dei dischi e stato del RAID. Sostituire un disco guasto prima che se ne guasti un secondo."},"pcb":{"n":"Scheda madre","w":"Ospita i socket CPU, gli slot di memoria, il controller di archiviazione e le porte di rete.","k":"Versione di firmware e BIOS, e che tutta la memoria e tutti i dischi siano rilevati."},"cpu":{"n":"CPU e dissipatore","w":"Il processore che esegue ogni servizio, con un dissipatore a lamelle che porta il calore nel flusso d'aria.","k":"Temperatura e carico. Una temperatura alta a riposo indica polvere o pasta termica seccata."},"ram":{"n":"Moduli di memoria","w":"Memoria di lavoro veloce. I server usano memoria ECC (con correzione d'errore) che ripara gli errori su singolo bit.","k":"Gli errori di memoria nel log. Un errore che si ripete indica un singolo modulo difettoso."},"cover":{"n":"Coperchio superiore e ventole","w":"Chiude il case e sostiene il muro di ventole che spinge l'aria sulle parti calde.","k":"Velocità e rumore delle ventole. Una ventola che si ferma causa uno spegnimento termico nel giro di pochi minuti."}}},"nvr":{"name":"Registratore NVR","short":"Archivio TVCC","parts":{"base":{"n":"Chassis","w":"Un contenitore metallico compatto che ospita dischi e scheda e li protegge dalla polvere.","k":"La ventilazione. Un NVR in un armadio chiuso si surriscalda e perde registrazioni."},"psu":{"n":"Alimentatore","w":"Alimenta dischi e scheda. Spesso è un adattatore interno con una piccola ventola.","k":"Alimentazione stabile o un UPS. Le interruzioni di corrente sono la causa principale di registrazioni corrotte."},"disks":{"n":"Dischi per videosorveglianza","w":"Dischi rigidi progettati per scrivere di continuo, che conservano il video di ogni telecamera per il periodo di conservazione.","k":"Stato dei dischi e spazio libero. Giorni di conservazione = spazio disco ÷ dimensione giornaliera delle registrazioni."},"pcb":{"n":"Scheda madre","w":"Unisce il processore video, la memoria e le porte PoE o di rete per le telecamere.","k":"La versione del firmware. Gli aggiornamenti risolvono molti problemi di riproduzione e compatibilità con le telecamere."},"soc":{"n":"Processore video","w":"Decodifica e registra molti stream di telecamere contemporaneamente e fornisce la visione in diretta alle app.","k":"Carico della CPU e impostazioni degli stream. Troppe telecamere ad alto bitrate lo sovraccaricano."},"cover":{"n":"Coperchio superiore e LED","w":"I LED frontali mostrano alimentazione, rete e attività del disco.","k":"Un LED del disco lampeggiante significa che sta registrando. Fisso o spento è un motivo per indagare."}}},"ups":{"name":"UPS","short":"Alimentazione di riserva","parts":{"base":{"n":"Base del contenitore","w":"La base robusta che regge le pesanti batterie.","k":"Posizionarlo su una superficie rigida e piana, con spazio d'aria attorno."},"batt":{"n":"Pacco batterie","w":"Celle al piombo-acido sigillate o al litio che mantengono in funzione i dispositivi durante un blackout.","k":"L'età delle batterie. Durano da tre a cinque anni; testare l'autonomia ogni anno."},"inv":{"n":"Scheda inverter","w":"Riconverte la corrente continua della batteria in corrente alternata pulita e commuta in pochi millisecondi.","k":"Il risultato dell'autotest ed eventuali allarmi di sovraccarico."},"trans":{"n":"Trasformatore","w":"Alza o abbassa la tensione e leviga cali e picchi dell'alimentazione.","k":"Calore e ronzio. Un trasformatore caldo e rumoroso indica un sovraccarico."},"panel":{"n":"Pannello display","w":"Mostra carico, livello della batteria e allarmi.","k":"La percentuale di carico. Restare sotto circa l'80 percento per avere margine."},"cover":{"n":"Coperchio superiore","w":"Racchiude tutto e smaltisce il calore.","k":"Tenere libere le prese d'aria."}}},"printer":{"name":"Stampante da ufficio","short":"Stampa e scansione","parts":{"tray":{"n":"Vassoio carta e base","w":"Contiene la risma di carta e alimenta un foglio alla volta.","k":"Tipo di carta e guide del vassoio. La maggior parte degli inceppamenti dipende da carta sbagliata o da una guida allentata."},"toner":{"n":"Cartuccia di toner","w":"Contiene la polvere che viene fusa sulla pagina per formare la stampa.","k":"Il livello del toner, e usare cartucce corrispondenti per evitare strisce."},"fuser":{"n":"Unità fusore","w":"Rulli riscaldati che fondono il toner nella carta.","k":"Stampe sbavate o pieghe indicano un fusore usurato. Lasciarlo raffreddare prima di toccarlo."},"feed":{"n":"Rulli di alimentazione","w":"Rulli in gomma che tirano la carta dal vassoio dentro la macchina.","k":"Pulire o sostituire i rulli induriti quando tira due fogli o nessuno."},"scan":{"n":"Piano di scansione e alimentatore","w":"Un piano di scansione in vetro con alimentatore automatico che copia e scansiona i documenti.","k":"Pulire il vetro. Strisce su ogni copia di solito dipendono da una banda sporca."}}},"onu":{"name":"Modem in fibra (ONU)","short":"Collegamento ISP","parts":{"base":{"n":"Base","w":"Regge la scheda e permette di appoggiare o fissare a parete l'unità.","k":"Tenerlo al fresco e lontano dal Wi-Fi del router."},"pcb":{"n":"Scheda madre","w":"Unisce il modulo ottico, il processore e le porte Ethernet.","k":"Riavviare solo dopo aver controllato le spie; molti ISP bloccano la configurazione."},"optic":{"n":"Modulo ottico","w":"Converte gli impulsi di luce sulla fibra in dati elettrici e viceversa.","k":"Le spie PON e LOS. Una spia LOS rossa significa nessuna luce dalla strada: controllare la fibra."},"soc":{"n":"Processore","w":"Gestisce la connessione con l'ISP e passa il traffico al router.","k":"Il firmware è gestito dall'ISP; segnalare a loro i guasti persistenti."},"cover":{"n":"Coperchio e LED","w":"L'involucro con i LED di alimentazione, PON, LOS e LAN.","k":"Leggere prima i LED: PON fisso, LOS spento, LAN lampeggiante."}}}}};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mdhossaincloud.github.io/#person","name":"Md Hossain","alternateName":"Md. Hossain","url":"https://mdhossaincloud.github.io/","email":"mailto:mdhossain.cloud@gmail.com","jobTitle":"Senior IT Officer","worksFor":{"@type":"Organization","name":"MKR Group"},"affiliation":{"@type":"Organization","name":"Fixible IT","url":"https://fixibleit.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsLanguage":["bn","en"],"knowsAbout":["IT support","Systems administration","Network administration","Microsoft 365 administration","Active Directory","Group Policy","MikroTik","Site-to-site VPN","VLAN","IP CCTV and NVR","IT asset management","PowerShell","WordPress","WooCommerce"],"sameAs":["https://www.linkedin.com/in/mdhossain-cloud","https://github.com/mdhossaincloud"]},{"@type":"WebSite","@id":"https://mdhossaincloud.github.io/#website","url":"https://mdhossaincloud.github.io/","name":"Md Hossain","inLanguage":["en","de","fr","es","it","pt","nl","zh-Hans","bn"],"publisher":{"@id":"https://mdhossaincloud.github.io/#person"}},{"@type":"ProfilePage","url":"https://mdhossaincloud.github.io/it/","inLanguage":"it","mainEntity":{"@id":"https://mdhossaincloud.github.io/#person"}}]}</script>
 </head>
@@ -65,51 +66,56 @@
 </header>
 <main id="main" class="x-home">
 
-<!-- 1. Hero: executive introduction -->
-<section class="x-hero" aria-labelledby="hero-title">
-  <div class="wrap x-hero-grid">
-    <div class="x-hero-copy">
+<!-- 1 + 2. The story: portrait -> signal -> figures. story.js draws it; without WebGL or with
+     reduced motion this is a normal hero followed by a normal grid of figures. -->
+<div class="v-story" id="v-story">
+<canvas class="v-gl" id="v-gl" aria-hidden="true"></canvas>
+
+<section class="x-hero v-hero" aria-labelledby="hero-title">
+  <div class="v-ghost" aria-hidden="true"><span>HOSSAIN</span></div>
+  <div class="wrap v-hero-grid">
+    <figure class="v-portrait" id="v-portrait">
+      <img src="../assets/img/hossain-cutout.webp" srcset="../assets/img/hossain-cutout-480.webp 480w, ../assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 88vw, 44vw" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="v-copy">
       <p class="x-eyebrow"><b>Md Hossain</b><span>Specialista di supporto e operazioni IT</span></p>
       <h1 id="hero-title">Ingegneria IT affidabile. <span>Soluzioni digitali intelligenti.</span></h1>
-      <p class="lead">Specialista di supporto e operazioni IT con oltre 8 anni di esperienza nelle operazioni IT aziendali, nelle infrastrutture multisede, in Microsoft 365 e nelle reti. Come cofondatore e responsabile tecnico di Fixible IT, sviluppo anche siti web, software gestionale e automazioni basate su IA.</p>
       <div class="btns">
         <a class="btn primary big" href="#experience">Scopri la mia esperienza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Scarica il mio CV</a>
+        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span class="v-wide">Scarica il mio CV</span><span class="v-narrow">CV (PDF)</span></a>
       </div>
+    </div>
+    <div class="v-more">
+      <p class="lead">Specialista di supporto e operazioni IT con oltre 8 anni di esperienza nelle operazioni IT aziendali, nelle infrastrutture multisede, in Microsoft 365 e nelle reti. Come cofondatore e responsabile tecnico di Fixible IT, sviluppo anche siti web, software gestionale e automazioni basate su IA.</p>
       <p class="x-hero-links"><a href="#projects">Esplora i progetti tecnici <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contact">Contattami <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <p class="x-avail"><i aria-hidden="true"></i>Disponibile a trasferirmi in Europa. È necessaria la sponsorizzazione del permesso di lavoro.</p>
     </div>
-    <aside class="x-profile" aria-label="Md Hossain">
-      <figure>
-        <img src="../assets/img/hossain-portrait.jpg" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
-        <figcaption><b>Md Hossain</b><span>Dhaka, Bangladesh</span></figcaption>
-      </figure>
-      <dl>
-        <div><dt>Ruolo attuale</dt><dd>Senior IT Officer, MKR Group</dd></div>
-        <div><dt>Inoltre</dt><dd>Cofondatore e responsabile tecnico, <span lang="en">Fixible IT</span></dd></div>
-        <div><dt>Esperienza</dt><dd>Oltre 8 anni nell’IT aziendale</dd></div>
-        <div><dt>Specializzazione</dt><dd>Microsoft 365, reti, automazione</dd></div>
-      </dl>
-    </aside>
+    <dl class="v-facts">
+      <div><dt>Ruolo attuale</dt><dd>Senior IT Officer, MKR Group</dd></div>
+      <div><dt>Inoltre</dt><dd>Cofondatore e responsabile tecnico, <span lang="en">Fixible IT</span></dd></div>
+      <div><dt>Esperienza</dt><dd>Oltre 8 anni nell’IT aziendale</dd></div>
+      <div><dt>Specializzazione</dt><dd>Microsoft 365, reti, automazione</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- 2. Key achievements: dark band -->
 <section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
-  <div class="wrap">
+  <div class="wrap v-pin">
+    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <header class="x-head x-head-row">
       <h2 id="ac-title">Risultati principali</h2>
       <p class="x-sub">Dati dal mio lavoro.</p>
     </header>
-    <dl class="figures x-figures">
-      <div><dt>Esperienza</dt><dd><b>8+</b> anni nell’IT aziendale</dd></div>
-      <div><dt>Utenti supportati</dt><dd><b>150+</b> utenti in 4 sedi regionali</dd></div>
-      <div><dt>Affidabilità</dt><dd><b>99.9%</b> di disponibilità della rete multisede</dd></div>
-      <div><dt>Videosorveglianza</dt><dd><b>256</b> telecamere IP in 6 sedi</dd></div>
-      <div><dt>Automazione</dt><dd><b>10</b> workflow creati su n8n self-hosted</dd></div>
+    <dl class="figures x-figures" id="v-figures">
+      <div><dt>Esperienza</dt><dd><b>8+</b> <span>anni nell’IT aziendale</span></dd></div>
+      <div><dt>Utenti supportati</dt><dd><b>150+</b> <span>utenti in 4 sedi regionali</span></dd></div>
+      <div><dt>Affidabilità</dt><dd><b>99.9%</b> <span>di disponibilità della rete multisede</span></dd></div>
+      <div><dt>Videosorveglianza</dt><dd><b>256</b> <span>telecamere IP in 6 sedi</span></dd></div>
+      <div><dt>Automazione</dt><dd><b>10</b> <span>workflow creati su n8n self-hosted</span></dd></div>
     </dl>
   </div>
 </section>
+</div>
 
 <!-- 3. About -->
 <section class="section x-sec" id="about" aria-labelledby="about-title">
@@ -211,7 +217,7 @@
       <h2 id="xp-title">Otto anni di lavoro IT sul campo</h2>
       <p class="x-sub">Ambienti manifatturieri e di gruppi aziendali in Bangladesh, dal supporto di primo livello all’infrastruttura multisede.</p>
     </header>
-    <ol class="timeline">
+    <ol class="timeline" data-more="Mostra tutto" data-less="Mostra meno">
       <li class="role current">
         <div class="when">Feb. 2020 – oggi</div>
         <div class="body">
@@ -266,8 +272,9 @@
       <h2 id="proj-title">Progetti in evidenza</h2>
       <p class="x-sub">Prodotti e piattaforme che sviluppo con Fixible IT e nel tempo libero, separati dal mio impiego.</p>
     </header>
-    <div class="x-projects">
+    <div class="x-projects" data-deck>
       <a class="x-proj x-proj-lead" href="../projects/fixible-it/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/fixible-it.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <p class="x-proj-role">Cofondatore, responsabile tecnico</p><h3 lang="en">Fixible IT</h3>
         <p>Sito aziendale ed ecosistema digitale di un’agenzia di soluzioni digitali con sei divisioni.</p>
@@ -275,7 +282,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj x-proj-wide" href="../projects/fixible-os/" data-rv>
-        <img class="x-proj-shot" src="../assets/img/work/fixible-os-dashboard.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="v-cover"><img src="../assets/img/work/fixible-os-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible OS</h3>
         <p>Sistema operativo aziendale per Fixible IT: CRM, preventivi, fatturazione, progetti, portale clienti e un centro di comando IA. 79 modelli di dati e oltre 660 test automatici.</p>
@@ -283,6 +290,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/hossain-onedesk/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/onedesk-dashboard.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk</h3>
         <p>Applicazione desktop per Windows per le operazioni IT: registro dei dispositivi, helpdesk, inventario di rete e attività personali. Funziona offline.</p>
@@ -290,6 +298,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/onedesk-business/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path d="M10 0v200" opacity=".14"/><path d="M40 0v200" opacity=".14"/><path d="M70 0v200" opacity=".14"/><path d="M100 0v200" opacity=".14"/><path d="M130 0v200" opacity=".14"/><path d="M160 0v200" opacity=".14"/><path d="M190 0v200" opacity=".14"/><path d="M220 0v200" opacity=".14"/><path d="M250 0v200" opacity=".14"/><path d="M280 0v200" opacity=".14"/><path d="M310 0v200" opacity=".14"/><rect x="114" y="18" width="92" height="172" rx="14" class="a-fill"/><path d="M148 27h24"/><rect class="a-bar" style="--i:0" x="130" y="66" width="8" height="10"/><rect class="a-bar" style="--i:1" x="143" y="58" width="8" height="18"/><rect class="a-bar" style="--i:2" x="156" y="62" width="8" height="14"/><rect class="a-bar" style="--i:3" x="169" y="51" width="8" height="25"/><rect class="a-bar" style="--i:4" x="182" y="45" width="8" height="31"/><path d="M132 92h30M172 92h16" opacity="0.90"/><path d="M132 104h30M172 104h16" opacity="0.77"/><path d="M132 116h30M172 116h16" opacity="0.64"/><path d="M132 128h30M172 128h16" opacity="0.51"/><path d="M132 140h30M172 140h16" opacity="0.38"/><rect x="130" y="158" width="60" height="18" rx="9" class="a-live"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Business</h3>
         <p>App Android offline-first per magazzino e contabilità in partita doppia dei negozi, in bengalese e inglese.</p>
@@ -297,6 +306,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/fixible-intelligent-agent/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><circle cx="160" cy="100" r="30" opacity="1"/><circle cx="160" cy="100" r="48" opacity="0.5"/><circle cx="160" cy="100" r="70" opacity="0.28"/><circle cx="160" cy="100" r="96" opacity="0.16"/><path class="a-flow" d="M-10 150C50 150 60 100 130 100M190 100c70 0 70-55 140-55"/><rect x="38" y="120" width="46" height="30" rx="8" class="a-fill"/><path d="M48 131h26M48 139h16"/><rect x="236" y="48" width="52" height="30" rx="8" class="a-fill"/><path d="M246 59h32M246 67h20"/><circle cx="160" cy="100" r="19" class="a-fill"/><path class="a-live" d="M151 100l6 6 12-13"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Intelligent Agent</h3>
         <p>Assistente IA su Telegram, basato su n8n self-hosted e Claude, con memoria della conversazione e strumenti Google Calendar e Sheets.</p>
@@ -304,6 +314,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/onedesk-cheque-writer/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/cheque-write.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">OneDesk Cheque Writer</h3>
         <p>Applicazione Windows per stampare gli assegni delle banche del Bangladesh e gestire gli assegni in ufficio.</p>
@@ -311,6 +322,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/fixible-web-engine/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path d="M20 0v200" opacity=".14"/><path d="M40 0v200" opacity=".14"/><path d="M60 0v200" opacity=".14"/><path d="M80 0v200" opacity=".14"/><path d="M100 0v200" opacity=".14"/><path d="M120 0v200" opacity=".14"/><path d="M140 0v200" opacity=".14"/><path d="M160 0v200" opacity=".14"/><path d="M180 0v200" opacity=".14"/><path d="M200 0v200" opacity=".14"/><path d="M220 0v200" opacity=".14"/><path d="M240 0v200" opacity=".14"/><path d="M260 0v200" opacity=".14"/><path d="M280 0v200" opacity=".14"/><path d="M300 0v200" opacity=".14"/><path d="M0 20h320" opacity=".14"/><path d="M0 40h320" opacity=".14"/><path d="M0 60h320" opacity=".14"/><path d="M0 80h320" opacity=".14"/><path d="M0 100h320" opacity=".14"/><path d="M0 120h320" opacity=".14"/><path d="M0 140h320" opacity=".14"/><path d="M0 160h320" opacity=".14"/><path d="M0 180h320" opacity=".14"/><rect class="a-block" style="--i:0" x="70" y="34" width="180" height="44" rx="4"/><rect class="a-block" style="--i:1" x="70" y="86" width="84" height="62" rx="4"/><rect class="a-block" style="--i:2" x="162" y="86" width="88" height="28" rx="4"/><rect class="a-block" style="--i:3" x="162" y="122" width="40" height="26" rx="4"/><rect class="a-block" style="--i:4" x="210" y="122" width="40" height="26" rx="4"/><rect class="a-block" style="--i:5" x="70" y="156" width="180" height="16" rx="4"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Fixible Web Engine</h3>
         <p>Motore riutilizzabile in Next.js, React e TypeScript per i siti dei clienti, con controlli visivi e di prestazioni automatizzati.</p>
@@ -318,6 +330,7 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../concepts/kashful/" data-rv>
+        <span class="v-cover"><img src="../assets/img/work/kashful-concept.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Kashful Diagnostic Centre</h3>
         <p>Sito di un centro diagnostico in inglese e bengalese: servizi, fasi della visita, orari degli ambulatori e modulo di richiesta appuntamento.</p>
@@ -325,21 +338,23 @@
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="x-proj" href="../projects/it-command-center/" data-rv>
+        <span class="v-cover v-art band-dark" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMid slice"><path class="a-fill" d="M160 14l68 26-68 26-68-26z"/><path class="a-fill" d="M92 44l68 26v14l-68-26z"/><path class="a-fill" d="M160 70l68-26v14l-68 26z"/><path class="a-led" style="--i:0" d="M102 55l10 4M172 71l26-10"/><path class="a-fill" d="M92 64l68 26v14l-68-26z"/><path class="a-fill" d="M160 90l68-26v14l-68 26z"/><path class="a-led" style="--i:1" d="M102 75l10 4M172 91l26-10"/><path class="a-fill" d="M92 84l68 26v24l-68-26z"/><path class="a-fill" d="M160 110l68-26v24l-68 26z"/><path class="a-led" style="--i:2" d="M102 95l10 4M172 111l26-10"/><path class="a-fill" d="M92 114l68 26v24l-68-26z"/><path class="a-fill" d="M160 140l68-26v24l-68 26z"/><path class="a-led" style="--i:3" d="M102 125l10 4M172 141l26-10"/><path class="a-fill" d="M92 144l68 26v14l-68-26z"/><path class="a-fill" d="M160 170l68-26v14l-68 26z"/><path class="a-led" style="--i:4" d="M102 155l10 4M172 171l26-10"/><path class="a-flow" d="M228 60c50 0 40 60 100 60M92 90C40 90 50 40-8 40"/></svg></span>
         <span class="x-proj-n" aria-hidden="true"></span>
         <h3 lang="en">Personal IT Command Center</h3>
         <p>Questo sito: un portfolio statico e leggero in 9 lingue, con una vista di rete 3D costruita a mano, un laboratorio interattivo e 12 strumenti IT gratuiti.</p>
-        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Versione 6, dicembre 2026</span></div>
+        <div class="x-proj-foot"><div class="meta" lang="en"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span></div><span class="status info">Versione 7, dicembre 2026</span></div>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
 
+    <div class="v-travel" id="v-travel"><div class="v-travel-pin">
     <header class="x-subhead" id="client-work">
       <h3>Lavori per clienti e marchi</h3>
       <p>Siti web e identità di marca realizzati per aziende tramite Fixible IT. Ogni scheda indica lo stato reale.</p>
     </header>
-    <div class="x-works">
+    <div class="x-works" data-deck>
       <a class="x-work x-work-lead" href="../projects/client-work/#mns-int-clothing" data-rv>
-        <img src="../assets/img/work/mns-int-clothing.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/mns-int-clothing.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">MNS Int. Clothing Ltd.</h4>
           <p>Identità di marca, sito di 30 pagine e profilo aziendale per una buying house dell’abbigliamento.</p>
@@ -347,7 +362,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#salman-print-media" data-rv>
-        <img src="../assets/img/work/salman-print-media.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/salman-print-media.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Salman Print Media</h4>
           <p>Sito web, lavoro sul logo e pacchetto di post social per un’azienda di stampa e packaging a Dacca.</p>
@@ -355,7 +370,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#krkm" data-rv>
-        <img src="../assets/img/work/krkm.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/krkm.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Khalilur Rahman Kamil Madrasah</h4>
           <p>Sito bilingue per una madrasa fondata nel 1942, realizzato sul design del cliente e pubblicato con SSL.</p>
@@ -363,7 +378,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#alif-embroidery" data-rv>
-        <img src="../assets/img/work/alif-embroidery.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/alif-embroidery.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Alif Embroidery Village Ltd.</h4>
           <p>Nuova home page per un produttore di ricami e abbigliamento per l’export, realizzata in Next.js con Fixible Web Engine.</p>
@@ -371,7 +386,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#english-hero" data-rv>
-        <img src="../assets/img/work/english-hero.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/english-hero.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">English Hero</h4>
           <p>Sito di marketing con tessere di lettere in 3D per un corso di lettura in inglese per bambini.</p>
@@ -379,7 +394,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#carnation" data-rv>
-        <img src="../assets/img/work/carnation.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/carnation.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Carnation</h4>
           <p>Sito di marca a più pagine per un’attività di compravendita di auto.</p>
@@ -387,7 +402,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#modina-design" data-rv>
-        <img src="../assets/img/work/modina-design.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/modina-design.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Modina Design &amp; Dry Process</h4>
           <p>Pacchetto logo, profilo aziendale e sito a pagina singola per un impianto di lavaggio capi.</p>
@@ -395,7 +410,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#sf-bike-shed" data-rv>
-        <img src="../assets/img/work/sf-bike-shed.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/sf-bike-shed.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">SF Bike Shed</h4>
           <p>Sito dimostrativo per un’officina di moto: prenotazione, ricerca ricambi e una moto in 3D.</p>
@@ -403,7 +418,7 @@
         </div>
       </a>
       <a class="x-work" href="../projects/client-work/#habib-telecom" data-rv>
-        <img src="../assets/img/work/habib-telecom.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <img src="../assets/img/work/habib-telecom.webp" alt="" width="900" height="563" loading="lazy" decoding="async">
         <div class="x-work-body">
           <h4 lang="en">Habib Telecom</h4>
           <p>Negozio online dimostrativo, in bengalese e inglese, per un negozio di telefoni, con ordini via WhatsApp.</p>
@@ -411,6 +426,7 @@
         </div>
       </a>
     </div>
+    </div></div>
     <p class="x-works-more"><a class="btn" href="../projects/client-work/">Vedi tutti i lavori per clienti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     <p class="src-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>Il codice sorgente è privato. La struttura delle cartelle è nella pagina di ogni progetto.</span></p>
   </div>
@@ -435,7 +451,7 @@
       <p class="x-pipe-err" data-step="5" aria-hidden="true"><i></i><small>Avviso di errore</small><b lang="en">n8n error workflow → Telegram</b></p>
       <figcaption id="pipe-cap" class="scene-note">Schema illustrativo della mia piattaforma di automazione. Non sono mostrati sistemi di clienti o datori di lavoro.</figcaption>
     </figure>
-    <ul class="x-show-grid">
+    <ul class="x-show-grid" data-deck>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><h3>Agenti IA e automazione dei workflow</h3><p>10 workflow creati su n8n self-hosted (Ubuntu, dietro un Cloudflare Tunnel), con un avviso per le esecuzioni non riuscite.</p><a href="../projects/fixible-intelligent-agent/" lang="en">Fixible Intelligent Agent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></span><h3>Ingegneria web</h3><p>WordPress e WooCommerce per siti che un team può aggiornare da solo; Next.js, React e TypeScript quando contano velocità e comportamento su misura.</p><a href="../projects/fixible-web-engine/" lang="en">Fixible Web Engine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li data-rv><span class="x-cap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Ingegneria assistita dall’IA</h3><p>Claude Code per pianificazione, modifiche su più file, build e verifica; ogni modifica viene rivista prima del rilascio.</p><a href="../projects/it-command-center/" lang="en">Personal IT Command Center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -451,7 +467,7 @@
       <h2 id="sv-title">Soluzioni digitali con Fixible IT</h2>
       <p class="x-sub">Ho cofondato Fixible IT e ne guido il lavoro tecnico. Queste sono le sei divisioni di servizi dell’azienda e il mio contributo a ciascuna. I servizi dell’azienda sono distinti dal mio impiego presso MKR Group.</p>
     </header>
-    <ol class="x-divs">
+    <ol class="x-divs" data-acc>
       <li class="x-div" data-rv>
         <span class="x-div-n" aria-hidden="true">01</span>
         <h3>Progettazione e sviluppo di siti web</h3>
@@ -565,7 +581,7 @@
     <div class="guides-row">
       <h3>Inizia da una guida</h3>
       <p class="en-note">Le guide sono in inglese.</p>
-      <ul class="guide-cards">
+      <ul class="guide-cards" data-deck>
         <li><a href="../knowledge/microsoft-365-basics/" lang="en"><span>Microsoft 365</span><b>Microsoft 365 basics: what is inside and how it fits together</b></a></li>
         <li><a href="../knowledge/no-internet-troubleshooting/" lang="en"><span>IT troubleshooting</span><b>“The internet is down”: a step-by-step method</b></a></li>
         <li><a href="../knowledge/cctv-storage-planning/" lang="en"><span>IT infrastructure</span><b>How much storage does a CCTV system need? With a calculator</b></a></li>
@@ -685,7 +701,7 @@
       <p class="x-kicker">Centro conoscenze</p>
       <h2 id="lr-title">Centro conoscenze e strumenti IT gratuiti</h2>
     </header>
-    <div class="learn-grid">
+    <div class="learn-grid" data-deck>
       <article class="learn-card">
         <span class="learn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
         <p class="learn-k">Centro conoscenze</p>
@@ -800,14 +816,17 @@
     <a class="foot-top" href="#top">Torna su <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
+<nav class="v-dock" id="v-dock" aria-label="Navigazione rapida"><ul><li><a href="#experience" data-dock="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Esperienza</span></a></li><li><a href="#projects" data-dock="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>Progetti</span></a></li><li><a href="#contact" data-dock="contact" class="v-dock-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Contatti</span></a></li><li><a href="#insights" data-dock="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg><span>Risorse</span></a></li><li><button type="button" id="v-dock-menu" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button></li></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/site.js?v=6.0.0" defer></script>
-<script src="../assets/js/scene.js?v=6.0.0" defer></script>
-<script src="../assets/js/lab-data.js?v=6.0.0" defer></script>
-<script src="../assets/js/lab.js?v=6.0.0" defer></script>
-<script src="../assets/js/explorer.js?v=6.0.0" defer></script>
-<script src="../assets/js/rack.js?v=6.0.0" defer></script>
-<script src="../assets/js/fx.js?v=6.0.0" defer></script>
-<script src="../assets/js/exec.js?v=6.0.0" defer></script>
+<script src="../assets/js/site.js?v=7.0.0" defer></script>
+<script src="../assets/js/v7.js?v=7.0.0" defer></script>
+<script src="../assets/js/story.js?v=7.0.0" defer></script>
+<script src="../assets/js/scene.js?v=7.0.0" defer></script>
+<script src="../assets/js/lab-data.js?v=7.0.0" defer></script>
+<script src="../assets/js/lab.js?v=7.0.0" defer></script>
+<script src="../assets/js/explorer.js?v=7.0.0" defer></script>
+<script src="../assets/js/rack.js?v=7.0.0" defer></script>
+<script src="../assets/js/fx.js?v=7.0.0" defer></script>
+<script src="../assets/js/exec.js?v=7.0.0" defer></script>
 </body>
 </html>

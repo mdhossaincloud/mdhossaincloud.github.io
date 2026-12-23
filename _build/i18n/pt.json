@@ -1,4 +1,8 @@
 {
+  "ui.more": "Ver tudo",
+  "ui.less": "Ver menos",
+  "ui.menu": "Menu",
+  "ui.quicknav": "Navegação rápida",
   "meta.title": "Md Hossain | Especialista em suporte e operações de TI, Daca, Bangladesh",
   "meta.description": "Md Hossain é especialista em suporte e operações de TI em Dhaka e cofundador da Fixible IT, com mais de 8 anos em TI empresarial: Microsoft 365, Active Directory, redes MikroTik e videovigilância IP, além de desenvolvimento web e automação com IA.",
   "ui.skip": "Ir para o conteúdo",
@@ -134,7 +138,7 @@
   "pj.cw": "Aplicação Windows para imprimir cheques de bancos do Bangladesh e gerir os cheques do escritório.",
   "pj.cw.s": "No ar",
   "pj.cc": "Este site: um portefólio estático e leve em 9 línguas, com uma vista de rede 3D feita à mão, um laboratório interativo e 12 ferramentas de TI gratuitas.",
-  "pj.cc.s": "Versão 6, dezembro de 2026",
+  "pj.cc.s": "Versão 7, dezembro de 2026",
   "pj.ennote": "Os estudos de caso detalhados estão escritos em inglês.",
   "in.title": "Aprender como funciona a TI empresarial",
   "in.sub": "Explicações interativas dos conceitos de redes e sistemas por detrás do suporte diário. Escolha um tema e avance passo a passo. As explicações estão em inglês.",

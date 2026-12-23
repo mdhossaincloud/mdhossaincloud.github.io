@@ -1,4 +1,8 @@
 {
+  "ui.more": "Alles anzeigen",
+  "ui.less": "Weniger anzeigen",
+  "ui.menu": "Menü",
+  "ui.quicknav": "Schnellnavigation",
   "meta.title": "Md Hossain | Spezialist für IT-Support und IT-Betrieb, Dhaka, Bangladesch",
   "meta.description": "Md Hossain ist Spezialist für IT-Support und IT-Betrieb in Dhaka und Mitgründer von Fixible IT, mit mehr als 8 Jahren Erfahrung in Unternehmens-IT: Microsoft 365, Active Directory, MikroTik-Netzwerke und IP-Videoüberwachung, dazu Webentwicklung und KI-Automatisierung.",
   "ui.skip": "Zum Inhalt springen",
@@ -134,7 +138,7 @@
   "pj.cw": "Windows-Anwendung zum Bedrucken von Schecks bangladeschischer Banken und zur Verwaltung von Scheckabläufen im Büro.",
   "pj.cw.s": "Live",
   "pj.cc": "Diese Website: ein statisches, schlankes Portfolio in 9 Sprachen mit handgebauter 3D-Netzwerkansicht, interaktivem Lab und 12 kostenlosen IT-Tools.",
-  "pj.cc.s": "Version 6, Dezember 2026",
+  "pj.cc.s": "Version 7, Dezember 2026",
   "pj.ennote": "Ausführliche Fallstudien sind auf Englisch verfasst.",
   "in.title": "Wissen: So funktioniert Unternehmens-IT",
   "in.sub": "Interaktive Erklärungen der Netzwerk- und Systemkonzepte hinter dem IT-Alltag. Wählen Sie ein Thema und gehen Sie es Schritt für Schritt durch. Die Erklärungen sind auf Englisch.",
