@@ -4,58 +4,52 @@
   "title_key": "meta.title",
   "desc_key": "meta.description",
   "ogtype": "profile",
-  "scripts": ["v7.js", "story.js", "scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js", "exec.js"]
+  "scripts": ["v7.js", "scene.js", "lab-data.js", "lab.js", "explorer.js", "rack.js", "fx.js", "exec.js"]
 } -->
 <main id="main" class="x-home">
 
-<!-- 1 + 2. The story: portrait -> signal -> figures. story.js draws it; without WebGL or with
-     reduced motion this is a normal hero followed by a normal grid of figures. -->
-<div class="v-story" id="v-story">
-<canvas class="v-gl" id="v-gl" aria-hidden="true"></canvas>
-
-<section class="x-hero v-hero" aria-labelledby="hero-title">
-  <div class="v-ghost" aria-hidden="true"><span>HOSSAIN</span></div>
-  <div class="wrap v-hero-grid">
-    <figure class="v-portrait" id="v-portrait">
-      <img src="{{root}}assets/img/hossain-cutout.webp" srcset="{{root}}assets/img/hossain-cutout-480.webp 480w, {{root}}assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 88vw, 44vw" alt="{{t:about.portraitalt}}" width="720" height="960" fetchpriority="high" decoding="async">
+<!-- 1. Opening: who, what, proof, contact. One field of colour, no script needed. -->
+<section class="o-hero" data-tone="#1d4ed8" aria-labelledby="hero-title">
+  <div class="o-grid">
+    <h1 id="hero-title">Md Hossain <span>{{t:hero.role}}</span></h1>
+    <div class="o-now">
+      <p><b>{{t:role.mkr}}</b></p>
+      <p><b>{{t:role.fx}}, <span lang="en">Fixible IT</span></b></p>
+    </div>
+    <p class="o-avail">{{t:hero.avail}}</p>
+    <figure class="o-pic">
+      <img src="{{root}}assets/img/hossain-cutout.webp" srcset="{{root}}assets/img/hossain-cutout-480.webp 480w, {{root}}assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 68vw, 44vw" alt="{{t:about.portraitalt}}" width="720" height="960" fetchpriority="high" decoding="async">
     </figure>
-    <div class="v-copy">
-      <p class="x-eyebrow"><b>Md Hossain</b><span>{{t:hero.role}}</span></p>
-      <h1 id="hero-title">{{t:hero.h1a}} <span>{{t:hero.h1b}}</span></h1>
-      <p class="x-avail"><i aria-hidden="true"></i>{{t:hero.avail}}</p>
-      <div class="btns">
-        <a class="btn primary big" href="#experience">{{t:hero.cta1}} {{icon:arrow}}</a>
-        <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} <span class="v-wide">{{t:hero.cta.cv}}</span><span class="v-narrow">{{t:ui.cv}}</span></a>
-      </div>
+    <div class="o-act">
+      <a class="btn primary big" href="#contact">{{icon:mail}} {{t:hero.cta2}}</a>
+      <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} <span class="v-wide">{{t:hero.cta.cv}}</span><span class="v-narrow">{{t:ui.cv}}</span></a>
+      <a class="o-mail" href="mailto:mdhossain.cloud@gmail.com">mdhossain.cloud@gmail.com</a>
     </div>
-    <div class="v-more">
-      <p class="lead">{{t:hero.lead}}</p>
-    </div>
-    <dl class="v-facts">
-      <div><dt>{{t:hero.now.k}}</dt><dd>{{t:role.mkr}}</dd></div>
-      <div><dt>{{t:hero.also.k}}</dt><dd>{{t:role.fx}}, <span lang="en">Fixible IT</span></dd></div>
-      <div><dt>{{t:spec.exp.k}}</dt><dd>{{t:spec.exp.v}}</dd></div>
-      <div><dt>{{t:spec.focus.k}}</dt><dd>{{t:spec.focus.v}}</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
-  <div class="wrap v-pin">
-    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <header class="x-head x-head-row">
-      <h2 id="ac-title">{{t:ac.title}}</h2>
-      <p class="x-sub">{{t:ac.sub}}</p>
-    </header>
-    <dl class="figures x-figures" id="v-figures">
-      <div><dt>{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> <span>{{t:ac.f1.v}}</span></dd></div>
-      <div><dt>{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> <span>{{t:ac.f2.v}}</span></dd></div>
-      <div><dt>{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> <span>{{t:ac.f5.v}}</span></dd></div>
-      <div><dt>{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> <span>{{t:ac.f3.v}}</span></dd></div>
-      <div><dt>{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> <span>{{t:ac.f6.v}}</span></dd></div>
+<!-- 2. Proof: the figures from the CV, on the lower edge of the first screen -->
+<section class="o-proof band-dark" id="achievements" aria-labelledby="ac-title">
+  <h2 class="sr-only" id="ac-title">{{t:ac.title}}</h2>
+  <dl class="wrap">
+    <div><dt class="sr-only">{{t:ac.f1.k}}</dt><dd><b>{{t:ac.f1.n}}</b> {{t:ac.f1.v}}</dd></div>
+    <div><dt class="sr-only">{{t:ac.f2.k}}</dt><dd><b>{{t:ac.f2.n}}</b> {{t:ac.f2.v}}</dd></div>
+    <div><dt class="sr-only">{{t:ac.f5.k}}</dt><dd><b>{{t:ac.f5.n}}</b> {{t:ac.f5.v}}</dd></div>
+    <div><dt class="sr-only">{{t:ac.f3.k}}</dt><dd><b>{{t:ac.f3.n}}</b> {{t:ac.f3.v}}</dd></div>
+    <div><dt class="sr-only">{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> {{t:ac.f6.v}}</dd></div>
+  </dl>
+</section>
+
+<!-- 3. In short -->
+<div class="o-brief">
+  <div class="wrap">
+    <p class="o-lead">{{t:hero.lead}}</p>
+    <dl>
+      <div><dt>{{t:spec.focus.k}}</dt><dd>{{t:spec.focus.v}}</dd></div>
+      <div><dt>{{t:about.f.base.k}}</dt><dd>{{t:about.f.base.v}}</dd></div>
+      <div><dt>{{t:about.f.lang.k}}</dt><dd>{{t:about.f.lang.v}}</dd></div>
     </dl>
   </div>
-</section>
 </div>
 
 <!-- 5. Professional experience -->
@@ -70,7 +64,7 @@
       <li class="role current" data-tone="#1d4ed8">
         <div class="when">{{t:xp.mkr.when}}</div>
         <div class="body">
-          <h3>{{t:xp.mkr.title}}</h3>
+          <h3>{{job:xp.mkr.title}}</h3>
           <p class="org"><span lang="en">MKR Group</span>, {{t:common.dhaka}}</p>
           <ul>
             <li>{{t:xp.mkr.b1}}</li>
@@ -99,7 +93,7 @@
       <li class="role" data-tone="paper">
         <div class="when">{{t:xp.alif.when}}</div>
         <div class="body">
-          <h3>{{t:xp.alif.title}}</h3>
+          <h3>{{job:xp.alif.title}}</h3>
           <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, {{t:common.dhaka}}</p>
           <ul>
             <li>{{t:xp.alif.b1}}</li>

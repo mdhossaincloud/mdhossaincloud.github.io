@@ -34,14 +34,13 @@
 <meta name="twitter:image" content="https://mdhossaincloud.github.io/assets/img/og-card.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=7.0.0">
-<link rel="stylesheet" href="../assets/css/exec.css?v=7.0.0">
-<link rel="stylesheet" href="../assets/css/v7.css?v=7.0.0">
+<link rel="stylesheet" href="../assets/css/site.css?v=8.0.0">
+<link rel="stylesheet" href="../assets/css/exec.css?v=8.0.0">
+<link rel="stylesheet" href="../assets/css/v7.css?v=8.0.0">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
-(function(){var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 <script>window.I18N={"copied":"邮箱地址已复制","copyfail":"复制失败。邮箱地址为 ","step":"第 {n} 步，共 {m} 步","prev":"上一步","next":"下一步","play":"播放全部步骤","pause":"暂停","mailsubject":"网站咨询","types":{"cloud":["云服务","Microsoft 365 及其他在线服务：邮件、身份和文件，通过互联网访问。"],"isp":["互联网 / 运营商","连接所有办公室的公共网络，负责链路质量监测和向运营商报障。"],"fw":["边界防火墙与路由器","过滤流量、执行 NAT，并终结站点间 VPN 隧道。"],"rt":["分支路由器","MikroTik 级边界路由器：提供上网、路由以及连接总部的 VPN 隧道。"],"sw":["核心 / 接入交换机","连接有线设备，并用 VLAN 隔离流量。"],"srv":["服务器","本地服务，例如文件共享、目录或管理工具。"],"ap":["Wi-Fi 接入点","无线覆盖。信道规划和认证方式决定了它的可靠程度。"],"pc":["工作站","大多数支持工作的落点：安装配置、权限、更新和故障排查。"],"cam":["IP 摄像机","通过以太网供电（PoE），在独立 VLAN 上向 NVR 传输视频。"],"nvr":["NVR","网络录像机：录制摄像机画面，并按规定的保存期保留录像。"]},"sites":["总部","分支机构 A","分支机构 B"],"vpn":"站点间 VPN","exTabs":"选择设备","exAssembled":"组装","exExploded":"分解","exBar":"拖动以拆开设备","exHint":"拖动滑块拆开设备，再悬停或轻点某个部件，查看它的作用。","exWhat":"它的作用","exCheck":"我会检查什么","dx":{"router":{"name":"路由器","short":"MikroTik 级","parts":{"base":{"n":"机身与底板","w":"机壳固定所有电路板并导出热量。许多路由器依靠金属机身作为被动散热片。","k":"通风与安装方式。在高温机柜里，我会先看温度，再怀疑路由器本身。"},"psu":{"n":"电源输入与稳压","w":"将供电（DC 适配器或 PoE-in）转换为 CPU、内存和端口所需的多路稳定电压。","k":"输入电压和适配器。电源即将失效时，会出现随机重启，日志中也会有“断电”记录。"},"pcb":{"n":"主板（PCB）","w":"所有芯片都插接其上的绿色电路板。铜走线在 CPU、内存、交换芯片和端口之间传输数据。","k":"现场很少动它：主板故障通常意味着更换，所以我会备好经过测试的配置备份。"},"cpu":{"n":"CPU 与散热片","w":"运行操作系统并负责运算：路由、NAT、防火墙规则和 VPN 加密。","k":"CPU 负载。在 RouterOS 上：/system resource print。负载偏高往往是因为防火墙规则绕过了快速通道（fast path）。"},"ram":{"n":"RAM 与闪存","w":"RAM 保存实时连接表和路由。闪存存放固件和已保存的配置。","k":"可用内存和最近一次的配置导出。闪存断电后数据仍在，RAM 则不会。"},"sw":{"n":"交换芯片","w":"通过硬件在 LAN 端口之间转发帧，使普通的本地流量不会占用 CPU。","k":"VLAN 和 bridge 设置。如果硬件卸载（hardware offload）被关闭，本地流量会回落到 CPU 处理而变慢。"},"eth":{"n":"以太网端口与磁性元件","w":"带隔离变压器的 RJ45 插座。它们与所连设备协商速率和双工模式。","k":"连接指示灯、线缆测试和协商速率。链路停在 100 Mbps 通常意味着线缆或水晶头压接有问题。"},"cover":{"n":"顶盖与状态 LED","w":"封住机箱，并通过 LED 显示电源、链路和活动状态，这是最快的健康检查方式。","k":"登录之前先看 LED 的状态。链路常亮、活动灯闪烁、没有琥珀色警告。"}}},"switch":{"name":"可管理 PoE 交换机","short":"局域网核心","parts":{"base":{"n":"机架机箱","w":"19 英寸金属机箱，固定在机架上，并引导气流由前向后流动。","k":"机架螺丝、通风口是否畅通以及线缆是否有应力释放。气流受阻会缩短交换机的寿命。"},"psu":{"n":"电源与 PoE 功率预算","w":"将市电转换为电子器件所需的电源，并提供所有受电端口（摄像头、电话、接入点）共用的 PoE 功率预算。","k":"PoE 功率预算。多接一台超出预算的摄像头，会导致端口掉线或不供电。"},"pcb":{"n":"主板（PCB）","w":"连接交换芯片、管理 CPU、内存以及每个端口电路。","k":"主板故障只能更换；真正节省时间的是配置备份。"},"asic":{"n":"交换 ASIC 与散热片","w":"以线速转发帧，并维护 MAC 地址表，即记录各设备连接在哪个端口之后的列表。","k":"设备“消失”时查看 MAC 表：先显示它，找到端口，再检查线缆和 VLAN。"},"cpu":{"n":"管理 CPU 与闪存","w":"一颗小型处理器，运行网页和命令行界面、VLAN 以及生成树逻辑。它不转发流量。","k":"配置备份和固件版本。管理 CPU 繁忙只会拖慢管理页面，不会拖慢网络。"},"sfp":{"n":"SFP+ 上行笼口","w":"用于光纤或直连模块的插槽，用作交换机之间或连接路由器的高速上行链路。","k":"模块类型和光功率。混用或不受支持的模块是“无链路”的常见原因。"},"ports":{"n":"RJ45 PoE 端口","w":"铜缆端口，传输数据；在 PoE 端口上，还能通过同一根线缆为受电设备供电。","k":"端口状态、速率、PoE 功耗和错误计数。CRC 错误不断增加说明线缆有问题。"},"cover":{"n":"顶盖与通风口","w":"保护主板并引导气流；前面板 LED 反映各端口的状态。","k":"某个端口出现琥珀色 LED，或整排熄灭，能让我在打开网页之前就知道从哪里查起。"}}},"ap":{"name":"Wi-Fi 接入点","short":"无线","parts":{"mount":{"n":"安装底板","w":"将设备固定在天花板或墙面上并决定其高度，这对覆盖范围的影响不亚于各项设置。","k":"安装在较高的中心位置，远离金属。覆盖问题往往就是位置问题。"},"pd":{"n":"PoE 输入与电源调节","w":"通过一根网线同时获取电力和数据，并转换为射频模块和处理器所需的电源。","k":"交换机端口的 PoE 等级和线缆长度。PoE 供电不足会使射频降速或重启。"},"pcb":{"n":"主板（PCB）","w":"承载处理器、射频模块和有线以太网接口。","k":"固件版本和运行时间；频繁重启通常源于供电或固件。"},"soc":{"n":"SoC（控制器 CPU）","w":"运行接入点软件：客户端关联、漫游、VLAN 打标和安全功能。","k":"已连接客户端数量。单个 AP 上客户端过多属于容量问题，而不是信号问题。"},"radio":{"n":"Wi-Fi 射频模块（2.4 和 5 GHz）","w":"两个射频模块：2.4 GHz 穿墙距离更远，5 GHz 在较短距离内速度更快。","k":"信道和信号强度。邻近网络占用同一信道，是 Wi-Fi 变慢的常见原因。"},"ant":{"n":"天线阵列","w":"印刷式或内置天线，决定信号的指向；吸顶式设备向下辐射。","k":"朝向和遮挡物。不要把它藏在金属吊顶板上方或机柜里面。"},"dome":{"n":"外罩与状态 LED","w":"塑料外罩对无线电波透明；LED 显示启动、就绪和故障状态。","k":"先看 LED 状态，再看控制器中该设备的状态。"}}},"camera":{"name":"IP 摄像头","short":"监控","parts":{"base":{"n":"安装底座与进线口","w":"固定在天花板或墙面上并固定网线。防水密封圈可防止潮气进入。","k":"密封圈和防水接头。外壳进水是室外摄像头损坏最常见的原因。"},"pcb":{"n":"主板（SoC 与内存）","w":"处理器负责压缩视频（H.264 / H.265）、运行 Web 服务器并支持各种网络协议。","k":"码流设置。码率和帧率既决定画质，也决定所需的存储空间。"},"sd":{"n":"microSD 卡槽","w":"可选的本地录像功能，在通往录像机的网络中断时起到保底作用。","k":"存储卡的健康状况和写入寿命。请使用适合连续录像的存储卡。"},"sensor":{"n":"图像传感器板","w":"将光线转换为数字图像。传感器越大，收集的光线越多，对夜间拍摄越有利。","k":"夜间画质以及面对明亮窗户时的表现（宽动态范围）。"},"lens":{"n":"镜头组件","w":"将场景聚焦到传感器上。焦距决定视场角：焦距短则视野宽，焦距长则画面被放大。","k":"安装时的对焦和视场角。镜头脏污或起雾看起来就像摄像头故障。"},"ir":{"n":"红外 LED","w":"不可见光，让摄像头在黑暗中也能成像。黑白夜视模式由光线传感器触发。","k":"附近墙面的反射或半球罩的眩光。安装时远离会把红外光反射回来的表面。"},"dome":{"n":"半球罩","w":"透明、抗冲击的半球罩，保护镜头，并隐藏摄像头的朝向。","k":"划痕和冷凝水。清洁它属于预防性维护的一部分。"}}},"pc":{"name":"台式电脑","short":"工作站","parts":{"case":{"n":"机箱与框架","w":"钢制框架，容纳所有部件、屏蔽电子元件，并引导气流从前部风扇流向后部。","k":"灰尘。滤网或风扇堵塞是办公电脑发热、变慢的最常见原因。"},"psu":{"n":"电源（PSU）","w":"将市电交流电转换为主板、硬盘和显卡使用的低压直流电，并保护它们免受浪涌冲击。","k":"功率余量和使用年限。老化的电源会在高负载时导致随机关机。"},"drive":{"n":"SSD / 硬盘","w":"用于永久存储操作系统和文件。SSD 没有活动部件，几秒钟即可启动。","k":"SMART 健康状态和剩余空间。硬盘即将损坏时会先发出征兆：启动变慢、卡顿、发出咔嗒声。"},"mobo":{"n":"主板","w":"连接 CPU、内存、存储、显卡和所有端口的主电路板。","k":"BIOS 版本，以及主板是否识别全部 RAM 和硬盘。"},"cpu":{"n":"CPU 与散热器","w":"运行所有程序的处理器，上方装有散热片和风扇来带走热量。","k":"温度和导热硅脂。待机温度偏高通常意味着散热器松动或硅脂干涸。"},"ram":{"n":"内存（RAM）条","w":"为已打开的程序提供高速工作内存。RAM 越大，电脑变慢之前能同时打开的程序越多。","k":"如果电脑发出蜂鸣声或无法启动，先重新插拔内存条。"},"gpu":{"n":"显卡","w":"负责在屏幕上绘制画面。办公电脑通常使用 CPU 内置的显示核心，而不是独立显卡。","k":"显示线缆和驱动。风扇转动但黑屏，往往意味着显卡松动或显示器输入源不对。"},"lid":{"n":"侧板与前置风扇","w":"可拆卸的侧板方便打开机箱；风扇从前面吸入冷空气，再把热空气从后面排出。","k":"机箱周围的空间。电脑紧贴墙壁或放在柜子里会过热。"}}},"laptop":{"name":"笔记本电脑","short":"移动设备","parts":{"base":{"n":"底壳","w":"底部装有橡胶脚垫和通风口，许多商务机型还设有维修检修盖。","k":"通风口被放在柔软表面上会导致过热。使用硬质桌面或散热支架会有帮助。"},"batt":{"n":"电池","w":"锂离子电池组，在没有插座的地方为笔记本供电。会随充放电循环而损耗。","k":"电池健康报告（powercfg /batteryreport）。电池鼓包必须立即更换。"},"mobo":{"n":"主板","w":"一块紧凑的主板集成了 CPU、内存、接口和无线模块。它是最昂贵的更换部件。","k":"只接充电器（取下电池）进行测试，以区分主板故障和电池故障。"},"cpu":{"n":"CPU 与散热风扇","w":"处理器，以及一个带热管的小风扇，把热量导向通风口。","k":"风扇噪音和温度。清理风扇可以让许多旧笔记本恢复性能。"},"ssd":{"n":"SSD 与 Wi-Fi 网卡","w":"SSD 存储全部数据；小巧的 Wi-Fi 网卡负责连接无线网络。","k":"硬盘健康状况，以及笔记本搜不到网络时的 Wi-Fi 驱动。"},"deck":{"n":"键盘与触控板","w":"上部面板，包含按键、触控板和掌托，通过薄排线与主板相连。","k":"液体泼溅。立即关机，清理并晾干后再开机。"},"lid":{"n":"屏幕盖与显示屏","w":"LCD 面板，边框内有摄像头和天线。铰链内部走显示排线。","k":"屏幕碎裂或闪烁通常是铰链处的屏线问题，而不是主板问题。"}}},"phone":{"name":"手机","short":"智能手机","parts":{"back":{"n":"后盖","w":"玻璃或聚合物后盖。在许多手机上，NFC 和无线充电线圈就装在其中。","k":"裂纹会让水渗入。手机壳和屏幕保护膜是最便宜的“维修方案”。"},"batt":{"n":"电池","w":"扁平的锂聚合物电芯，约占手机体积的一半。","k":"设置中的电池健康度。高温和完全放电循环对电池损耗最快。"},"pcb":{"n":"主板","w":"围绕电池折叠排布的小型电路板，承载处理器、内存和射频模块。","k":"进液损坏可通过 SIM 卡托内部的小型指示标识看出。"},"soc":{"n":"芯片（SoC）与基带","w":"一颗芯片集成了 CPU、图形处理器、AI 引擎，以及蜂窝基带和 Wi-Fi 射频。","k":"系统更新。系统更新能解决大多数关于变慢和耗电的投诉。"},"cam":{"n":"摄像头模组","w":"镜头、小型图像传感器和防抖组件。手机摄像头在很大程度上依赖软件处理。","k":"先擦拭镜头；大多数“拍照模糊”的问题其实只是有污渍。"},"disp":{"n":"显示面板","w":"OLED 或 LCD 层，加上识别手指的触摸传感器。","k":"误触（鬼触）通常意味着触控层损坏，或屏幕保护膜质量不佳。"},"glass":{"n":"盖板玻璃","w":"经过强化的玻璃，保护显示屏并构成手机的正面。","k":"使用钢化玻璃保护膜，并避免把钥匙放在同一个口袋里。"}}},"server":{"name":"机架式服务器","short":"计算","parts":{"base":{"n":"机箱","w":"1U 钢制机箱，固定在机架上，并引导冷空气从前部风扇流向后部。","k":"导轨是否安装到位，以及前后是否有畅通的气流。气流受阻会缩短服务器寿命。"},"psu":{"n":"冗余电源","w":"将市电转换为主板所需的电源。服务器通常配备两个，这样一个故障时不会造成停机。","k":"两个电源都亮着，并且接在不同的供电线路（或 UPS）上。"},"drives":{"n":"硬盘位","w":"用于 SSD 或硬盘的热插拔插槽，通常组成 RAID 阵列。","k":"硬盘指示灯和 RAID 健康状态。在第二块硬盘出故障之前，先更换已损坏的硬盘。"},"pcb":{"n":"主板","w":"承载 CPU 插座、内存插槽、存储控制器和网络端口。","k":"固件和 BIOS 版本，以及是否检测到全部内存和硬盘。"},"cpu":{"n":"CPU 与散热片","w":"运行所有服务的处理器，带有鳍片散热片，把热量交给气流带走。","k":"温度和负载。待机温度偏高意味着有灰尘或导热硅脂干涸。"},"ram":{"n":"内存模块","w":"高速工作内存。服务器使用带纠错功能的 ECC 内存，可修复单比特错误。","k":"日志中的内存错误。重复出现的错误指向某一根有问题的内存条。"},"cover":{"n":"顶盖与风扇","w":"封住机箱，并固定风扇墙，让气流流过发热部件。","k":"风扇转速和噪音。风扇停转会在几分钟内导致过热关机。"}}},"nvr":{"name":"NVR 录像机","short":"监控存储","parts":{"base":{"n":"机箱","w":"紧凑的金属机箱，容纳硬盘和主板，并使其免受灰尘侵害。","k":"通风。NVR 放在封闭的柜子里会过热并丢失录像。"},"psu":{"n":"电源","w":"为硬盘和主板供电。通常是带小风扇的内置适配器。","k":"稳定的供电或 UPS。断电是录像文件损坏的主要原因。"},"disks":{"n":"监控专用硬盘","w":"专为持续写入设计的硬盘，在保留期内存储所有摄像头的视频。","k":"硬盘健康状况和剩余空间。保留天数 = 磁盘空间 ÷ 每日录像大小。"},"pcb":{"n":"主板","w":"连接视频处理器、内存以及用于摄像头的 PoE 或网络端口。","k":"固件版本。更新能修复许多回放和摄像头兼容性故障。"},"soc":{"n":"视频处理器","w":"同时解码并录制多路摄像头码流，并向应用提供实时预览。","k":"CPU 负载和码流设置。高码率摄像头过多会使其过载。"},"cover":{"n":"顶盖与 LED","w":"前面板 LED 显示电源、网络和硬盘活动状态。","k":"硬盘 LED 闪烁表示正在录像。常亮或熄灭则需要检查。"}}},"ups":{"name":"UPS","short":"后备电源","parts":{"base":{"n":"外壳底座","w":"承载沉重电池的坚固底座。","k":"放在坚硬、水平的表面上，周围留出空气流通的空间。"},"batt":{"n":"电池组","w":"密封铅酸或锂电池，在停电期间维持设备运行。","k":"电池年限。它们可用三到五年；每年测试一次续航时间。"},"inv":{"n":"逆变器板","w":"将电池的直流电转换回洁净的交流电，并在毫秒内完成切换。","k":"自检结果以及任何过载告警。"},"trans":{"n":"变压器","w":"升高或降低电压，并平滑电源的电压骤降和浪涌。","k":"发热和嗡嗡声。变压器又热又吵意味着过载。"},"panel":{"n":"显示面板","w":"显示负载、电池电量和告警。","k":"负载百分比。保持在大约 80% 以下，以留出余量。"},"cover":{"n":"顶盖","w":"包裹所有部件并散热。","k":"保持通风口畅通。"}}},"printer":{"name":"办公打印机","short":"打印与扫描","parts":{"tray":{"n":"纸盒与底座","w":"存放纸叠，并每次送出一张纸。","k":"纸张类型和纸盒导板。大多数卡纸是因为纸张不对或导板松动。"},"toner":{"n":"碳粉盒","w":"盛放碳粉，碳粉被定影到纸上形成打印内容。","k":"碳粉余量，并使用匹配的粉盒以避免出现条纹。"},"fuser":{"n":"定影组件","w":"加热的辊筒，将碳粉熔融在纸上。","k":"打印件出现污迹或褶皱，说明定影组件已磨损。触摸前先让它冷却。"},"feed":{"n":"进纸辊","w":"橡胶辊，把纸从纸盒拉入机器。","k":"当它一次拉两张纸或一张也拉不进时，清洁或更换已老化打滑的辊子。"},"scan":{"n":"扫描平板与输稿器","w":"带自动输稿器的玻璃扫描平板，用于复印和扫描文件。","k":"清洁玻璃。每份复印件上都有条纹，通常是玻璃条脏了。"}}},"onu":{"name":"光纤猫（ONU）","short":"运营商链路","parts":{"base":{"n":"底座","w":"固定主板，并可让设备立放或壁挂。","k":"保持凉爽，并远离路由器的 Wi-Fi。"},"pcb":{"n":"主板","w":"连接光模块、处理器和以太网端口。","k":"先检查指示灯再重启；许多运营商会锁定配置。"},"optic":{"n":"光模块","w":"将光纤中的光脉冲转换为电信号数据，反之亦然。","k":"PON 和 LOS 指示灯。LOS 灯为红色表示没有来自外线的光信号：请检查光纤。"},"soc":{"n":"处理器","w":"负责与运营商的连接，并把流量转交给你的路由器。","k":"固件由运营商管理；持续性故障请向其报告。"},"cover":{"n":"外壳与 LED","w":"带有电源、PON、LOS 和 LAN 指示灯的外壳。","k":"先看 LED：PON 常亮、LOS 熄灭、LAN 闪烁。"}}}}};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mdhossaincloud.github.io/#person","name":"Md Hossain","alternateName":"Md. Hossain","url":"https://mdhossaincloud.github.io/","email":"mailto:mdhossain.cloud@gmail.com","jobTitle":"Senior IT Officer","worksFor":{"@type":"Organization","name":"MKR Group"},"affiliation":{"@type":"Organization","name":"Fixible IT","url":"https://fixibleit.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsLanguage":["bn","en"],"knowsAbout":["IT support","Systems administration","Network administration","Microsoft 365 administration","Active Directory","Group Policy","MikroTik","Site-to-site VPN","VLAN","IP CCTV and NVR","IT asset management","PowerShell","WordPress","WooCommerce"],"sameAs":["https://www.linkedin.com/in/mdhossain-cloud","https://github.com/mdhossaincloud"]},{"@type":"WebSite","@id":"https://mdhossaincloud.github.io/#website","url":"https://mdhossaincloud.github.io/","name":"Md Hossain","inLanguage":["en","de","fr","es","it","pt","nl","zh-Hans","bn"],"publisher":{"@id":"https://mdhossaincloud.github.io/#person"}},{"@type":"ProfilePage","url":"https://mdhossaincloud.github.io/zh/","inLanguage":"zh-Hans","mainEntity":{"@id":"https://mdhossaincloud.github.io/#person"}}]}</script>
@@ -49,7 +48,7 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site-header" id="top">
+<header class="site-header band-dark v-solid" style="--bg:#1d4ed8" id="top">
   <div class="wrap bar">
     <a class="brand" href="../">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sf-2)" stroke="var(--ln-2)"/><path d="M6 22V10l4.5 6 4.5-6v12" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 10v12M26 10v12M19 16h7" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Md Hossain<small>IT 支持与运维专员</small></span>
@@ -68,54 +67,48 @@
 </header>
 <main id="main" class="x-home">
 
-<!-- 1 + 2. The story: portrait -> signal -> figures. story.js draws it; without WebGL or with
-     reduced motion this is a normal hero followed by a normal grid of figures. -->
-<div class="v-story" id="v-story">
-<canvas class="v-gl" id="v-gl" aria-hidden="true"></canvas>
-
-<section class="x-hero v-hero" aria-labelledby="hero-title">
-  <div class="v-ghost" aria-hidden="true"><span>HOSSAIN</span></div>
-  <div class="wrap v-hero-grid">
-    <figure class="v-portrait" id="v-portrait">
-      <img src="../assets/img/hossain-cutout.webp" srcset="../assets/img/hossain-cutout-480.webp 480w, ../assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 88vw, 44vw" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
+<!-- 1. Opening: who, what, proof, contact. One field of colour, no script needed. -->
+<section class="o-hero" data-tone="#1d4ed8" aria-labelledby="hero-title">
+  <div class="o-grid">
+    <h1 id="hero-title">Md Hossain <span>IT 支持与运维专员</span></h1>
+    <div class="o-now">
+      <p><b>高级 IT 主管，MKR Group</b></p>
+      <p><b>联合创始人兼技术负责人, <span lang="en">Fixible IT</span></b></p>
+    </div>
+    <p class="o-avail">可搬迁至欧洲工作，需要雇主担保工作许可。</p>
+    <figure class="o-pic">
+      <img src="../assets/img/hossain-cutout.webp" srcset="../assets/img/hossain-cutout-480.webp 480w, ../assets/img/hossain-cutout.webp 720w" sizes="(max-width: 720px) 68vw, 44vw" alt="Md Hossain" width="720" height="960" fetchpriority="high" decoding="async">
     </figure>
-    <div class="v-copy">
-      <p class="x-eyebrow"><b>Md Hossain</b><span>IT 支持与运维专员</span></p>
-      <h1 id="hero-title">打造可靠的 IT。 <span>构建智能的数字化解决方案。</span></h1>
-      <p class="x-avail"><i aria-hidden="true"></i>可搬迁至欧洲工作，需要雇主担保工作许可。</p>
-      <div class="btns">
-        <a class="btn primary big" href="#experience">查看我的经历 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span class="v-wide">下载我的简历</span><span class="v-narrow">简历（PDF）</span></a>
-      </div>
+    <div class="o-act">
+      <a class="btn primary big" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> 与我联系</a>
+      <a class="btn big" href="../cv/MD_Hossain_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span class="v-wide">下载我的简历</span><span class="v-narrow">简历（PDF）</span></a>
+      <a class="o-mail" href="mailto:mdhossain.cloud@gmail.com">mdhossain.cloud@gmail.com</a>
     </div>
-    <div class="v-more">
-      <p class="lead">IT 支持与运维专员，在企业 IT 运维、多站点基础设施、Microsoft 365 和网络方面拥有 8 年以上经验。作为 Fixible IT 的联合创始人兼技术负责人，我还开发网站、业务软件和 AI 自动化系统。</p>
-    </div>
-    <dl class="v-facts">
-      <div><dt>现任职位</dt><dd>高级 IT 主管，MKR Group</dd></div>
-      <div><dt>同时</dt><dd>联合创始人兼技术负责人, <span lang="en">Fixible IT</span></dd></div>
-      <div><dt>经验</dt><dd>8 年以上企业 IT 经验</dd></div>
-      <div><dt>专注领域</dt><dd>Microsoft 365、网络、自动化</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="x-metrics band-dark" id="achievements" aria-labelledby="ac-title">
-  <div class="wrap v-pin">
-    <div class="v-ticks" id="v-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <header class="x-head x-head-row">
-      <h2 id="ac-title">主要成果</h2>
-      <p class="x-sub">以下数据来自我的工作。</p>
-    </header>
-    <dl class="figures x-figures" id="v-figures">
-      <div><dt>经验</dt><dd><b>8+</b> <span>年企业 IT 经验</span></dd></div>
-      <div><dt>支持用户</dt><dd><b>150+</b> <span>名用户，分布于 4 个地区办公室</span></dd></div>
-      <div><dt>可靠性</dt><dd><b>99.9%</b> <span>多地点网络可用性</span></dd></div>
-      <div><dt>视频监控</dt><dd><b>256</b> <span>台 IP 摄像机，分布于 6 个地点</span></dd></div>
-      <div><dt>自动化</dt><dd><b>10</b> <span>个在自托管 n8n 上搭建的工作流</span></dd></div>
+<!-- 2. Proof: the figures from the CV, on the lower edge of the first screen -->
+<section class="o-proof band-dark" id="achievements" aria-labelledby="ac-title">
+  <h2 class="sr-only" id="ac-title">主要成果</h2>
+  <dl class="wrap">
+    <div><dt class="sr-only">经验</dt><dd><b>8+</b> 年企业 IT 经验</dd></div>
+    <div><dt class="sr-only">支持用户</dt><dd><b>150+</b> 名用户，分布于 4 个地区办公室</dd></div>
+    <div><dt class="sr-only">可靠性</dt><dd><b>99.9%</b> 多地点网络可用性</dd></div>
+    <div><dt class="sr-only">视频监控</dt><dd><b>256</b> 台 IP 摄像机，分布于 6 个地点</dd></div>
+    <div><dt class="sr-only">自动化</dt><dd><b>10</b> 个在自托管 n8n 上搭建的工作流</dd></div>
+  </dl>
+</section>
+
+<!-- 3. In short -->
+<div class="o-brief">
+  <div class="wrap">
+    <p class="o-lead">IT 支持与运维专员，在企业 IT 运维、多站点基础设施、Microsoft 365 和网络方面拥有 8 年以上经验。作为 Fixible IT 的联合创始人兼技术负责人，我还开发网站、业务软件和 AI 自动化系统。</p>
+    <dl>
+      <div><dt>专注领域</dt><dd>Microsoft 365、网络、自动化</dd></div>
+      <div><dt>所在地</dt><dd>孟加拉国达卡</dd></div>
+      <div><dt>语言</dt><dd>孟加拉语（母语），英语（工作语言）</dd></div>
     </dl>
   </div>
-</section>
 </div>
 
 <!-- 5. Professional experience -->
@@ -130,7 +123,7 @@
       <li class="role current" data-tone="#1d4ed8">
         <div class="when">2020 年 2 月至今</div>
         <div class="body">
-          <h3>高级 IT 主管（Senior IT Officer；至 2024 年 12 月任 IT 专员）</h3>
+          <h3>高级 IT 主管 <small>Senior IT Officer；至 2024 年 12 月任 IT 专员</small></h3>
           <p class="org"><span lang="en">MKR Group</span>, 达卡</p>
           <ul>
             <li>为四个地区办公室的 150 多名用户提供 L1/L3 支持。</li>
@@ -159,7 +152,7 @@
       <li class="role" data-tone="paper">
         <div class="when">2018 年 7 月至 2020 年 1 月</div>
         <div class="body">
-          <h3>IT 专员（IT Officer；至 2019 年 1 月任助理 IT 专员）</h3>
+          <h3>IT 专员 <small>IT Officer；至 2019 年 1 月任助理 IT 专员</small></h3>
           <p class="org"><span lang="en">Alif Embroidery Village Ltd</span>, 达卡</p>
           <ul>
             <li>为 250 多名员工提供一线（L1/L2）支持：Windows、外设和常用办公软件。</li>
@@ -820,15 +813,14 @@
 </footer>
 <nav class="v-dock" id="v-dock" aria-label="快速导航"><ul><li><a href="#experience" data-dock="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>工作经历</span></a></li><li><a href="#projects" data-dock="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg><span>项目</span></a></li><li><a href="#contact" data-dock="contact" class="v-dock-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>联系</span></a></li><li><a href="#insights" data-dock="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2h14v2M12 12v4"/></svg><span>知识</span></a></li><li><button type="button" id="v-dock-menu" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>菜单</span></button></li></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/site.js?v=7.0.0" defer></script>
-<script src="../assets/js/v7.js?v=7.0.0" defer></script>
-<script src="../assets/js/story.js?v=7.0.0" defer onerror="document.documentElement.classList.remove('motion')"></script>
-<script src="../assets/js/scene.js?v=7.0.0" defer></script>
-<script src="../assets/js/lab-data.js?v=7.0.0" defer></script>
-<script src="../assets/js/lab.js?v=7.0.0" defer></script>
-<script src="../assets/js/explorer.js?v=7.0.0" defer></script>
-<script src="../assets/js/rack.js?v=7.0.0" defer></script>
-<script src="../assets/js/fx.js?v=7.0.0" defer></script>
-<script src="../assets/js/exec.js?v=7.0.0" defer></script>
+<script src="../assets/js/site.js?v=8.0.0" defer></script>
+<script src="../assets/js/v7.js?v=8.0.0" defer></script>
+<script src="../assets/js/scene.js?v=8.0.0" defer></script>
+<script src="../assets/js/lab-data.js?v=8.0.0" defer></script>
+<script src="../assets/js/lab.js?v=8.0.0" defer></script>
+<script src="../assets/js/explorer.js?v=8.0.0" defer></script>
+<script src="../assets/js/rack.js?v=8.0.0" defer></script>
+<script src="../assets/js/fx.js?v=8.0.0" defer></script>
+<script src="../assets/js/exec.js?v=8.0.0" defer></script>
 </body>
 </html>

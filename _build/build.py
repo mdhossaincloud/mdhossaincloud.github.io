@@ -16,6 +16,7 @@ Page sources live in _build/pages/ and start with a JSON block inside
   {{root}}       relative path to the site root
   {{icon:name}}  inline SVG icon (see icons.py)
   {{t:key}}      translated string (pages with "i18n": true)
+  {{job:key}}    translated job title, bracketed history on a smaller line
 """
 import datetime
 import html
@@ -37,7 +38,7 @@ NAME = "Md Hossain"
 EMAIL = "mdhossain.cloud@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mdhossain-cloud"
 GITHUB = "https://github.com/mdhossaincloud"
-VERSION = "7.0.0"
+VERSION = "8.0.0"
 
 # code, label in its own language, BCP 47 tag, URL prefix ("" = default)
 LANGS = [
@@ -119,13 +120,12 @@ def head(meta, depth, lang, alternates):
 <meta name="twitter:image" content="{SITE}/assets/img/og-card.png">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
-<link rel="preload" href="{r}assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 {latin_preload}{bn_preload}<link rel="stylesheet" href="{r}assets/css/site.css?v={VERSION}">
 <link rel="stylesheet" href="{r}assets/css/exec.css?v={VERSION}">
 <link rel="stylesheet" href="{r}assets/css/v7.css?v={VERSION}">
 <script>/* theme before paint: light by default (v6), remembered choice wins */
-(function(){{var d=document.documentElement;d.classList.add('js');if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
+(function(){{var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}}catch(e){{}}}})();</script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*.pdf"}}}}]}},"eagerness":"moderate"}}]}}</script>
 {js_dict}{ld_html}</head>
 <body>
@@ -158,7 +158,9 @@ def header(depth, lang, home_page, active=None):
             href = r + PAGE_NAV[key]
         cur = ' aria-current="page"' if active == key else ""
         items.append(f'<li><a href="{href}" data-spy="{key}"{cur}>{html.escape(t(lang, "nav." + key))}</a></li>')
-    return f"""<header class="site-header" id="top">
+    # the home page opens on cobalt: the header starts in that tone, v7.js keeps it in step
+    tone = ' band-dark v-solid" style="--bg:#1d4ed8' if home_page else ""
+    return f"""<header class="site-header{tone}" id="top">
   <div class="wrap bar">
     <a class="brand" href="{home}">
       {MONOGRAM}<span>Md Hossain<small>{html.escape(t(lang, 'ui.brandline'))}</small></span>
@@ -181,9 +183,7 @@ def footer(depth, lang, scripts, site_root, home_page=False):
     e = lambda k: html.escape(t(lang, k))
     home = "" if home_page else (r or "./")
     year = datetime.date.today().year
-    # without story.js the figures fall back to the plain grid
-    lost = lambda s: ' onerror="document.documentElement.classList.remove(\'motion\')"' if s == "story.js" else ""
-    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer{lost(s)}></script>' for s in ["site.js"] + ([] if "v7.js" in scripts else ["v7.js"]) + scripts)
+    tags = "\n".join(f'<script src="{sr}assets/js/{s}?v={VERSION}" defer></script>' for s in ["site.js"] + ([] if "v7.js" in scripts else ["v7.js"]) + scripts)
     explore = "".join(f'<li><a href="{home}#{k}">{e("nav." + k)}</a></li>' for k in ["about", "experience", "services", "projects"])
     explore += f'<li><a href="{sr}career/">{e("nav.career")}</a></li>'
     dock = "".join(
@@ -313,7 +313,14 @@ def tree_html(name):
             f'<p class="tree-stats">{data["total"]:,} files &middot; {stats["d"]:,} folders shown</p>')
 
 
+def job(title):
+    """Job title with its history in brackets: the title leads, the history goes on a smaller line."""
+    m = re.match(r"(.+?)\s*[(（](.+)[)）]$", title)
+    return f"{m.group(1)} <small>{m.group(2)}</small>" if m else title
+
+
 def render(body, lang, r):
+    body = re.sub(r"\{\{job:([a-zA-Z0-9_.\-]+)\}\}", lambda m: job(t(lang, m.group(1))), body)
     body = re.sub(r"\{\{tree:([a-z\-]+)\}\}", lambda m: tree_html(m.group(1)), body)
     body = re.sub(r"\{\{art:([a-z]+)\}\}", lambda m: ART[m.group(1)], body)
     body = re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: ICON[m.group(1)], body)

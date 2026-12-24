@@ -1,5 +1,5 @@
-/* v7 interactions, shared by every page: bottom dock, header tone, headline reveal,
-   swipe decks, stacked cards, pinned gallery, accordions, card tilt.
+/* v7 interactions, shared by every page: bottom dock, header tone,
+   swipe decks, stacked cards, pinned gallery, accordions.
    Each part looks for its own markup and leaves the page alone when it is missing. */
 (() => {
   'use strict';
@@ -7,7 +7,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone = matchMedia('(max-width: 720px)');
   const wide = matchMedia('(min-width: 1021px) and (min-height: 620px)');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const onMedia = (mq, fn) => { fn(mq.matches); mq.addEventListener?.('change', () => fn(mq.matches)); };
 
@@ -71,22 +70,6 @@
     d.addEventListener('focusout', () => dock.classList.remove('away'));
   }
 
-  /* ---------- Headlines rise word by word from behind a line ---------- */
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('v-in'); } }), { rootMargin: '0px 0px -10% 0px' });
-    d.querySelectorAll('main h2, .x-subhead h3, .v-quote p').forEach((h) => {
-      if (h.children.length || h.closest('.guide-body, .v-pin, .case') || h.getBoundingClientRect().top < innerHeight) return;
-      const words = h.textContent.trim().split(/\s+/);
-      h.textContent = '';
-      words.forEach((w, i) => {
-        const o = d.createElement('span'), n = d.createElement('span');
-        o.className = 'v-w'; n.textContent = w; n.style.setProperty('--i', i);
-        o.append(n); h.append(o, i < words.length - 1 ? ' ' : '');
-      });
-      io.observe(h);
-    });
-  }
-
   /* ---------- Swipe decks ---------- */
   d.querySelectorAll('[data-deck]').forEach((deck) => {
     const cards = [...deck.children];
@@ -97,20 +80,13 @@
     deck.after(pager);
     const bar = pager.querySelector('i'), now = pager.querySelector('b');
     let q = false, n = -1;
-    /* depth costs a layer per card: only decks near the screen get it */
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => deck.classList.toggle('near', e.isIntersecting), { rootMargin: '15% 0px' }).observe(deck);
     const paint = () => {
       q = false;
-      if (!phone.matches) { cards.forEach((c) => c.style.removeProperty('--o')); return; }
+      if (!phone.matches) return;
       const max = deck.scrollWidth - deck.clientWidth, mid = deck.scrollLeft + deck.clientWidth / 2;
       let best = 0, bd = Infinity;
       const at = cards.map((c) => c.offsetLeft + c.offsetWidth / 2 - mid);
       at.forEach((v, i) => { if (Math.abs(v) < bd) { bd = Math.abs(v); best = i; } });
-      if (!reduce) cards.forEach((c, i) => {
-        /* the first and last card cannot reach the middle: a small offset still counts as flat */
-        const o = at[i] / c.offsetWidth, f = Math.sign(o) * Math.max(0, Math.abs(o) - 0.14);
-        c.style.setProperty('--o', clamp(f, -1.2, 1.2).toFixed(3));
-      });
       bar.style.transform = `scaleX(${max > 0 ? clamp((deck.scrollLeft / max) * (1 - 1 / cards.length) + 1 / cards.length) : 1})`;
       if (best !== n) { n = best; now.textContent = nf.format(best + 1); }
     };
@@ -200,48 +176,6 @@
     });
   });
 
-  /* ---------- Experience: one full screen per job, led by its year ---------- */
-  const jobsList = [...d.querySelectorAll('.timeline > .role')];
-  if (jobsList.length) {
-    jobsList.forEach((r) => {
-      const y = r.querySelector('.when')?.textContent.match(/[\d\u09E6-\u09EF]{4}/);
-      if (!y) return;
-      const s = d.createElement('span');
-      s.className = 'v-year'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<span></span>';
-      s.firstChild.textContent = y[0]; r.prepend(s);
-    });
-    /* a slab taller than the screen scrolls to its end before it holds still */
-    if ('ResizeObserver' in window) {
-      const ro = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--h', `${e.target.offsetHeight}px`)));
-      jobsList.forEach((r) => ro.observe(r));
-    }
-    /* keyboard: a slab may lie under the next one, so go to the place where the focused job is on top */
-    const list = jobsList[0].parentElement;
-    list.addEventListener('focusin', (e) => {
-      const r = e.target.closest('.role');
-      if (!r || !e.target.matches(':focus-visible') || getComputedStyle(r).position !== 'sticky') return;
-      const before = jobsList.slice(0, jobsList.indexOf(r)).reduce((a, x) => a + x.offsetHeight, 0);
-      const inside = e.target.getBoundingClientRect().top - r.getBoundingClientRect().top;
-      const deeper = Math.min(Math.max(0, inside - innerHeight * 0.55), Math.max(0, r.offsetHeight - innerHeight));  /* further down, the next job covers it again */
-      scrollTo({ top: list.getBoundingClientRect().top + scrollY + before + deeper, behavior: 'instant' });
-    });
-    if (!reduce) {
-      jobs.push((vh) => {
-        if (jobsList[0].getBoundingClientRect().top > vh || jobsList[jobsList.length - 1].getBoundingClientRect().bottom < 0) return;
-        jobsList.forEach((r, i) => {
-          const n = jobsList[i + 1];
-          if (!n) return;
-          const v = clamp(1 - n.getBoundingClientRect().top / vh).toFixed(2);
-          if (r.dataset.d !== v) { r.dataset.d = v; r.style.setProperty('--d', v); }
-        });
-      });
-    }
-  }
-  if (!reduce && 'IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.add('v-in'); } }), { threshold: 0.12 });
-    d.querySelectorAll('.timeline > .role, .v-teal .x-facts').forEach((e) => { e.classList.add('v-wait'); seen.observe(e); });
-  }
-
   /* ---------- Experience: long duty lists open on request (phones) ---------- */
   const tl = d.querySelector('.timeline[data-more]');
   if (tl) {
@@ -283,19 +217,6 @@
     const byHash = () => { if (location.hash === '#' + sec.id && sec.classList.contains('v-fold')) { open(); sec.scrollIntoView(); } };
     addEventListener('hashchange', byHash); byHash();
   });
-
-  /* ---------- Cards lean towards the pointer ---------- */
-  if (fine && !reduce) {
-    d.querySelectorAll('.x-proj, .x-cap-col, .learn-card').forEach((c) => {
-      c.classList.add('v-tilt');
-      c.addEventListener('pointermove', (e) => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        c.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
-      });
-      c.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach((k) => c.style.removeProperty(k)));
-    });
-  }
 
   /* drawn covers move only while they are on screen */
   if ('IntersectionObserver' in window) {

@@ -26,24 +26,6 @@
     }, { passive: true });
   }
 
-  /* ---------- 2. Magnetic primary buttons ---------- */
-  if (fine.matches && !reduce.matches) {
-    d.querySelectorAll('.btns .btn, .engage .btn.primary').forEach((b) => {
-      b.setAttribute('data-mag', '');
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        b.style.setProperty('--tx', (dx * 6).toFixed(1) + 'px');
-        b.style.setProperty('--ty', (dy * 4).toFixed(1) + 'px');
-      });
-      b.addEventListener('pointerleave', () => {
-        b.style.removeProperty('--tx');
-        b.style.removeProperty('--ty');
-      });
-    });
-  }
-
   if (!reduce.matches && 'IntersectionObserver' in window) {
     /* ---------- 3. Staggered entrance for cards and rows below the fold ---------- */
     const GROUPS = [
@@ -76,36 +58,6 @@
       });
     });
 
-    /* ---------- 4. Figures count up (works with Bengali digits too) ---------- */
-    const BN = '০১২৩৪৫৬৭৮৯';
-    const countUp = (el, delay) => {
-      const orig = el.textContent;
-      const m = orig.replace(/[০-৯]/g, (c) => BN.indexOf(c)).match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-      if (!m) return;
-      const pre = m[1], num = m[2], post = m[3];
-      const target = parseFloat(num);
-      const dec = (num.split('.')[1] || '').length;
-      const nf = new Intl.NumberFormat(lang, { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false });
-      el.textContent = pre + nf.format(0) + post;
-      setTimeout(() => {
-        const t0 = performance.now(), dur = 1500;
-        const tick = (t) => {
-          const p = Math.min(1, (t - t0) / dur);
-          el.textContent = pre + nf.format(target * (1 - Math.pow(1 - p, 3))) + post;
-          if (p < 1) requestAnimationFrame(tick); else el.textContent = orig;
-        };
-        requestAnimationFrame(tick);
-      }, delay);
-    };
-    const figs = root.classList.contains('motion') && d.getElementById('v-gl') ? null : d.querySelector('.figures');  /* story.js draws them */
-    if (figs) {
-      const fio = new IntersectionObserver(([en]) => {
-        if (!en.isIntersecting) return;
-        fio.disconnect();
-        figs.querySelectorAll('b').forEach((b, i) => countUp(b, i * 140));
-      }, { threshold: 0.4 });
-      fio.observe(figs);
-    }
   }
 
   /* ---------- 5. Floating contact button: after the hero, until the contact section ---------- */
