@@ -16,12 +16,11 @@ Personal website of **Md Hossain**, IT Support & Operations Specialist in Dhaka,
 | `knowledge/index.html` | Knowledge Hub: learning paths, searchable library, IT glossary |
 | `knowledge/<slug>/` | Written guides, generated from `_build/articles/*.md` |
 | `404.html` | Not-found page (root-absolute paths) |
-| `assets/css/v7.css`, `assets/js/v7.js` | v7 layer: phone layout (bottom dock, sheets, swipe decks, stacked cards), pinned gallery on wide screens, headline reveal |
-| `assets/js/story.js` | Home page story in raw WebGL: the portrait turns into points that form the CV figures; plain type when WebGL will not start |
+| `assets/css/v7.css`, `assets/js/v7.js` | v7 and v8 layer: the opening (section 6 of the CSS), phone layout (bottom bar, sheets, swipe decks, stacked cards), pinned gallery on wide screens |
 | `_build/art.py` | Line-art covers for projects without a public screenshot |
 | `_build/DECISIONS.md` | Why the design is the way it is |
 | `assets/css/site.css` | Base design system and legacy components |
-| `assets/css/exec.css` | v6 layer: light executive theme by default, dark showcase bands (`.band-dark`), Newsreader display type, v6 components (`x-*`), Career Hub |
+| `assets/css/exec.css` | v6 layer: light executive theme by default, dark showcase bands (`.band-dark`), v6 components (`x-*`), Career Hub |
 | `assets/js/exec.js` | Scroll reveal and the automation pipeline walkthrough |
 | `assets/js/career.js` | Career Hub: role tabs, job search launcher, pipeline snapshot |
 | `assets/js/site.js` | Theme, mobile menu, scroll progress, active section, copy email |
@@ -36,7 +35,7 @@ Personal website of **Md Hossain**, IT Support & Operations Specialist in Dhaka,
 | `assets/js/fx.js` | Motion polish: card spotlight, staggered entrances, count-up figures, scroll-drawn timeline, floating contact button (all off under reduced motion) |
 | `assets/media/` | 8-second motion loop (MP4) and poster |
 | `assets/img/hossain-*.jpg` | Portrait and avatar |
-| `assets/fonts/` | Self-hosted Newsreader (display, subset to 49 KB), Archivo and IBM Plex (Latin subset) and Hind Siliguri (Bengali subset, loaded only on pages that contain Bengali); SIL Open Font License |
+| `assets/fonts/` | Self-hosted Archivo and IBM Plex (Latin subset) and Hind Siliguri (Bengali subset, loaded only on pages that contain Bengali); SIL Open Font License |
 | `_build/i18n/*.json` | Translations; English is the source and fallback |
 | `cv/MD_Hossain_CV.pdf` | Downloadable CV |
 | `_build/` | Page sources and `build.py` (not published by GitHub Pages) |
@@ -55,7 +54,7 @@ Lab topics are data in `assets/js/lab-data.js`. Guides are Markdown files in `_b
 
 - **Light by default.** Warm white and ivory surfaces with charcoal type; the visitor's theme choice is remembered. The dark theme is midnight navy.
 - **Bands.** A section with `class="band-dark"` redefines the colour tokens for its own subtree, so the key achievements, the Web and AI engineering diagram, the interactive lab and the footer stay dark in either theme. Canvases read their colours from their own element.
-- **Type.** Newsreader for headlines and figures, Archivo for labels and controls, IBM Plex Sans for reading, IBM Plex Mono for technical data.
+- **Type.** Archivo for headlines, figures, labels and controls, IBM Plex Sans for reading, IBM Plex Mono for technical data.
 - **Motion.** Reveal on scroll, count-up figures and the pipeline walkthrough only; all off under `prefers-reduced-motion`.
 
 ## Fixible IT content

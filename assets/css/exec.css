@@ -15,34 +15,34 @@
   --f-ui: "Archivo", "Segoe UI", system-ui, sans-serif;
   --r-sm: 4px; --r: 6px; --r-lg: 10px;
   --wrap: 1240px;
-  /* dark theme: midnight navy and graphite */
-  --bg: #0a1020; --bg-2: #0d1528; --sf: #111b31; --sf-2: #17233f;
-  --ln: #223052; --ln-2: #34466e; --ink: #eef1f6; --mu: #a3aec2;
-  --acc: #5b93ff; --acc-ink: #04112a; --cy: #5fd3e0;
-  --btn: var(--acc); --btn-ink: var(--acc-ink);
+  /* dark theme: graphite */
+  --bg: #17181a; --bg-2: #1c1d20; --sf: #232528; --sf-2: #2c2e32;
+  --ln: #36393d; --ln-2: #4b4f54; --ink: #f4f3f0; --mu: #b4b6b8;
+  --acc: #8ccbd1; --acc-ink: #0c1617; --cy: #8ccbd1;
+  --btn: #f4f3f0; --btn-ink: #17181a;
 }
 :root[data-theme="light"] {
   /* executive light: warm white, soft ivory, charcoal */
   --bg: #faf8f4; --bg-2: #f3efe7; --sf: #ffffff; --sf-2: #f7f4ee;
   --ln: #e3ddd1; --ln-2: #cbc3b4; --ink: #1b1d21; --mu: #565a61;
-  --acc: #1d4ed8; --acc-ink: #ffffff; --cy: #0d6470;
+  --acc: #0d5c66; --acc-ink: #ffffff; --cy: #0d5c66;
   --ok: #16744b; --warn: #8a5a00;
-  --glow: rgba(29, 78, 216, 0.08);
+  --glow: rgba(13, 92, 102, 0.08);
   --grid: rgba(27, 29, 33, 0.045);
   --shadow: 0 1px 2px rgba(27,29,33,.04), 0 18px 36px -26px rgba(27,29,33,.28);
   --btn: var(--ink); --btn-ink: #ffffff;
 }
 /* A dark showcase band keeps the dark tokens whatever the page theme is. */
 .band-dark, :root[data-theme="light"] .band-dark {
-  --bg: #0a1020; --bg-2: #0d1528; --sf: #111b31; --sf-2: #17233f;
-  --ln: #223052; --ln-2: #34466e; --ink: #eef1f6; --mu: #a3aec2;
-  --acc: #5b93ff; --acc-ink: #04112a; --cy: #5fd3e0;
+  --bg: #17181a; --bg-2: #1c1d20; --sf: #232528; --sf-2: #2c2e32;
+  --ln: #36393d; --ln-2: #4b4f54; --ink: #f4f3f0; --mu: #b4b6b8;
+  --acc: #8ccbd1; --acc-ink: #0c1617; --cy: #8ccbd1;
   --ok: #4fd39d; --warn: #f2b44c;
-  --glow: rgba(91, 147, 255, 0.16);
-  --grid: rgba(120, 160, 230, 0.06);
+  --glow: rgba(140, 203, 209, 0.13);
+  --grid: rgba(255, 255, 255, 0.045);
   --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 20px 40px -24px rgba(0,0,0,.7);
-  --btn: var(--acc); --btn-ink: var(--acc-ink);
-  --dx-line: #5a8dff; --dx-top: #17294d; --dx-left: #10203f; --dx-right: #0b1730; --dx-deco: #050b18;
+  --btn: #f4f3f0; --btn-ink: #17181a;
+  --dx-line: #7fb9c0; --dx-top: #2f3236; --dx-left: #25272a; --dx-right: #1e2022; --dx-deco: #101112;
   background: var(--bg); color: var(--ink); color-scheme: dark;
 }
 :root[data-theme="dark"] .band-dark { background: var(--bg-2); }

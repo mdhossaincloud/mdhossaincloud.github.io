@@ -1,5 +1,39 @@
 # Decisions
 
+## v8 "Studio and career line" (25 December 2026)
+
+**Why.** Hossain: the opening is too casual, and more animation does not mean more professional. What made it casual: the
+surname as a poster wall behind the head, a portrait that crumbled into dots, a slogan where the job title belongs, the best
+proof one and a half screens down as glitter shown one number at a time, bare years larger than job titles, three typefaces.
+
+**Rejected on the way.** A solid cobalt first screen (commit `74e2401`): Hossain found the blue strange and had not asked for
+it. Do not bring blue back as a background.
+
+**Ten profiles opened before the second version** (Refero had no active subscription): Dennis Snellenberg, Tobias van Schneider,
+Rauno Freiberg, Bruno Simon, Brittany Chiang, Lee Robinson, Troy Hunt, Simon Sinek, Adam Grant, Peter McKinnon. Rated first for
+this job: Dennis Snellenberg, for a real studio portrait, a large name and almost no colour. Its gaps: a loader, a moving name
+that cannot be read at a glance, no proof, no contact button. None of the ten shows a career to scale on its first screen.
+Nothing of his layout, moving name or flat grey was taken over.
+
+**Idea.** One studio picture on graphite, lit from behind the person. Across its foot his career is drawn to scale, July 2018 to
+the day of the build: running jobs run off the page, the two parallel roles are visible at once. Under it the five CV figures.
+
+**Rules**
+- Colours: graphite, white, paper and one accent, petrol `#0d6470`. In Experience, running jobs are dark and past jobs light.
+- One headline typeface, Archivo. Newsreader and its file are gone.
+- One movement: the career line draws itself once in 0.9 s. Headline reveals, leaning cards, turning decks, count-up figures,
+  magnetic buttons, sticky job slabs and `story.js` were removed.
+- `--pw` sizes the portrait from the free height, so the career line passes below the chin on every screen. Check a 1366 x 650
+  window after any change there.
+- `.o-pic` has `contain: size`: the text sets the height of the opening, never the photo.
+- The slogan (`hero.h1a`, `hero.h1b`) is no longer shown; the strings stay in the language files. No fact, figure or link changed.
+- `{{months}}` moves with the build date, so the career line stays right when the site is rebuilt.
+- `og-card.png` and the touch icon come from `_build/tools/make_cards.cjs`; run it again when the opening changes.
+
+**Measured** (Lighthouse, simulated slow phone, local compressed server): home 99, Career Hub 100, desktop 100, accessibility 100.
+Bengali home 80 to 92 against 76 to 87 for v7 in the same session: the first layout of the long Bengali page takes most of the
+processor time. axe: no violations on 5 pages x light/dark x 390/1440. Checked in Chromium and WebKit, not on a physical iPhone.
+
 ## v7 "Person, signal, proof" (24 December 2026)
 
 **Why.** On a phone the v6 home page was about 40 screens long, hid the portrait, stacked 18 project cards one under

@@ -17,6 +17,8 @@ Page sources live in _build/pages/ and start with a JSON block inside
   {{icon:name}}  inline SVG icon (see icons.py)
   {{t:key}}      translated string (pages with "i18n": true)
   {{job:key}}    translated job title, bracketed history on a smaller line
+  {{jobt:key}}   the title alone; {{yr:2020}} a year in the page's own digits
+  {{months}}     months from July 2018 to the day of the build (career line)
 """
 import datetime
 import html
@@ -158,8 +160,8 @@ def header(depth, lang, home_page, active=None):
             href = r + PAGE_NAV[key]
         cur = ' aria-current="page"' if active == key else ""
         items.append(f'<li><a href="{href}" data-spy="{key}"{cur}>{html.escape(t(lang, "nav." + key))}</a></li>')
-    # the home page opens on cobalt: the header starts in that tone, v7.js keeps it in step
-    tone = ' band-dark v-solid" style="--bg:#1d4ed8' if home_page else ""
+    # the home page opens in the dark studio: the header starts in that tone, v7.js keeps it in step
+    tone = ' band-dark v-solid" style="--bg:#202225' if home_page else ""
     return f"""<header class="site-header{tone}" id="top">
   <div class="wrap bar">
     <a class="brand" href="{home}">
@@ -313,6 +315,9 @@ def tree_html(name):
             f'<p class="tree-stats">{data["total"]:,} files &middot; {stats["d"]:,} folders shown</p>')
 
 
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
 def job(title):
     """Job title with its history in brackets: the title leads, the history goes on a smaller line."""
     m = re.match(r"(.+?)\s*[(（](.+)[)）]$", title)
@@ -320,6 +325,10 @@ def job(title):
 
 
 def render(body, lang, r):
+    today = datetime.date.today()
+    body = body.replace("{{months}}", str((today.year - 2018) * 12 + today.month - 6))  # July 2018 is month 1
+    body = re.sub(r"\{\{yr:(\d+)\}\}", lambda m: m.group(1).translate(BN_DIGITS) if lang == "bn" else m.group(1), body)
+    body = re.sub(r"\{\{jobt:([a-zA-Z0-9_.\-]+)\}\}", lambda m: job(t(lang, m.group(1))).split(" <small>")[0], body)
     body = re.sub(r"\{\{job:([a-zA-Z0-9_.\-]+)\}\}", lambda m: job(t(lang, m.group(1))), body)
     body = re.sub(r"\{\{tree:([a-z\-]+)\}\}", lambda m: tree_html(m.group(1)), body)
     body = re.sub(r"\{\{art:([a-z]+)\}\}", lambda m: ART[m.group(1)], body)

@@ -8,13 +8,14 @@
 } -->
 <main id="main" class="x-home">
 
-<!-- 1. Opening: who, what, proof, contact. One field of colour, no script needed. -->
-<section class="o-hero" data-tone="#1d4ed8" aria-labelledby="hero-title">
+<!-- 1. Opening: one studio picture. Who, what, contact; then the career drawn to scale. No script needed. -->
+<div class="o-open">
+<section class="o-hero" data-tone="#202225" aria-labelledby="hero-title">
   <div class="o-grid">
     <h1 id="hero-title">Md Hossain <span>{{t:hero.role}}</span></h1>
     <div class="o-now">
-      <p><b>{{t:role.mkr}}</b></p>
-      <p><b>{{t:role.fx}}, <span lang="en">Fixible IT</span></b></p>
+      <p>{{t:role.mkr}}</p>
+      <p>{{t:role.fx}}, <span lang="en">Fixible IT</span></p>
     </div>
     <p class="o-avail">{{t:hero.avail}}</p>
     <figure class="o-pic">
@@ -25,6 +26,18 @@
       <a class="btn big" href="{{root}}cv/MD_Hossain_CV.pdf" download>{{icon:download}} <span class="v-wide">{{t:hero.cta.cv}}</span><span class="v-narrow">{{t:ui.cv}}</span></a>
       <a class="o-mail" href="mailto:mdhossain.cloud@gmail.com">mdhossain.cloud@gmail.com</a>
     </div>
+  </div>
+</section>
+
+<!-- the career to scale: --a and --b are months since July 2018, --t is the month this page was built -->
+<section class="o-line band-dark" aria-label="{{t:nav.experience}}" style="--t:{{months}}">
+  <div class="wrap">
+    <ol>
+      <li style="--a:0;--b:19"><b>{{jobt:xp.alif.title}}</b><span lang="en">Alif Embroidery Village Ltd</span><small>{{t:xp.alif.when}}</small><i></i></li>
+      <li class="on" style="--a:19;--b:{{months}}"><b>{{jobt:xp.mkr.title}}</b><span lang="en">MKR Group</span><small>{{t:xp.mkr.when}}</small><i></i></li>
+      <li class="on two" style="--a:42;--b:{{months}}"><b>{{t:role.fx}}</b><span lang="en">Fixible IT</span><small>{{t:xp.fx.when}}</small><i></i></li>
+    </ol>
+    <div class="o-years" aria-hidden="true"><span style="--a:0">{{yr:2018}}</span><span style="--a:18">{{yr:2020}}</span><span style="--a:42">{{yr:2022}}</span><span style="--a:66">{{yr:2024}}</span><span style="--a:90">{{yr:2026}}</span></div>
   </div>
 </section>
 
@@ -39,6 +52,7 @@
     <div><dt class="sr-only">{{t:ac.f6.k}}</dt><dd><b>{{t:ac.f6.n}}</b> {{t:ac.f6.v}}</dd></div>
   </dl>
 </section>
+</div>
 
 <!-- 3. In short -->
 <div class="o-brief">
@@ -61,7 +75,7 @@
       <p class="x-sub">{{t:xp.sub}}</p>
     </header>
     <ol class="timeline" data-more="{{t:ui.more}}" data-less="{{t:ui.less}}">
-      <li class="role current" data-tone="#1d4ed8">
+      <li class="role current" data-tone="#202225">
         <div class="when">{{t:xp.mkr.when}}</div>
         <div class="body">
           <h3>{{job:xp.mkr.title}}</h3>
@@ -77,7 +91,7 @@
           </ul>
         </div>
       </li>
-      <li class="role current" data-tone="#0a1020">
+      <li class="role current" data-tone="#2e3135">
         <div class="when">{{t:xp.fx.when}}</div>
         <div class="body">
           <h3>{{t:role.fx}}</h3>
@@ -174,7 +188,7 @@
       </dl>
     </div>
   </div>
-  <blockquote class="v-quote" data-tone="#1d4ed8"><p>{{t:about.quote}}</p></blockquote>
+  <blockquote class="v-quote" data-tone="#202225"><p>{{t:about.quote}}</p></blockquote>
 </section>
 
 <!-- 4. Core technical expertise -->
