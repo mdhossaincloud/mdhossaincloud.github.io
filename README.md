@@ -52,7 +52,7 @@ Lab topics are data in `assets/js/lab-data.js`. Guides are Markdown files in `_b
 
 ## Design system (v6)
 
-- **Light by default.** Warm white and ivory surfaces with charcoal type; the visitor's theme choice is remembered. The dark theme is midnight navy.
+- **Light by default.** Warm white and ivory surfaces with charcoal type; the visitor's theme choice is remembered. The dark theme is graphite.
 - **Bands.** A section with `class="band-dark"` redefines the colour tokens for its own subtree, so the key achievements, the Web and AI engineering diagram, the interactive lab and the footer stay dark in either theme. Canvases read their colours from their own element.
 - **Type.** Archivo for headlines, figures, labels and controls, IBM Plex Sans for reading, IBM Plex Mono for technical data.
 - **Motion.** Reveal on scroll, count-up figures and the pipeline walkthrough only; all off under `prefers-reduced-motion`.
